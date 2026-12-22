@@ -41,6 +41,14 @@ footer{padding:34px 0 110px;color:var(--suave);font-size:14px;border-top:1px sol
 .fixo a{color:var(--acento);font-weight:700;text-decoration:none;font-size:17px}
 .demo-aviso{background:var(--cartao);border-bottom:1px solid var(--fio);text-align:center;font-size:13.5px;color:var(--suave);padding:9px 14px}
 .demo-aviso a{color:var(--acento)}
+
+/* Kit de animação ao rolar (padrão do serviço) */
+.revelar{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+.revelar.visivel{opacity:1;transform:none}
+.revelar.a1{transition-delay:90ms}
+.revelar.a2{transition-delay:180ms}
+.revelar.a3{transition-delay:270ms}
+@media (prefers-reduced-motion: reduce){.revelar{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -49,16 +57,32 @@ footer{padding:34px 0 110px;color:var(--suave);font-size:14px;border-top:1px sol
 <header><span class="logo">Beatriz Lemos</span><span class="crp">CRP 08/00000 · Curitiba, PR</span></header>
 <div class="hero">
 <div class="foto" aria-hidden="true">BL</div>
-<h1>Um espaço leve e seguro para cuidar de você, no seu ritmo.</h1>
-<p>Psicoterapia on-line e presencial em Curitiba, para adultos e jovens. Aqui, você pode falar de ansiedade, autoestima e relacionamentos sem julgamento — e construir, passo a passo, uma relação mais gentil consigo.</p>
-<div class="preco"><span class="chip">Sessão de 45 minutos: <b>R$ 180</b></span><span class="chip">Presencial e on-line</span></div>
-<a class="btn" href="https://wa.me/5500000000000" target="_blank" rel="noopener">Conversar no WhatsApp</a>
+<h1 class="revelar">Um espaço leve e seguro para cuidar de você, no seu ritmo.</h1>
+<p class="revelar a1">Psicoterapia on-line e presencial em Curitiba, para adultos e jovens. Aqui, você pode falar de ansiedade, autoestima e relacionamentos sem julgamento — e construir, passo a passo, uma relação mais gentil consigo.</p>
+<div class="preco revelar a2"><span class="chip">Sessão de 45 minutos: <b>R$ 180</b></span><span class="chip">Presencial e on-line</span></div>
+<a class="btn revelar a3" href="https://wa.me/5500000000000" target="_blank" rel="noopener">Conversar no WhatsApp</a>
 </div>
-<section><h2>Para quem é</h2><ul><li>Ansiedade e preocupação constante</li><li>Autoestima e insegurança</li><li>Dificuldades nos relacionamentos</li><li>Fases de mudança: nova cidade, novo trabalho, fim de um ciclo</li></ul></section>
-<section><h2>Sobre mim</h2><p>Sou a Beatriz, psicóloga há 8 anos. Acredito que terapia é um encontro: meu papel é escutar com atenção e ajudar você a enxergar o que, sozinha, fica difícil de ver. Atendo em um consultório claro e tranquilo em Curitiba e também on-line, para onde você estiver.</p></section>
-<section><h2>Perguntas frequentes</h2><details><summary>Nunca fiz terapia. Como é a primeira sessão?</summary><p>É uma conversa para a gente se conhecer: você conta o que te traz, eu explico como trabalho, e decidimos juntas os próximos passos, sem compromisso.</p></details><details><summary>Qual o valor da sessão?</summary><p>R$ 180, com 45 minutos de duração. Aceito Pix e cartão.</p></details><details><summary>Você atende on-line?</summary><p>Atendo. Basta um lugar com privacidade e uma boa conexão; o restante a gente constrói junto.</p></details></section>
+<section><h2 class="revelar">Para quem é</h2><ul class="revelar a1"><li>Ansiedade e preocupação constante</li><li>Autoestima e insegurança</li><li>Dificuldades nos relacionamentos</li><li>Fases de mudança: nova cidade, novo trabalho, fim de um ciclo</li></ul></section>
+<section><h2 class="revelar">Sobre mim</h2><p class="revelar a1">Sou a Beatriz, psicóloga há 8 anos. Acredito que terapia é um encontro: meu papel é escutar com atenção e ajudar você a enxergar o que, sozinha, fica difícil de ver. Atendo em um consultório claro e tranquilo em Curitiba e também on-line, para onde você estiver.</p></section>
+<section><h2 class="revelar">Perguntas frequentes</h2><details class="revelar"><summary>Nunca fiz terapia. Como é a primeira sessão?</summary><p>É uma conversa para a gente se conhecer: você conta o que te traz, eu explico como trabalho, e decidimos juntas os próximos passos, sem compromisso.</p></details><details class="revelar a1"><summary>Qual o valor da sessão?</summary><p>R$ 180, com 45 minutos de duração. Aceito Pix e cartão.</p></details><details class="revelar a2"><summary>Você atende on-line?</summary><p>Atendo. Basta um lugar com privacidade e uma boa conexão; o restante a gente constrói junto.</p></details></section>
 <footer>Beatriz Lemos · CRP 08/00000 · Curitiba, PR · Atendimento presencial e on-line.<br>Demonstração criada por Jonas Araújo (sites.jonasaraujo.com) com dados fictícios, apenas para apresentar o modelo Claro e acolhedor.</footer>
 </div>
 <div class="fixo"><a href="https://wa.me/5500000000000" target="_blank" rel="noopener">Agendar uma conversa no WhatsApp</a></div>
+<script>
+/* Kit de animação ao rolar (padrão do serviço) */
+(function(){
+  var els=document.querySelectorAll('.revelar');
+  if(!('IntersectionObserver' in window)){
+    els.forEach(function(el){el.classList.add('visivel');});
+    return;
+  }
+  var io=new IntersectionObserver(function(entradas){
+    entradas.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add('visivel');io.unobserve(en.target);}
+    });
+  },{threshold:0.12});
+  els.forEach(function(el){io.observe(el);});
+})();
+</script>
 </body>
 </html>

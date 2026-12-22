@@ -41,6 +41,14 @@ footer{padding:34px 0 110px;color:var(--suave);font-size:14px;border-top:1px sol
 .fixo a{color:var(--acento);font-weight:700;text-decoration:none;font-size:17px}
 .demo-aviso{background:var(--cartao);border-bottom:1px solid var(--fio);text-align:center;font-size:13.5px;color:var(--suave);padding:9px 14px}
 .demo-aviso a{color:var(--acento)}
+
+/* Kit de animação ao rolar (padrão do serviço) */
+.revelar{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+.revelar.visivel{opacity:1;transform:none}
+.revelar.a1{transition-delay:90ms}
+.revelar.a2{transition-delay:180ms}
+.revelar.a3{transition-delay:270ms}
+@media (prefers-reduced-motion: reduce){.revelar{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -49,16 +57,32 @@ footer{padding:34px 0 110px;color:var(--suave);font-size:14px;border-top:1px sol
 <header><span class="logo">Eduardo Salles</span><span class="crp">CRP 04/00000 · Belo Horizonte, MG</span></header>
 <div class="hero">
 <div class="foto" aria-hidden="true">ES</div>
-<h1>Psicoterapia com seriedade, sigilo e experiência.</h1>
-<p>Há mais de 20 anos atendo adultos em Belo Horizonte e on-line. Um trabalho pautado pela ética, pela formação sólida e pelo respeito à singularidade de cada paciente.</p>
-<div class="preco"><span class="chip">Sessão de 50 minutos: <b>R$ 250</b></span><span class="chip">Presencial e on-line</span></div>
-<a class="btn" href="https://wa.me/5500000000000" target="_blank" rel="noopener">Conversar no WhatsApp</a>
+<h1 class="revelar">Psicoterapia com seriedade, sigilo e experiência.</h1>
+<p class="revelar a1">Há mais de 20 anos atendo adultos em Belo Horizonte e on-line. Um trabalho pautado pela ética, pela formação sólida e pelo respeito à singularidade de cada paciente.</p>
+<div class="preco revelar a2"><span class="chip">Sessão de 50 minutos: <b>R$ 250</b></span><span class="chip">Presencial e on-line</span></div>
+<a class="btn revelar a3" href="https://wa.me/5500000000000" target="_blank" rel="noopener">Conversar no WhatsApp</a>
 </div>
-<section><h2>Para quem é</h2><ul><li>Quadros de ansiedade e depressão</li><li>Conflitos familiares e conjugais</li><li>Questões profissionais e de carreira</li><li>Processos de luto e de adoecimento</li></ul></section>
-<section><h2>Sobre mim</h2><p>Eduardo Salles é psicólogo formado pela UFMG, com especialização em psicologia clínica e longa trajetória de consultório. Atende em endereço reservado na Savassi, em Belo Horizonte, e por videoconferência. Emite recibo para reembolso de planos de saúde.</p></section>
-<section><h2>Perguntas frequentes</h2><details><summary>Você emite recibo para reembolso?</summary><p>Sim. Emito recibo e nota para que você solicite o reembolso junto ao seu plano de saúde, conforme as regras do convênio.</p></details><details><summary>Qual o valor da sessão?</summary><p>R$ 250, com duração de 50 minutos.</p></details><details><summary>Como agendo?</summary><p>Pelo WhatsApp ou telefone do consultório. A secretária confirma o horário e envia as orientações para a primeira sessão.</p></details></section>
+<section><h2 class="revelar">Para quem é</h2><ul class="revelar a1"><li>Quadros de ansiedade e depressão</li><li>Conflitos familiares e conjugais</li><li>Questões profissionais e de carreira</li><li>Processos de luto e de adoecimento</li></ul></section>
+<section><h2 class="revelar">Sobre mim</h2><p class="revelar a1">Eduardo Salles é psicólogo formado pela UFMG, com especialização em psicologia clínica e longa trajetória de consultório. Atende em endereço reservado na Savassi, em Belo Horizonte, e por videoconferência. Emite recibo para reembolso de planos de saúde.</p></section>
+<section><h2 class="revelar">Perguntas frequentes</h2><details class="revelar"><summary>Você emite recibo para reembolso?</summary><p>Sim. Emito recibo e nota para que você solicite o reembolso junto ao seu plano de saúde, conforme as regras do convênio.</p></details><details class="revelar a1"><summary>Qual o valor da sessão?</summary><p>R$ 250, com duração de 50 minutos.</p></details><details class="revelar a2"><summary>Como agendo?</summary><p>Pelo WhatsApp ou telefone do consultório. A secretária confirma o horário e envia as orientações para a primeira sessão.</p></details></section>
 <footer>Eduardo Salles · CRP 04/00000 · Belo Horizonte, MG · Atendimento presencial e on-line.<br>Demonstração criada por Jonas Araújo (sites.jonasaraujo.com) com dados fictícios, apenas para apresentar o modelo Clássico e sóbrio.</footer>
 </div>
 <div class="fixo"><a href="https://wa.me/5500000000000" target="_blank" rel="noopener">Agendar uma conversa no WhatsApp</a></div>
+<script>
+/* Kit de animação ao rolar (padrão do serviço) */
+(function(){
+  var els=document.querySelectorAll('.revelar');
+  if(!('IntersectionObserver' in window)){
+    els.forEach(function(el){el.classList.add('visivel');});
+    return;
+  }
+  var io=new IntersectionObserver(function(entradas){
+    entradas.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add('visivel');io.unobserve(en.target);}
+    });
+  },{threshold:0.12});
+  els.forEach(function(el){io.observe(el);});
+})();
+</script>
 </body>
 </html>

@@ -41,6 +41,14 @@ footer{padding:34px 0 110px;color:var(--suave);font-size:14px;border-top:1px sol
 .fixo a{color:var(--acento);font-weight:700;text-decoration:none;font-size:17px}
 .demo-aviso{background:var(--cartao);border-bottom:1px solid var(--fio);text-align:center;font-size:13.5px;color:var(--suave);padding:9px 14px}
 .demo-aviso a{color:var(--acento)}
+
+/* Kit de animação ao rolar (padrão do serviço) */
+.revelar{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+.revelar.visivel{opacity:1;transform:none}
+.revelar.a1{transition-delay:90ms}
+.revelar.a2{transition-delay:180ms}
+.revelar.a3{transition-delay:270ms}
+@media (prefers-reduced-motion: reduce){.revelar{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -49,16 +57,32 @@ footer{padding:34px 0 110px;color:var(--suave);font-size:14px;border-top:1px sol
 <header><span class="logo">Marina Duarte</span><span class="crp">CRP 02/00000 · Recife, PE</span></header>
 <div class="hero">
 <div class="foto" aria-hidden="true">MD</div>
-<h1>Psicoterapia para quem sente que a vida ficou estreita demais.</h1>
-<p>Atendimento com orientação psicanalítica para adultos, em Recife e on-line. Um espaço de escuta para elaborar o que se repete e abrir caminho para o que ainda não foi dito.</p>
-<div class="preco"><span class="chip">Sessão de 50 minutos: <b>R$ 220</b></span><span class="chip">Presencial e on-line</span></div>
-<a class="btn" href="https://wa.me/5500000000000" target="_blank" rel="noopener">Conversar no WhatsApp</a>
+<h1 class="revelar">Psicoterapia para quem sente que a vida ficou estreita demais.</h1>
+<p class="revelar a1">Atendimento com orientação psicanalítica para adultos, em Recife e on-line. Um espaço de escuta para elaborar o que se repete e abrir caminho para o que ainda não foi dito.</p>
+<div class="preco revelar a2"><span class="chip">Sessão de 50 minutos: <b>R$ 220</b></span><span class="chip">Presencial e on-line</span></div>
+<a class="btn revelar a3" href="https://wa.me/5500000000000" target="_blank" rel="noopener">Conversar no WhatsApp</a>
 </div>
-<section><h2>Para quem é</h2><ul><li>Ansiedade, angústia e sensação de travamento</li><li>Repetições nos relacionamentos e na vida afetiva</li><li>Luto, mudanças e decisões difíceis</li><li>Quem busca se conhecer com profundidade</li></ul></section>
-<section><h2>Sobre mim</h2><p>Sou psicóloga formada há 12 anos, com percurso em psicanálise e atendimento clínico de adultos. Meu trabalho parte da escuta: cada pessoa chega com uma história singular, e é nela que o tratamento se apoia. Atendo em consultório no Recife e por vídeo para todo o Brasil.</p></section>
-<section><h2>Perguntas frequentes</h2><details><summary>Você atende on-line?</summary><p>Sim. As sessões on-line acontecem por vídeo, com o mesmo tempo e o mesmo cuidado das presenciais.</p></details><details><summary>Qual o valor e a duração da sessão?</summary><p>A sessão dura 50 minutos e custa R$ 220. O pagamento é feito por Pix ou transferência.</p></details><details><summary>Como marcamos a primeira conversa?</summary><p>Pelo WhatsApp. Nessa primeira conversa, você conta o que procura e combinamos o melhor horário.</p></details></section>
+<section><h2 class="revelar">Para quem é</h2><ul class="revelar a1"><li>Ansiedade, angústia e sensação de travamento</li><li>Repetições nos relacionamentos e na vida afetiva</li><li>Luto, mudanças e decisões difíceis</li><li>Quem busca se conhecer com profundidade</li></ul></section>
+<section><h2 class="revelar">Sobre mim</h2><p class="revelar a1">Sou psicóloga formada há 12 anos, com percurso em psicanálise e atendimento clínico de adultos. Meu trabalho parte da escuta: cada pessoa chega com uma história singular, e é nela que o tratamento se apoia. Atendo em consultório no Recife e por vídeo para todo o Brasil.</p></section>
+<section><h2 class="revelar">Perguntas frequentes</h2><details class="revelar"><summary>Você atende on-line?</summary><p>Sim. As sessões on-line acontecem por vídeo, com o mesmo tempo e o mesmo cuidado das presenciais.</p></details><details class="revelar a1"><summary>Qual o valor e a duração da sessão?</summary><p>A sessão dura 50 minutos e custa R$ 220. O pagamento é feito por Pix ou transferência.</p></details><details class="revelar a2"><summary>Como marcamos a primeira conversa?</summary><p>Pelo WhatsApp. Nessa primeira conversa, você conta o que procura e combinamos o melhor horário.</p></details></section>
 <footer>Marina Duarte · CRP 02/00000 · Recife, PE · Atendimento presencial e on-line.<br>Demonstração criada por Jonas Araújo (sites.jonasaraujo.com) com dados fictícios, apenas para apresentar o modelo Editorial.</footer>
 </div>
 <div class="fixo"><a href="https://wa.me/5500000000000" target="_blank" rel="noopener">Agendar uma conversa no WhatsApp</a></div>
+<script>
+/* Kit de animação ao rolar (padrão do serviço) */
+(function(){
+  var els=document.querySelectorAll('.revelar');
+  if(!('IntersectionObserver' in window)){
+    els.forEach(function(el){el.classList.add('visivel');});
+    return;
+  }
+  var io=new IntersectionObserver(function(entradas){
+    entradas.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add('visivel');io.unobserve(en.target);}
+    });
+  },{threshold:0.12});
+  els.forEach(function(el){io.observe(el);});
+})();
+</script>
 </body>
 </html>
