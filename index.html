@@ -605,7 +605,7 @@
     new FormData(form).forEach(function(v,k){ dados[k]=v; });
     fetch('https://formsubmit.co/ajax/contatojonasaraujo@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(dados)})
     .then(function(r){ if(!r.ok) throw new Error('falha'); return r.json(); })
-    .then(function(){ form.style.display='none'; document.getElementById('form-ok').style.display='block'; })
+    .then(function(){ window.location.href='obrigado.html'; })
     .catch(function(){ enviar.disabled=false; enviar.textContent='Enviar o briefing'; document.getElementById('form-erro').style.display='block'; });
   });
 })();
