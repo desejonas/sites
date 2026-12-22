@@ -6,9 +6,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sites para Psicólogos — Jonas Araújo</title>
 <meta name="description" content="Landing pages para psicólogos divulgarem a psicoterapia no Google: escolha um modelo, preencha o briefing e receba o site pronto, com o clique no WhatsApp medido.">
+<meta name="theme-color" content="#f6f2ea">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:title" content="Sites para Psicólogos — Jonas Araújo">
+<meta property="og:description" content="Landing pages para psicólogos divulgarem a psicoterapia no Google: escolha um modelo, preencha o briefing e receba o site pronto, com o clique no WhatsApp medido.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sites.jonasaraujo.com/">
+<meta property="og:image" content="https://jonasaraujo.com/fotografia/bio.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
   :root{
     --papel:#f6f2ea; --tinta:#171512; --suave:#6f6a5e; --linha:#ddd5c6;
@@ -41,6 +49,8 @@
   .btn-cheio:hover{background:var(--destaque); border-color:var(--destaque)}
   .btn-vazio{background:transparent; color:var(--tinta)}
   .btn-vazio:hover{border-color:var(--destaque); color:var(--destaque)}
+  #btn-avancar,#btn-enviar,#pv-cta{background:var(--tinta); color:var(--papel); font:inherit; cursor:pointer}
+  #btn-avancar:hover,#btn-enviar:hover,#pv-cta:hover{background:var(--destaque); border-color:var(--destaque)}
   .hero .nota{margin-top:1rem; font-size:.9rem; color:var(--suave)}
   section{padding:3.2rem 0; border-top:1px solid var(--linha)}
   section h2{font-size:clamp(1.7rem,3.5vw,2.5rem); font-weight:800; margin-bottom:.7rem}
@@ -61,7 +71,7 @@
   .modelo h3{font-size:1.2rem}
   .modelo .num{font-size:.78rem; letter-spacing:.16em; color:var(--destaque); font-weight:700; text-transform:uppercase}
   .modelo p{font-size:.95rem; color:#4a463c; flex:1}
-  .modelo .acoes{display:flex; gap:.6rem; margin-top:.6rem}
+  .modelo .acoes{display:flex; flex-wrap:wrap; gap:.6rem; margin-top:.6rem}
   .mini-btn{font-size:.88rem; font-weight:700; text-decoration:none; border:1.2px solid var(--tinta); border-radius:999px; padding:.45rem .95rem}
   .mini-btn:hover{background:var(--tinta); color:var(--papel)}
   .mini-btn.claro{border-color:var(--linha); color:var(--suave)}
@@ -129,6 +139,7 @@
 .t-classico{background:#f7f5f0;color:#23252d}.t-classico h3{font-family:Georgia,serif}.t-classico .pv-btn{background:#31456b;color:#fff;border-radius:2px}
 .dores{display:grid;gap:.6rem;margin-top:1rem}
 .dores label{display:flex;gap:.7rem;align-items:flex-start;background:var(--cartao);border:1px solid var(--fio);border-radius:12px;padding:.9rem 1rem;cursor:pointer}
+.dores label:has(:checked){border-color:var(--destaque);background:rgba(200,80,46,.06)}
 .dores input{margin-top:.25rem;transform:scale(1.2)}
 #dores-retorno{margin-top:1rem;font-weight:600}
 /* formulário em etapas */
@@ -143,6 +154,7 @@
 .duas{display:grid;grid-template-columns:1fr 1fr;gap:1rem}@media(max-width:640px){.duas{grid-template-columns:1fr}}
 .opcoes{display:grid;gap:.55rem}
 .opcoes label{display:flex;gap:.65rem;align-items:flex-start;border:1px solid var(--fio);border-radius:12px;padding:.8rem .95rem;cursor:pointer;background:#fff}
+.opcoes label:has(:checked){border-color:var(--destaque);background:rgba(200,80,46,.06)}
 .opcoes input{margin-top:.2rem}
 .form-nav{display:flex;justify-content:space-between;gap:1rem;margin-top:1.4rem}
 .btn-sec{background:#fff;border:1px solid var(--fio);color:var(--tinta);padding:.85rem 1.6rem;border-radius:999px;font:inherit;font-weight:600;cursor:pointer}
