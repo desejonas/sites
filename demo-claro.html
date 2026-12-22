@@ -38,7 +38,7 @@ ul{padding-left:20px} li{margin-bottom:8px}
 .faq-icone{opacity:.6; font-weight:400; transition:transform .35s}
 .faq-item.aberto .faq-icone{transform:rotate(45deg)}
 .faq-item.aberto .faq-a{grid-template-rows:1fr}
-.faq-a{display:grid; grid-template-rows:0fr; transition:grid-template-rows .45s cubic-bezier(.22,.61,.36,1)}
+.faq-a{display:grid; grid-template-rows:0fr; transition:grid-template-rows .6s cubic-bezier(.25,.6,.25,1)}
 .faq-a-in{overflow:hidden; min-height:0}
 .faq-a p{margin-top:8px}
 
@@ -51,15 +51,15 @@ footer{padding:34px 0 110px;color:var(--suave);font-size:14px;border-top:1px sol
 .demo-aviso a{color:var(--acento)}
 
 /* Kit de animação ao rolar (padrão do serviço) */
-.revelar{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+.revelar{opacity:0;transform:translateY(16px);transition:opacity 1.15s cubic-bezier(.25,.6,.25,1),transform 1.15s cubic-bezier(.25,.6,.25,1)}
 .revelar.visivel{opacity:1;transform:none}
-.revelar.a1{transition-delay:90ms}
-.revelar.a2{transition-delay:180ms}
-.revelar.a3{transition-delay:270ms}
+.revelar.a1{transition-delay:140ms}
+.revelar.a2{transition-delay:280ms}
+.revelar.a3{transition-delay:420ms}
 @media (prefers-reduced-motion: reduce){.revelar{opacity:1;transform:none;transition:none}}
 
 /* Fotos: fade + zoom suave ao entrar na tela */
-.revelar-foto{opacity:0;transform:scale(1.045);transition:opacity .9s cubic-bezier(.22,.61,.36,1),transform .9s cubic-bezier(.22,.61,.36,1)}
+.revelar-foto{opacity:0;transform:scale(1.04);transition:opacity 1.5s cubic-bezier(.25,.6,.25,1),transform 1.5s cubic-bezier(.25,.6,.25,1)}
 .revelar-foto.visivel{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){.revelar-foto{opacity:1;transform:none;transition:none}}
 </style>
