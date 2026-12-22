@@ -13,6 +13,7 @@
   :root{
     --papel:#f6f2ea; --tinta:#171512; --suave:#6f6a5e; --linha:#ddd5c6;
     --destaque:#c8502e; --amarelo:#f2b705; --verde:#20503c;
+    --fio:#ddd5c6; --cartao:#ffffff; --acento:#c8502e;
     --raio:18px;
   }
   *{box-sizing:border-box; margin:0; padding:0}
@@ -153,8 +154,6 @@
 .obrigado{padding:4.2rem 0 1rem;text-align:left}
 .obrigado h1{font-size:clamp(2rem,5.4vw,3.2rem);margin-bottom:1rem}
 .passos-num{counter-reset:passo;display:grid;gap:1rem;margin:1.6rem 0}
-.passos-num .passo{counter-increment:passo}
-.passos-num .passo h3::before{content:counter(passo) ". "}
 .caixa-info{background:var(--cartao);border:1px solid var(--fio);border-radius:16px;padding:1.4rem 1.5rem;margin:1.4rem 0}
 </style>
 </head>
