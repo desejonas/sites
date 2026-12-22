@@ -37,6 +37,7 @@ ul{padding-left:20px} li{margin-bottom:8px}
 .faq-q{all:unset; box-sizing:border-box; cursor:pointer; display:flex; justify-content:space-between; align-items:baseline; gap:1rem; width:100%; font-weight:600}
 .faq-icone{opacity:.6; font-weight:400; transition:transform .35s}
 .faq-item.aberto .faq-icone{transform:rotate(45deg)}
+.faq-item.aberto .faq-a{grid-template-rows:1fr}
 .faq-a{display:grid; grid-template-rows:0fr; transition:grid-template-rows .45s cubic-bezier(.22,.61,.36,1)}
 .faq-a-in{overflow:hidden; min-height:0}
 .faq-a p{margin-top:8px}
@@ -56,6 +57,11 @@ footer{padding:34px 0 110px;color:var(--suave);font-size:14px;border-top:1px sol
 .revelar.a2{transition-delay:180ms}
 .revelar.a3{transition-delay:270ms}
 @media (prefers-reduced-motion: reduce){.revelar{opacity:1;transform:none;transition:none}}
+
+/* Fotos: fade + zoom suave ao entrar na tela */
+.revelar-foto{opacity:0;transform:scale(1.045);transition:opacity .9s cubic-bezier(.22,.61,.36,1),transform .9s cubic-bezier(.22,.61,.36,1)}
+.revelar-foto.visivel{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.revelar-foto{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -63,7 +69,7 @@ footer{padding:34px 0 110px;color:var(--suave);font-size:14px;border-top:1px sol
 <div class="wrap">
 <header><span class="logo">Eduardo Salles</span><span class="crp">CRP 04/00000 · Belo Horizonte, MG</span></header>
 <div class="hero">
-<div class="foto" aria-hidden="true">ES</div>
+<div class="foto revelar-foto" aria-hidden="true">ES</div>
 <h1 class="revelar">Psicoterapia com seriedade, sigilo e experiência.</h1>
 <p class="revelar a1">Há mais de 20 anos atendo adultos em Belo Horizonte e on-line. Um trabalho pautado pela ética, pela formação sólida e pelo respeito à singularidade de cada paciente.</p>
 <div class="preco revelar a2"><span class="chip">Sessão de 50 minutos: <b>R$ 250</b></span><span class="chip">Presencial e on-line</span></div>
@@ -78,7 +84,7 @@ footer{padding:34px 0 110px;color:var(--suave);font-size:14px;border-top:1px sol
 <script>
 /* Kit de animação ao rolar (padrão do serviço) */
 (function(){
-  var els=document.querySelectorAll('.revelar');
+  var els=document.querySelectorAll('.revelar,.revelar-foto');
   if(!('IntersectionObserver' in window)){
     els.forEach(function(el){el.classList.add('visivel');});
     return;
