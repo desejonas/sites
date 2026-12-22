@@ -94,7 +94,8 @@
   .pacote ul{list-style:none; font-size:.95rem; color:#3c382f; display:flex; flex-direction:column; gap:.45rem; flex:1}
   .pacote ul li::before{content:"— "; color:var(--destaque); font-weight:700}
   .mensais{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.2rem; margin-top:1.2rem}
-  .mensal{background:var(--tinta); color:var(--papel); border-radius:var(--raio); padding:1.5rem}
+  .mensal{background:var(--tinta); color:var(--papel); border-radius:var(--raio); padding:1.5rem; position:relative}
+  .mensal .cond-m{font-size:.85rem; color:#b9b2a2; margin-bottom:.9rem}
   .mensal h3{color:#fff}
   .mensal .preco{color:var(--amarelo)}
   .mensal p,.mensal li{color:#d8d2c4; font-size:.95rem}
@@ -203,7 +204,7 @@
       <a href="#modelos">Modelos</a>
       <a href="#exemplos">Exemplos</a>
       <a href="#como-funciona">Como funciona</a>
-      <a href="#precos">Preços</a>
+      <a href="#precos">Pacotes</a>
       <a href="#duvidas">Dúvidas</a>
       <a href="#briefing">Briefing</a>
     </nav>
@@ -218,14 +219,14 @@
     <p>Landing pages construídas a partir de modelos testados, prontas para o Google Ads e para o WhatsApp — dentro das regras de publicidade do Conselho Federal de Psicologia, por quem também é psicólogo.</p>
     <div class="cta-linha">
       <a class="btn btn-cheio" href="#modelos">Escolher um modelo</a>
-      <a class="btn btn-vazio" href="#precos">Ver preços</a>
+      <a class="btn btn-vazio" href="#precos">Ver pacotes</a>
     </div>
     <p class="nota">Sem mensalidade de hospedagem. Sem promessa de resultado. Com o clique no WhatsApp medido desde o primeiro dia.</p>
   </div>
 
   <section id="modelos">
     <h2 class="revelar">Quatro modelos. Uma só estratégia.</h2>
-    <p class="intro revelar a1">Você escolhe o desenho. A estrutura que converte não muda: abertura com nome e CRP, valor da sessão cedo, para quem é o atendimento, sobre você, perguntas frequentes e WhatsApp sempre à mão. Clique no cartão do modelo para escolhê-lo — a página desce sozinha para os pacotes, e cada escolha sua já vai montando o briefing. As demonstrações, com dados fictícios, abrem pelos botões de cada cartão.</p>
+    <p class="intro revelar a1">Você escolhe o desenho. A estrutura que converte não muda: abertura com nome e CRP, valor da sessão cedo, para quem é o atendimento, sobre você, perguntas frequentes e WhatsApp sempre à mão. Clique no cartão do modelo para escolhê-lo — a página desce sozinha para a etapa seguinte, e cada escolha sua já vai montando o briefing. As demonstrações, com dados fictícios, abrem pelos botões de cada cartão.</p>
     <div class="grade-modelos">
 
       <article class="modelo revelar a1">
@@ -285,7 +286,6 @@
       </article>
 
     </div>
-    <p class="aviso-preco">Quer algo fora dos quatro modelos — outra estrutura, outras páginas, outra identidade? Isso é projeto sob medida, com orçamento próprio: a partir de <strong>R$ 3.900</strong>.</p>
   </section>
 
 
@@ -313,7 +313,7 @@
         </div>
         <label for="pv-in-valor">Valor da sua sessão (R$)</label>
         <input type="number" id="pv-in-valor" min="0" step="10" placeholder="Ex.: 200">
-        <p style="margin-top:1.1rem"><a class="btn" href="#precos" id="pv-cta">Quero um site assim</a></p>
+        <p style="margin-top:1.1rem"><a class="btn" href="#reconhece" id="pv-cta">Quero um site assim</a></p>
       </div>
       <div class="pv-moldura" aria-live="polite">
         <div class="pv-topo"><span>● ● ●</span><span id="pv-url">seusite.com.br</span></div>
@@ -323,7 +323,7 @@
           <h3 id="pv-promessa">Psicoterapia para quem procura um espaço de escuta de verdade.</h3>
           <p>Atendimento on-line e presencial, com hora marcada e sigilo garantido.</p>
           <span class="pv-chip">Sessão: <b id="pv-valor">R$ 200</b></span><br>
-          <a class="pv-btn" id="pv-btn" href="#briefing">Conversar no WhatsApp</a>
+          <span class="pv-btn" id="pv-btn">Conversar no WhatsApp</span>
         </div>
       </div>
     </div>
@@ -371,7 +371,7 @@
   </section>
 
   <section id="precos">
-    <h2 class="revelar">Preços</h2>
+    <h2 class="revelar">Pacotes</h2>
     <p class="intro revelar a1">Preço fechado, por pacote — não por hora. Você sabe quanto custa antes de começar. Clique num pacote para escolhê-lo: a página desce até o briefing com a sua escolha já marcada.</p>
     <div class="grade-precos">
 
@@ -407,20 +407,6 @@
         <p class="dica-clique">Clique no cartão para escolher este pacote.</p>
       </article>
 
-      <article class="pacote revelar a3" data-pacote="Sob medida — a partir de R$ 3.900">
-        <h3>Sob medida</h3>
-        <p><span class="escolhido">✓ Escolhido</span></p>
-        <p class="preco"><small>a partir de</small> R$ 3.900</p>
-        <p class="cond">Orçamento após conversa sobre o escopo</p>
-        <ul>
-          <li>Estrutura fora dos modelos</li>
-          <li>Páginas adicionais</li>
-          <li>Identidade visual criada do zero</li>
-          <li>Escopo e prazo fechados por escrito</li>
-        </ul>
-        <p class="dica-clique">Clique no cartão para escolher este pacote.</p>
-      </article>
-
     </div>
 
 
@@ -432,6 +418,7 @@
         <p class="cond">Combina com qualquer pacote · clique no cartão para adicionar</p>
         <ul>
           <li>Além de psicólogo, também sou fotógrafo: o ensaio é feito por mim</li>
+          <li>Só para quem mora em Recife: o ensaio é presencial, comigo, no estúdio</li>
           <li>Sessão em estúdio de 1 a 2 horas, com até 3 looks</li>
           <li>20 fotos tratadas, escolhidas com você</li>
           <li>Retratos pensados pros espaços do site: abertura, sobre e consultório</li>
@@ -444,6 +431,7 @@
         <h3>Acompanhamento do site</h3>
         <p><span class="escolhido">✓ Adicionado</span></p>
         <p class="preco">R$ 190<small> /mês</small></p>
+        <p class="cond-m">Clique no cartão para adicionar</p>
         <ul>
           <li>Pequenos ajustes de texto, foto e preço</li>
           <li>Conferência de links, WhatsApp e medição</li>
@@ -451,9 +439,11 @@
         </ul>
       </article>
       <article class="mensal revelar a3" data-adicional="Site + gestão do Ads — R$ 690/mês">
+        <span class="selo">Recomendado</span>
         <h3>Site + gestão do Ads</h3>
         <p><span class="escolhido">✓ Adicionado</span></p>
         <p class="preco">R$ 690<small> /mês</small></p>
+        <p class="cond-m">Clique no cartão para adicionar</p>
         <ul>
           <li>Tudo do acompanhamento do site</li>
           <li>Otimização contínua da campanha de busca</li>
@@ -477,20 +467,19 @@
 
   <section id="briefing">
     <h2 class="revelar">Comece pelo briefing</h2>
-    <p class="intro revelar a1">O formulário fica aqui mesmo, nesta página, em 4 etapas curtas — e as escolhas que você fez acima, clicando nos cartões de modelo, pacote e adicionais, já chegam marcadas nele. Ao enviar, ele chega direto para mim — e com ele preenchido eu já consigo criar o seu site, sem você repetir informação depois.</p>
+    <p class="intro revelar a1">O briefing já começou: as escolhas que você fez clicando nos cartões — modelo, pacote e adicionais — já estão guardadas no quadro abaixo. Aqui são só as outras perguntas, em 3 etapas curtas, sem repetir o que você já escolheu. Ao enviar, ele chega direto para mim — e com ele preenchido eu já consigo criar o seu site.</p>
     <div class="form-caixa">
       <div id="resumo-escolhas">
         <p><strong>Suas escolhas até aqui</strong> — elas já fazem parte do briefing:</p>
         <p style="margin-top:.35rem">Modelo: <strong id="res-modelo">a escolher</strong> · Pacote: <strong id="res-pacote">a escolher</strong> · Adicionais: <strong id="res-adicionais">nenhum</strong></p>
-        <p style="font-size:.88rem; color:var(--suave); margin-top:.35rem">Faltou escolher alguma coisa? Volte às seções de modelos e preços e clique nos cartões — ou marque direto na Etapa 1, aqui embaixo.</p>
+        <p style="font-size:.88rem; color:var(--suave); margin-top:.35rem">Faltou escolher alguma coisa? É só voltar às seções de modelos e pacotes e clicar nos cartões — este quadro se atualiza na hora.</p>
       </div>
       <div class="etapas-barra"><i id="barra"></i></div>
       <form id="briefing-form" novalidate>
-        <div class="etapa ativa" data-etapa="1">
-          <h3>Etapa 1 de 4 — Modelo e pacote</h3>
+        <div style="display:none" aria-hidden="true">
           <div class="campo"><label>Qual modelo você escolheu? <span class="obrig">*</span></label>
             <div class="opcoes" id="f-modelos">
-              <label><input type="radio" name="modelo" value="1 — Editorial" required><span><strong>Modelo 1 · Editorial</strong> — o do meu próprio site</span></label>
+              <label><input type="radio" name="modelo" value="1 — Editorial" required><span><strong>Modelo 1 · Editorial</strong></span></label>
               <label><input type="radio" name="modelo" value="2 — Escuro e contido"><span><strong>Modelo 2 · Escuro e contido</strong></span></label>
               <label><input type="radio" name="modelo" value="3 — Claro e acolhedor"><span><strong>Modelo 3 · Claro e acolhedor</strong></span></label>
               <label><input type="radio" name="modelo" value="4 — Clássico e sóbrio"><span><strong>Modelo 4 · Clássico e sóbrio</strong></span></label>
@@ -500,18 +489,17 @@
             <div class="opcoes">
               <label><input type="radio" name="pacote" value="Só a página — R$ 1.490" required><span><strong>Só a página</strong> — R$ 1.490</span></label>
               <label><input type="radio" name="pacote" value="Página + Google Ads — R$ 2.390"><span><strong>Página + Google Ads</strong> — R$ 2.390 (o mais escolhido)</span></label>
-              <label><input type="radio" name="pacote" value="Sob medida — a partir de R$ 3.900"><span><strong>Sob medida</strong> — a partir de R$ 3.900</span></label>
               <label><input type="radio" name="pacote" value="Ainda não sei"><span>Ainda não sei — quero conversar antes</span></label>
             </div></div>
           <div class="campo"><label>Adicionais (opcional)</label>
             <div class="opcoes">
-              <label><input type="checkbox" name="adicionais" value="Ensaio fotográfico profissional — R$ 600"><span><strong>Ensaio fotográfico profissional</strong> — R$ 600 (fotos suas, feitas por mim, já pensadas pro site)</span></label>
+              <label><input type="checkbox" name="adicionais" value="Ensaio fotográfico profissional — R$ 600"><span><strong>Ensaio fotográfico profissional</strong> — R$ 600 (fotos suas, feitas por mim, já pensadas pro site — só para quem mora em Recife, pois o ensaio é presencial)</span></label>
               <label><input type="checkbox" name="adicionais" value="Acompanhamento do site — R$ 190/mês"><span><strong>Acompanhamento do site</strong> — R$ 190/mês</span></label>
               <label><input type="checkbox" name="adicionais" value="Site + gestão do Ads — R$ 690/mês"><span><strong>Site + gestão do Ads</strong> — R$ 690/mês</span></label>
             </div></div>
         </div>
-        <div class="etapa" data-etapa="2">
-          <h3>Etapa 2 de 4 — Você</h3>
+        <div class="etapa ativa" data-etapa="1">
+          <h3>Etapa 1 de 3 — Você</h3>
           <div class="duas">
             <div class="campo"><label for="f-nome">Nome completo (como sai no CRP) <span class="obrig">*</span></label><input id="f-nome" name="nome" type="text" required autocomplete="name"></div>
             <div class="campo"><label for="f-crp">CRP <span class="obrig">*</span></label><input id="f-crp" name="crp" type="text" placeholder="Ex.: 02/12345" required></div>
@@ -522,8 +510,8 @@
           </div>
           <div class="campo"><label for="f-foto">Link da sua foto profissional (Drive, Instagram ou outro)</label><input id="f-foto" name="foto" type="url" placeholder="https://"></div>
         </div>
-        <div class="etapa" data-etapa="3">
-          <h3>Etapa 3 de 4 — Sua clínica</h3>
+        <div class="etapa" data-etapa="2">
+          <h3>Etapa 2 de 3 — Sua clínica</h3>
           <div class="campo"><label for="f-publico">Quem você atende? (público e principais temas)</label><input id="f-publico" name="publico" type="text" placeholder="Ex.: adultos; ansiedade, relacionamentos, luto"></div>
           <div class="campo"><label>Como você atende?</label>
             <div class="opcoes">
@@ -537,8 +525,8 @@
           </div>
           <div class="campo"><label for="f-valor">Valor da sessão (R$)</label><input id="f-valor" name="valor" type="text" placeholder="Ex.: 200"></div>
         </div>
-        <div class="etapa" data-etapa="4">
-          <h3>Etapa 4 de 4 — Textos e últimos detalhes</h3>
+        <div class="etapa" data-etapa="3">
+          <h3>Etapa 3 de 3 — Textos e últimos detalhes</h3>
           <div class="campo"><label for="f-sobre">Sobre você (formação, abordagem, trajetória) — pode ser rascunho</label><textarea id="f-sobre" name="sobre"></textarea></div>
           <div class="campo"><label for="f-atend">Sobre o atendimento (como é a terapia com você, para quem é)</label><textarea id="f-atend" name="sobre_atendimento"></textarea></div>
           <div class="duas">
@@ -642,7 +630,7 @@
         if(!form.querySelector('input[name="'+campos[i].name+'"]:checked')){alert('Escolha uma opção para continuar.');return false;}
       } else if(!campos[i].value.trim()){alert('Preencha o campo "'+campos[i].closest('.campo').querySelector('label').textContent.replace('*','').trim()+'" para continuar.');campos[i].focus();return false;}
     }
-    if(atual===1){
+    if(atual===0){
       var em=document.getElementById('f-email');
       if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value)){alert('Confira o e-mail, por favor.');em.focus();return false;}
     }
@@ -658,12 +646,17 @@
   });
   form.addEventListener('submit',function(ev){
     ev.preventDefault(); if(!valida()) return;
+    if(!form.querySelector('input[name="modelo"]:checked') || !form.querySelector('input[name="pacote"]:checked')){
+      alert('Falta escolher o modelo e o pacote: é só clicar nos cartões das seções Modelos e Pacotes, aqui em cima, que o briefing se monta sozinho.');
+      document.getElementById('modelos').scrollIntoView({behavior:'smooth'});
+      return;
+    }
     enviar.disabled=true; enviar.textContent='Enviando…';
     var dados={_subject:'Novo briefing — Sites para Psicólogos',_template:'table',_captcha:'false'};
     new FormData(form).forEach(function(v,k){ dados[k]=v; });
     fetch('https://formsubmit.co/ajax/contatojonasaraujo@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(dados)})
     .then(function(r){ if(!r.ok) throw new Error('falha'); return r.json(); })
-    .then(function(){ window.location.href='obrigado.html'; })
+    .then(function(){ try{ localStorage.removeItem('briefing-sites-psis'); }catch(e){} window.location.href='obrigado.html'; })
     .catch(function(){ enviar.disabled=false; enviar.textContent='Enviar o briefing'; document.getElementById('form-erro').style.display='block'; });
   });
 })();
@@ -700,7 +693,7 @@
       var r=document.querySelectorAll('#f-modelos input[name="modelo"]')[parseInt(b.dataset.modelo,10)-1];
       if(r) r.checked=true;
       sincroniza();
-      document.getElementById('precos').scrollIntoView({behavior:'smooth'});
+      document.getElementById('monte').scrollIntoView({behavior:'smooth'});
     });
   });
   document.querySelectorAll('[data-pacote]').forEach(function(card){
@@ -708,14 +701,29 @@
       var r=document.querySelector('input[name="pacote"][value="'+card.dataset.pacote+'"]');
       if(r) r.checked=true;
       sincroniza();
-      document.getElementById('briefing').scrollIntoView({behavior:'smooth'});
+      document.getElementById('duvidas').scrollIntoView({behavior:'smooth'});
     });
   });
+  var MENSAIS=['Acompanhamento do site — R$ 190/mês','Site + gestão do Ads — R$ 690/mês'];
+  function desmarcaOutroMensal(valorMarcado){
+    MENSAIS.forEach(function(v){
+      if(v!==valorMarcado){
+        var o=document.querySelector('input[name="adicionais"][value="'+v+'"]');
+        if(o) o.checked=false;
+      }
+    });
+  }
   document.querySelectorAll('[data-adicional]').forEach(function(card){
     card.addEventListener('click',function(){
       var c=document.querySelector('input[name="adicionais"][value="'+card.dataset.adicional+'"]');
       if(c) c.checked=!c.checked;
+      if(c && c.checked && MENSAIS.indexOf(card.dataset.adicional)>=0) desmarcaOutroMensal(card.dataset.adicional);
       sincroniza();
+    });
+  });
+  document.querySelectorAll('input[name="adicionais"]').forEach(function(c){
+    c.addEventListener('change',function(){
+      if(c.checked && MENSAIS.indexOf(c.value)>=0){ desmarcaOutroMensal(c.value); sincroniza(); }
     });
   });
   document.getElementById('briefing-form').addEventListener('change',sincroniza);
@@ -758,5 +766,44 @@
 })();
 </script>
 
+
+<script>
+// Persistencia do briefing: atualizar a pagina volta ao topo sem perder o que foi preenchido
+(function(){
+  var CHAVE='briefing-sites-psis', form=document.getElementById('briefing-form');
+  if(!form) return;
+  function salvar(){
+    var d={};
+    form.querySelectorAll('input,textarea,select').forEach(function(el){
+      if(!el.name) return;
+      if(el.type==='radio'){ if(el.checked) d[el.name]=el.value; }
+      else if(el.type==='checkbox'){ if(!d[el.name]) d[el.name]=[]; if(el.checked) d[el.name].push(el.value); }
+      else d[el.name]=el.value;
+    });
+    var n=document.getElementById('pv-in-nome'), v=document.getElementById('pv-in-valor');
+    if(n) d._pvNome=n.value; if(v) d._pvValor=v.value;
+    try{ localStorage.setItem(CHAVE, JSON.stringify(d)); }catch(e){}
+  }
+  function restaurar(){
+    var d=null;
+    try{ d=JSON.parse(localStorage.getItem(CHAVE)||'null'); }catch(e){}
+    if(!d) return;
+    form.querySelectorAll('input,textarea,select').forEach(function(el){
+      if(!el.name || !(el.name in d)) return;
+      if(el.type==='radio') el.checked=(d[el.name]===el.value);
+      else if(el.type==='checkbox') el.checked=(d[el.name]||[]).indexOf(el.value)>=0;
+      else el.value=d[el.name];
+    });
+    var n=document.getElementById('pv-in-nome'), v=document.getElementById('pv-in-valor');
+    if(n && d._pvNome){ n.value=d._pvNome; n.dispatchEvent(new Event('input')); }
+    if(v && d._pvValor){ v.value=d._pvValor; v.dispatchEvent(new Event('input')); }
+    form.dispatchEvent(new Event('change'));
+  }
+  form.addEventListener('input',salvar);
+  form.addEventListener('change',salvar);
+  ['pv-in-nome','pv-in-valor'].forEach(function(id){ var el=document.getElementById(id); if(el) el.addEventListener('input',salvar); });
+  restaurar();
+})();
+</script>
 </body>
 </html>
