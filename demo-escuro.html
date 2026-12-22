@@ -33,9 +33,16 @@ section h2{font-size:27px;margin-bottom:16px}
 section p, section li{color:var(--suave)}
 ul{padding-left:20px} li{margin-bottom:8px}
 .foto{width:118px;height:118px;border-radius:4px;background:var(--acento);color:#141414;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:42px;font-weight:700;margin-bottom:22px}
-details{border:1px solid var(--fio);background:var(--cartao);border-radius:12px;padding:16px 18px;margin-bottom:10px}
-summary{cursor:pointer;font-weight:600}
-details p{margin-top:8px}
+.faq-item{border:1px solid var(--fio);background:var(--cartao);border-radius:12px;padding:16px 18px;margin-bottom:10px}
+.faq-q{all:unset; box-sizing:border-box; cursor:pointer; display:flex; justify-content:space-between; align-items:baseline; gap:1rem; width:100%; font-weight:600}
+.faq-icone{opacity:.6; font-weight:400; transition:transform .35s}
+.faq-item.aberto .faq-icone{transform:rotate(45deg)}
+.faq-a{display:grid; grid-template-rows:0fr; transition:grid-template-rows .45s cubic-bezier(.22,.61,.36,1)}
+.faq-a-in{overflow:hidden; min-height:0}
+.faq-a p{margin-top:8px}
+
+
+
 footer{padding:34px 0 110px;color:var(--suave);font-size:14px;border-top:1px solid var(--fio)}
 .fixo{position:fixed;left:0;right:0;bottom:0;background:var(--cartao);border-top:1px solid var(--fio);padding:12px 16px;text-align:center;z-index:10}
 .fixo a{color:var(--acento);font-weight:700;text-decoration:none;font-size:17px}
@@ -64,7 +71,7 @@ footer{padding:34px 0 110px;color:var(--suave);font-size:14px;border-top:1px sol
 </div>
 <section><h2 class="revelar">Para quem é</h2><ul class="revelar a1"><li>Sofrimento psíquico que não cede com conselhos</li><li>Questões de trabalho, desejo e posição na vida</li><li>Sintomas que retornam sem explicação aparente</li><li>Quem procura análise, não respostas prontas</li></ul></section>
 <section><h2 class="revelar">Sobre mim</h2><p class="revelar a1">Psicólogo e psicanalista, com formação continuada em escola de psicanálise e mais de uma década de clínica. Recebo cada caso como único: sem protocolos iguais para pessoas diferentes. Consultório na região central de São Paulo e atendimento on-line.</p></section>
-<section><h2 class="revelar">Perguntas frequentes</h2><details class="revelar"><summary>Quanto tempo dura um tratamento?</summary><p>Não há prazo fixo. A duração se constrói a partir do que aparece no trabalho, e pode ser conversada a qualquer momento.</p></details><details class="revelar a1"><summary>Qual o valor da sessão?</summary><p>R$ 280, com duração de 50 minutos. Formas de pagamento combinadas na primeira conversa.</p></details><details class="revelar a2"><summary>O atendimento on-line funciona?</summary><p>Funciona. A escuta se sustenta por vídeo, com sigilo e regularidade, como no consultório.</p></details></section>
+<section><h2 class="revelar">Perguntas frequentes</h2><div class="faq-item revelar"><button class="faq-q" aria-expanded="false">Quanto tempo dura um tratamento?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p>Não há prazo fixo. A duração se constrói a partir do que aparece no trabalho, e pode ser conversada a qualquer momento.</p></div></div></div><div class="faq-item revelar a1"><button class="faq-q" aria-expanded="false">Qual o valor da sessão?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p>R$ 280, com duração de 50 minutos. Formas de pagamento combinadas na primeira conversa.</p></div></div></div><div class="faq-item revelar a2"><button class="faq-q" aria-expanded="false">O atendimento on-line funciona?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p>Funciona. A escuta se sustenta por vídeo, com sigilo e regularidade, como no consultório.</p></div></div></div></section>
 <footer>Rafael Nogueira · CRP 06/00000 · São Paulo, SP · Atendimento presencial e on-line.<br>Demonstração criada por Jonas Araújo (sites.jonasaraujo.com) com dados fictícios, apenas para apresentar o modelo Escuro e contido.</footer>
 </div>
 <div class="fixo"><a href="https://wa.me/5500000000000" target="_blank" rel="noopener">Agendar uma conversa no WhatsApp</a></div>
@@ -82,6 +89,24 @@ footer{padding:34px 0 110px;color:var(--suave);font-size:14px;border-top:1px sol
     });
   },{threshold:0.12});
   els.forEach(function(el){io.observe(el);});
+})();
+</script>
+
+<script>
+/* Acordeao de FAQ (padrao do servico): hover abre no desktop, toque no mobile, um aberto por vez */
+(function(){
+  var itens=[].slice.call(document.querySelectorAll('.faq-item'));
+  if(!itens.length) return;
+  function abrir(it){itens.forEach(function(o){var on=o===it; o.classList.toggle('aberto',on); o.querySelector('.faq-q').setAttribute('aria-expanded',on?'true':'false');});}
+  function fechar(it){it.classList.remove('aberto'); it.querySelector('.faq-q').setAttribute('aria-expanded','false');}
+  itens.forEach(function(it){it.querySelector('.faq-q').addEventListener('click',function(){it.classList.contains('aberto')?fechar(it):abrir(it);});});
+  if(window.matchMedia('(hover: hover) and (pointer: fine)').matches){
+    var t;
+    itens.forEach(function(it){
+      it.addEventListener('mouseenter',function(){clearTimeout(t); abrir(it);});
+      it.addEventListener('mouseleave',function(){t=setTimeout(function(){fechar(it);},250);});
+    });
+  }
 })();
 </script>
 </body>
