@@ -178,7 +178,10 @@
   @media (prefers-reduced-motion: reduce){.revelar{opacity:1; transform:none; transition:none}}
   .faq-item{border-bottom:1px solid var(--linha); padding:1rem 0}
   .faq-q{all:unset; box-sizing:border-box; cursor:pointer; display:flex; justify-content:space-between; align-items:baseline; gap:1rem; width:100%; font-weight:700; font-family:"Bricolage Grotesque",sans-serif; font-size:1.05rem; color:var(--tinta); transition:color .25s}
-  .faq-item:hover .faq-q, .faq-item.aberto .faq-q{color:var(--destaque)}
+  .faq-q{padding:1.05rem 1rem; border-radius:14px; transition:background .3s, color .25s}
+  .faq-item:hover .faq-q, .faq-item.aberto .faq-q{background:var(--destaque); color:var(--papel)}
+  .faq-item:hover .faq-icone, .faq-item.aberto .faq-icone{color:var(--papel)}
+  .faq-a-in{padding:0 1rem}
   .faq-icone{color:var(--destaque); font-weight:400; transition:transform .35s}
   .faq-item.aberto .faq-icone{transform:rotate(45deg)}
   .faq-a{display:grid; grid-template-rows:0fr; transition:grid-template-rows .6s cubic-bezier(.25,.6,.25,1)}
@@ -742,7 +745,7 @@
     entradas.forEach(function(en){
       if(en.isIntersecting){en.target.classList.add('visivel');io.unobserve(en.target);}
     });
-  },{threshold:0.12});
+  },{threshold:0,rootMargin:'0px 0px 80px 0px'});
   els.forEach(function(el){io.observe(el);});
 })();
 </script>
