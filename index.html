@@ -101,9 +101,9 @@
   .mensal ul li::before{content:"— "; color:var(--amarelo); font-weight:700}
   .aviso-preco{margin-top:1.4rem; font-size:.92rem; color:var(--suave); max-width:720px}
   /* FAQ */
-  details{border-bottom:1px solid var(--linha); padding:1rem 0}
-  details summary{cursor:pointer; font-weight:700; font-family:"Bricolage Grotesque",sans-serif; font-size:1.05rem}
-  details p{margin-top:.6rem; color:#3c382f; max-width:720px}
+  
+  
+  
   /* Formulário */
   .form-caixa{background:#fff; border:1px solid var(--linha); border-radius:var(--raio); padding:1.8rem}
   .form-caixa ul{list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:.5rem 1.5rem; margin:1rem 0 1.6rem; font-size:.96rem; color:#3c382f}
@@ -171,6 +171,22 @@
 .dica-clique{margin-top:1rem;font-size:.85rem;color:var(--suave)}
 #resumo-escolhas{background:#faf6ec;border:1px dashed var(--linha);border-radius:12px;padding:1rem 1.2rem;margin-bottom:1.4rem;font-size:.97rem}
 #resumo-escolhas strong{color:var(--destaque)}
+
+  .revelar{opacity:0; transform:translateY(16px); transition:opacity 1.15s cubic-bezier(.25,.6,.25,1),transform 1.15s cubic-bezier(.25,.6,.25,1)}
+  .revelar.visivel{opacity:1; transform:none}
+  .revelar.a1{transition-delay:140ms} .revelar.a2{transition-delay:280ms} .revelar.a3{transition-delay:420ms}
+  @media (prefers-reduced-motion: reduce){.revelar{opacity:1; transform:none; transition:none}}
+  .faq-item{border-bottom:1px solid var(--linha); padding:1rem 0}
+  .faq-q{all:unset; box-sizing:border-box; cursor:pointer; display:flex; justify-content:space-between; align-items:baseline; gap:1rem; width:100%; font-weight:700; font-family:"Bricolage Grotesque",sans-serif; font-size:1.05rem; color:var(--tinta); transition:color .25s}
+  .faq-item:hover .faq-q, .faq-item.aberto .faq-q{color:var(--destaque)}
+  .faq-icone{color:var(--destaque); font-weight:400; transition:transform .35s}
+  .faq-item.aberto .faq-icone{transform:rotate(45deg)}
+  .faq-a{display:grid; grid-template-rows:0fr; transition:grid-template-rows .6s cubic-bezier(.25,.6,.25,1)}
+  .faq-item.aberto .faq-a{grid-template-rows:1fr}
+  .faq-a-in{overflow:hidden; min-height:0}
+  .faq-a p{margin-top:.6rem; color:#3c382f; max-width:720px}
+  .faq-a .f-maior{font-size:1.08rem; font-weight:600; color:var(--tinta); line-height:1.45}
+  .faq-a .f-menor{display:block; margin-top:.35rem; color:var(--suave); font-size:.97rem; font-weight:400}
 </style>
 </head>
 <body>
@@ -203,11 +219,11 @@
   </div>
 
   <section id="modelos">
-    <h2>Quatro modelos. Uma só estratégia.</h2>
-    <p class="intro">Você escolhe o desenho. A estrutura que converte não muda: abertura com nome e CRP, valor da sessão cedo, para quem é o atendimento, sobre você, perguntas frequentes e WhatsApp sempre à mão. Clique no cartão do modelo para escolhê-lo — a página desce sozinha para os pacotes, e cada escolha sua já vai montando o briefing. As demonstrações, com dados fictícios, abrem pelos botões de cada cartão.</p>
+    <h2 class="revelar">Quatro modelos. Uma só estratégia.</h2>
+    <p class="intro revelar a1">Você escolhe o desenho. A estrutura que converte não muda: abertura com nome e CRP, valor da sessão cedo, para quem é o atendimento, sobre você, perguntas frequentes e WhatsApp sempre à mão. Clique no cartão do modelo para escolhê-lo — a página desce sozinha para os pacotes, e cada escolha sua já vai montando o briefing. As demonstrações, com dados fictícios, abrem pelos botões de cada cartão.</p>
     <div class="grade-modelos">
 
-      <article class="modelo">
+      <article class="modelo revelar a1">
         <div class="mock m1"><div class="barra media"></div><div class="barra curta"></div><div class="foto"></div><div class="botao"></div></div>
         <div class="corpo">
           <p class="num">Modelo 1</p>
@@ -222,7 +238,7 @@
         </div>
       </article>
 
-      <article class="modelo">
+      <article class="modelo revelar a2">
         <div class="mock m2"><div class="barra media"></div><div class="barra curta"></div><div class="foto"></div><div class="botao"></div></div>
         <div class="corpo">
           <p class="num">Modelo 2</p>
@@ -236,7 +252,7 @@
         </div>
       </article>
 
-      <article class="modelo">
+      <article class="modelo revelar a3">
         <div class="mock m3"><div class="barra media"></div><div class="barra curta"></div><div class="foto"></div><div class="botao"></div></div>
         <div class="corpo">
           <p class="num">Modelo 3</p>
@@ -250,7 +266,7 @@
         </div>
       </article>
 
-      <article class="modelo">
+      <article class="modelo revelar a1">
         <div class="mock m4"><div class="barra media"></div><div class="barra curta"></div><div class="foto"></div><div class="botao"></div></div>
         <div class="corpo">
           <p class="num">Modelo 4</p>
@@ -270,8 +286,8 @@
 
 
   <section id="monte">
-    <h2>Veja o seu site nascer</h2>
-    <p class="intro">Escreva o seu nome, escolha um modelo e uma cor — a prévia ao lado muda na hora. É uma amostra simplificada: a página de verdade leva a sua foto, os seus textos e o seu valor.</p>
+    <h2 class="revelar">Veja o seu site nascer</h2>
+    <p class="intro revelar a1">Escreva o seu nome, escolha um modelo e uma cor — a prévia ao lado muda na hora. É uma amostra simplificada: a página de verdade leva a sua foto, os seus textos e o seu valor.</p>
     <div class="pv">
       <div class="pv-controles">
         <label for="pv-in-nome">Seu nome</label>
@@ -310,8 +326,8 @@
   </section>
 
   <section id="reconhece">
-    <h2>Você se reconhece?</h2>
-    <p class="intro">Marque o que já aconteceu com você. Sem cadastro, sem compromisso — é só para você enxergar onde a sua clínica está perdendo paciente.</p>
+    <h2 class="revelar">Você se reconhece?</h2>
+    <p class="intro revelar a1">Marque o que já aconteceu com você. Sem cadastro, sem compromisso — é só para você enxergar onde a sua clínica está perdendo paciente.</p>
     <div class="dores" id="dores">
       <label><input type="checkbox" value="1"><span>Quem procura psicólogo na sua cidade encontra os seus colegas no Google — você, não.</span></label>
       <label><input type="checkbox" value="1"><span>Sua agenda depende quase só de indicação, e indicação não tem ritmo.</span></label>
@@ -322,10 +338,10 @@
   </section>
 
   <section id="exemplos">
-    <h2>Exemplos reais</h2>
-    <p class="intro">O exemplo real é um só: o meu, já no ar e medindo conversão. Os sites de clientes não aparecem aqui com nome, foto ou dados — o trabalho de cada cliente fica guardado na pasta dele, e o que se mostra publicamente são os modelos, com profissionais fictícios.</p>
+    <h2 class="revelar">Exemplos reais</h2>
+    <p class="intro revelar a1">O exemplo real é um só: o meu, já no ar e medindo conversão. Os sites de clientes não aparecem aqui com nome, foto ou dados — o trabalho de cada cliente fica guardado na pasta dele, e o que se mostra publicamente são os modelos, com profissionais fictícios.</p>
     <div class="grade-modelos">
-      <article class="modelo">
+      <article class="modelo revelar a2">
         <div class="corpo">
           <p class="num">Exemplo 1 · No ar</p>
           <h3>Jonas Araújo — Psicoterapia on-line</h3>
@@ -335,7 +351,7 @@
           </div>
         </div>
       </article>
-      <article class="modelo">
+      <article class="modelo revelar a3">
         <div class="corpo">
           <p class="num">Exemplo 2 · Demonstrações</p>
           <h3>Os modelos, com profissionais fictícios</h3>
@@ -349,23 +365,23 @@
   </section>
 
   <section id="como-funciona">
-    <h2>Como funciona</h2>
-    <p class="intro">Do briefing ao ar, sem reunião infinita e sem você precisar entender de tecnologia.</p>
+    <h2 class="revelar">Como funciona</h2>
+    <p class="intro revelar a1">Do briefing ao ar, sem reunião infinita e sem você precisar entender de tecnologia.</p>
     <div class="passos">
-      <div class="passo"><h3>Escolha e briefing</h3><p>Você escolhe o modelo e o pacote clicando nos cartões da página — as escolhas já montam o briefing — e completa textos, foto, valor da sessão e dados do atendimento nas etapas finais.</p></div>
-      <div class="passo"><h3>Construção</h3><p>Eu monto a sua página a partir do modelo, com a sua identidade: cores, foto e textos nos lugares certos.</p></div>
-      <div class="passo"><h3>Uma rodada de ajustes</h3><p>Você revisa a página pronta e pede os ajustes em uma única rodada, dentro do modelo escolhido.</p></div>
-      <div class="passo"><h3>Publicação</h3><p>O site vai ao ar no seu domínio, com hospedagem sem custo mensal e o clique no WhatsApp medido.</p></div>
-      <div class="passo"><h3>Campanha, se quiser</h3><p>Com o pacote de Ads, a campanha de busca é montada na sua conta do Google, pronta para você ativar quando decidir.</p></div>
+      <div class="passo revelar a1"><h3>Escolha e briefing</h3><p>Você escolhe o modelo e o pacote clicando nos cartões da página — as escolhas já montam o briefing — e completa textos, foto, valor da sessão e dados do atendimento nas etapas finais.</p></div>
+      <div class="passo revelar a2"><h3>Construção</h3><p>Eu monto a sua página a partir do modelo, com a sua identidade: cores, foto e textos nos lugares certos.</p></div>
+      <div class="passo revelar a3"><h3>Uma rodada de ajustes</h3><p>Você revisa a página pronta e pede os ajustes em uma única rodada, dentro do modelo escolhido.</p></div>
+      <div class="passo revelar a1"><h3>Publicação</h3><p>O site vai ao ar no seu domínio, com hospedagem sem custo mensal e o clique no WhatsApp medido.</p></div>
+      <div class="passo revelar a2"><h3>Campanha, se quiser</h3><p>Com o pacote de Ads, a campanha de busca é montada na sua conta do Google, pronta para você ativar quando decidir.</p></div>
     </div>
   </section>
 
   <section id="precos">
-    <h2>Preços</h2>
-    <p class="intro">Preço fechado, por pacote — não por hora. Você sabe quanto custa antes de começar. Clique num pacote para escolhê-lo: a página desce até o briefing com a sua escolha já marcada.</p>
+    <h2 class="revelar">Preços</h2>
+    <p class="intro revelar a1">Preço fechado, por pacote — não por hora. Você sabe quanto custa antes de começar. Clique num pacote para escolhê-lo: a página desce até o briefing com a sua escolha já marcada.</p>
     <div class="grade-precos">
 
-      <article class="pacote" data-pacote="Só a página — R$ 1.490">
+      <article class="pacote revelar a1" data-pacote="Só a página — R$ 1.490">
         <h3>Só a página</h3>
         <p><span class="escolhido">✓ Escolhido</span></p>
         <p class="preco">R$ 1.490</p>
@@ -381,7 +397,7 @@
         <p class="dica-clique">Clique no cartão para escolher este pacote.</p>
       </article>
 
-      <article class="pacote recomendado" data-pacote="Página + Google Ads — R$ 2.390">
+      <article class="pacote recomendado revelar a2" data-pacote="Página + Google Ads — R$ 2.390">
         <span class="selo">Recomendado</span>
         <h3>Página + Google Ads</h3>
         <p><span class="escolhido">✓ Escolhido</span></p>
@@ -397,7 +413,7 @@
         <p class="dica-clique">Clique no cartão para escolher este pacote.</p>
       </article>
 
-      <article class="pacote" data-pacote="Sob medida — a partir de R$ 3.900">
+      <article class="pacote revelar a3" data-pacote="Sob medida — a partir de R$ 3.900">
         <h3>Sob medida</h3>
         <p><span class="escolhido">✓ Escolhido</span></p>
         <p class="preco"><small>a partir de</small> R$ 3.900</p>
@@ -415,7 +431,7 @@
 
 
     <div class="grade-precos" style="margin-top:1.2rem">
-      <article class="pacote" data-adicional="Ensaio fotográfico profissional — R$ 600">
+      <article class="pacote revelar a1" data-adicional="Ensaio fotográfico profissional — R$ 600">
         <h3>Adicional · Ensaio fotográfico profissional</h3>
         <p><span class="escolhido">✓ Adicionado</span></p>
         <p class="preco">R$ 600</p>
@@ -430,7 +446,7 @@
       </article>
     </div>
     <div class="mensais">
-      <article class="mensal" data-adicional="Acompanhamento do site — R$ 190/mês">
+      <article class="mensal revelar a2" data-adicional="Acompanhamento do site — R$ 190/mês">
         <h3>Acompanhamento do site</h3>
         <p><span class="escolhido">✓ Adicionado</span></p>
         <p class="preco">R$ 190<small> /mês</small></p>
@@ -440,7 +456,7 @@
           <li>1 rodada de ajustes por mês</li>
         </ul>
       </article>
-      <article class="mensal" data-adicional="Site + gestão do Ads — R$ 690/mês">
+      <article class="mensal revelar a3" data-adicional="Site + gestão do Ads — R$ 690/mês">
         <h3>Site + gestão do Ads</h3>
         <p><span class="escolhido">✓ Adicionado</span></p>
         <p class="preco">R$ 690<small> /mês</small></p>
@@ -457,32 +473,17 @@
   </section>
 
   <section id="duvidas">
-    <h2>Dúvidas frequentes</h2>
-    <details>
-      <summary>Eu já tenho Instagram. Preciso de um site?</summary>
-      <p>Para anunciar no Google, sim: quem busca “psicólogo on-line” ou “terapia” na sua cidade precisa cair numa página feita para essa busca, com caminho direto para o WhatsApp. O Instagram continua sendo sua vitrine; a landing page é a página de chegada do anúncio.</p>
-    </details>
-    <details>
-      <summary>Posso divulgar minha terapia no Google Ads?</summary>
-      <p>Pode, com cuidados: nome completo e CRP visíveis, nada de promessa de resultado e nada de depoimento de paciente, como pede o CFP. No Google, saúde não permite anúncio personalizado nem remarketing — por isso a campanha é construída sobre a intenção de quem está buscando agora.</p>
-    </details>
-    <details>
-      <summary>Em quanto tempo fica pronto?</summary>
-      <p>Com o briefing completo, o prazo típico é de 7 a 10 dias úteis até a publicação, incluindo a sua rodada de ajustes.</p>
-    </details>
-    <details>
-      <summary>O site é meu?</summary>
-      <p>Sim. O domínio é seu, a conta do Google Ads é sua e os acessos ficam com você. O resumo de entrega diz onde cada coisa mora.</p>
-    </details>
-    <details>
-      <summary>E se eu quiser mudar algo depois?</summary>
-      <p>Ajustes dentro do modelo podem ser pedidos avulsos ou pelo plano de acompanhamento mensal. Mudança de estrutura é um novo escopo, orçado antes — nunca cobrado de surpresa.</p>
-    </details>
+    <h2 class="revelar">Dúvidas frequentes</h2>
+    <div class="faq-item revelar"><button class="faq-q" aria-expanded="false">Eu já tenho Instagram. Preciso de um site?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p><span class="f-maior">Para anunciar no Google, sim: quem busca “psicólogo on-line” ou “terapia” na sua cidade precisa cair numa página feita para essa busca, com caminho direto para o WhatsApp.</span><span class="f-menor">O Instagram continua sendo sua vitrine; a landing page é a página de chegada do anúncio.</span></p></div></div></div>
+    <div class="faq-item revelar"><button class="faq-q" aria-expanded="false">Posso divulgar minha terapia no Google Ads?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p><span class="f-maior">Pode, com cuidados: nome completo e CRP visíveis, nada de promessa de resultado e nada de depoimento de paciente, como pede o CFP.</span><span class="f-menor">No Google, saúde não permite anúncio personalizado nem remarketing — por isso a campanha é construída sobre a intenção de quem está buscando agora.</span></p></div></div></div>
+    <div class="faq-item revelar"><button class="faq-q" aria-expanded="false">Em quanto tempo fica pronto?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p><span class="f-maior">Com o briefing completo, o prazo típico é de 7 a 10 dias úteis até a publicação, incluindo a sua rodada de ajustes.</span></p></div></div></div>
+    <div class="faq-item revelar"><button class="faq-q" aria-expanded="false">O site é meu?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p><span class="f-maior">Sim. O domínio é seu, a conta do Google Ads é sua e os acessos ficam com você.</span><span class="f-menor">O resumo de entrega diz onde cada coisa mora.</span></p></div></div></div>
+    <div class="faq-item revelar"><button class="faq-q" aria-expanded="false">E se eu quiser mudar algo depois?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p><span class="f-maior">Ajustes dentro do modelo podem ser pedidos avulsos ou pelo plano de acompanhamento mensal.</span><span class="f-menor">Mudança de estrutura é um novo escopo, orçado antes — nunca cobrado de surpresa.</span></p></div></div></div>
   </section>
 
   <section id="briefing">
-    <h2>Comece pelo briefing</h2>
-    <p class="intro">O formulário fica aqui mesmo, nesta página, em 4 etapas curtas — e as escolhas que você fez acima, clicando nos cartões de modelo, pacote e adicionais, já chegam marcadas nele. Ao enviar, ele chega direto para mim — e com ele preenchido eu já consigo criar o seu site, sem você repetir informação depois.</p>
+    <h2 class="revelar">Comece pelo briefing</h2>
+    <p class="intro revelar a1">O formulário fica aqui mesmo, nesta página, em 4 etapas curtas — e as escolhas que você fez acima, clicando nos cartões de modelo, pacote e adicionais, já chegam marcadas nele. Ao enviar, ele chega direto para mim — e com ele preenchido eu já consigo criar o seu site, sem você repetir informação depois.</p>
     <div class="form-caixa">
       <div id="resumo-escolhas">
         <p><strong>Suas escolhas até aqui</strong> — elas já fazem parte do briefing:</p>
@@ -729,5 +730,39 @@
   sincroniza();
 })();
 </script>
+<script>
+/* Kit de animação ao rolar (padrão do serviço) */
+(function(){
+  var els=document.querySelectorAll('.revelar,.revelar-foto');
+  if(!('IntersectionObserver' in window)){
+    els.forEach(function(el){el.classList.add('visivel');});
+    return;
+  }
+  var io=new IntersectionObserver(function(entradas){
+    entradas.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add('visivel');io.unobserve(en.target);}
+    });
+  },{threshold:0.12});
+  els.forEach(function(el){io.observe(el);});
+})();
+</script>
+<script>
+/* Acordeao de FAQ (padrao do servico): hover abre no desktop, toque no mobile, um aberto por vez */
+(function(){
+  var itens=[].slice.call(document.querySelectorAll('.faq-item'));
+  if(!itens.length) return;
+  function abrir(it){itens.forEach(function(o){var on=o===it; o.classList.toggle('aberto',on); o.querySelector('.faq-q').setAttribute('aria-expanded',on?'true':'false');});}
+  function fechar(it){it.classList.remove('aberto'); it.querySelector('.faq-q').setAttribute('aria-expanded','false');}
+  itens.forEach(function(it){it.querySelector('.faq-q').addEventListener('click',function(){it.classList.contains('aberto')?fechar(it):abrir(it);});});
+  if(window.matchMedia('(hover: hover) and (pointer: fine)').matches){
+    var t;
+    itens.forEach(function(it){
+      it.addEventListener('mouseenter',function(){clearTimeout(t); abrir(it);});
+      it.addEventListener('mouseleave',function(){t=setTimeout(function(){fechar(it);},250);});
+    });
+  }
+})();
+</script>
+
 </body>
 </html>
