@@ -128,6 +128,10 @@ section[id]{scroll-margin-top:58px} @media (max-width:760px){section[id]{scroll-
   .hero-grade>img{aspect-ratio:auto; height:100%}
   .hero-grade>.foto-ph{aspect-ratio:auto; height:100%}
 }
+
+  .citacao{text-align:center; max-width:700px; margin:0 auto}
+  .citacao p{font-family:"Inter",sans-serif; font-size:clamp(1.9rem,4.6vw,3.2rem); font-weight:600; line-height:1.22; color:var(--tinta)}
+  .citacao cite{display:block; margin-top:1rem; font-style:normal; color:var(--suave); font-size:1rem}
 </style>
   <script>
 if('scrollRestoration' in history)history.scrollRestoration='manual';
@@ -189,7 +193,14 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
     </div>
   </section>
 
-  <section>
+    <section>
+    <blockquote class="citacao revelar">
+      <p>Você não precisa estar pronto<br>para começar.</p>
+      <cite>— Alice Ferraz</cite>
+    </blockquote>
+  </section>
+
+<section>
     <h2 class="revelar">Como funciona</h2>
     <div class="colunas quadro">
     <div class="foto-lado foto-ph revelar-foto" aria-hidden="true"><svg viewBox="0 0 200 200" style="stroke:var(--tinta);fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round" aria-hidden="true"><path d="M150 168 V72"/><path d="M131 72 A19 13 0 0 1 169 72 Z" style="fill:var(--destaque)" stroke="none"/><path d="M138 92 l-4 7 M150 95 v8 M162 92 l4 7" style="stroke:var(--destaque)"/><rect x="45" y="76" width="76" height="60" rx="14"/><rect x="37" y="126" width="92" height="21" rx="9"/><rect x="29" y="102" width="14" height="36" rx="7"/><rect x="123" y="102" width="14" height="36" rx="7"/><path d="M53 95 h60" style="stroke:var(--destaque)"/><path d="M52 147 v15 M114 147 v15"/><path d="M22 168 h156" opacity=".3"/></svg></div>
