@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<title>Alice Ferraz — Psicoterapia | Demonstração do modelo Essencial</title>
+<meta name="description" content="Página de demonstração com profissional fictício, criada para mostrar o modelo Essencial do serviço Sites para Psicólogos.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--papel:#ffffff; --tinta:#111111; --suave:#6d6d6d; --linha:#e7e7e7; --destaque:#111111; --cartao:#fafafa}
+  *{box-sizing:border-box; margin:0; padding:0}
+  body{background:var(--papel); color:var(--tinta); font-family:"Inter",sans-serif; line-height:1.55; font-size:17px}
+  h1,h2,h3{font-family:"Inter",sans-serif; line-height:1.1}
+  .wrap{max-width:1320px; margin:0 auto; padding:0 2rem}
+  .demo-aviso{background:var(--cartao); border-bottom:1px solid var(--linha); text-align:center; font-size:.85rem; color:var(--suave); padding:.55rem 1rem}
+  .demo-aviso a{color:var(--destaque)}
+  .hero{padding:3.6rem 0 3rem}
+  .hero-grade{display:grid; grid-template-columns:1.15fr .85fr; column-gap:2.2rem; align-items:start}
+  .hero-grade>img, .hero-grade>.foto-ph{grid-column:2; grid-row:1 / span 7}
+  .rotulo{font-size:.8rem; letter-spacing:.18em; text-transform:uppercase; color:var(--destaque); font-weight:700; margin-bottom:.9rem}
+  .rotulo{white-space:nowrap}
+  @media (max-width:760px){ .rotulo{display:flex; justify-content:space-between; align-self:stretch; font-size:3.4vw; letter-spacing:.06em} }
+  .hero h1{font-size:clamp(2.2rem,5.4vw,3.6rem); font-weight:800}
+  .publicos{margin-top:.55rem; font-size:1.05rem; color:#4a4a4a}
+  @media (max-width:480px){ .publicos br{display:none} }
+  .hero .quem{margin-top:1.1rem; font-size:1.05rem; color:#4a4a4a; max-width:560px}
+  .hero img{width:100%; border-radius:999px 999px 20px 20px; display:block; aspect-ratio:4/4; object-fit:cover; object-position:center 15%}
+  .foto-ph{display:flex; align-items:center; justify-content:center; background:linear-gradient(155deg,#e4e4e4,#c7c7c7); color:#3d3d3d; font-family:"Inter",sans-serif; font-weight:700}
+  .hero .foto-ph{width:100%; border-radius:999px 999px 20px 20px; aspect-ratio:4/4; font-size:3.2rem}
+  .colunas{display:grid; grid-template-columns:1.5fr .8fr; gap:2.2rem; align-items:start}
+  .colunas .foto-lado{grid-column:2; grid-row:1; width:100%; border-radius:24px; display:block; aspect-ratio:4/5; object-fit:cover; object-position:center 0%}
+  .colunas .foto-ph{font-size:1.5rem}
+  .espaco-fotos{display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; margin-top:1.6rem}
+  .espaco-fotos img{width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:24px; display:block}
+  .colunas .miolo{grid-column:1; grid-row:1; min-width:0}
+  .colunas .grade{grid-template-columns:1fr}
+  .colunas .texto{max-width:none; background:var(--cartao); border-radius:24px; padding:1.6rem 1.7rem}
+  .preco-cedo{margin-top:1.4rem; display:flex; flex-wrap:wrap; gap:.4rem 1rem; align-items:baseline}
+  .preco-linha{margin-top:1.4rem}
+  .preco-linha .preco-cedo{margin-top:0}
+  .preco-linha .btn{margin-top:1.4rem}
+  .btn{display:inline-block; padding:.9rem 1.55rem; border-radius:999px; text-decoration:none; font-weight:700; background:var(--destaque); color:#fdfbf7; border:1.5px solid var(--destaque)}
+  .btn:hover{background:var(--tinta); border-color:var(--tinta)}
+  .fixo{position:fixed; right:max(1rem, calc((100vw - 1320px)/2 + 2rem)); bottom:1rem; background:var(--tinta); color:#fff; border:none; z-index:20; box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  section{padding:4.2rem 0; border-top:1px solid var(--linha)}
+  section h2{font-size:clamp(1.6rem,3.4vw,2.3rem); font-weight:800; margin-bottom:1.5rem; position:relative; padding-bottom:.6rem}
+  section h2::after{content:""; position:absolute; left:0; bottom:0; width:52px; height:3px; border-radius:2px; background:var(--destaque)}
+  section .intro{color:#4a4a4a; max-width:700px; margin:-.7rem 0 1.8rem}
+  .grade{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.4rem}
+  .cartao{background:var(--cartao); border:1px solid var(--linha); border-radius:24px; padding:1.6rem}
+  .cartao h3{font-size:1.15rem; margin-bottom:.45rem}
+  .cartao p{font-size:.96rem; color:#5c5c5c}
+  .cartao .frase{font-family:"Inter",sans-serif; font-weight:600; color:var(--destaque); margin-bottom:.5rem}
+  .texto{max-width:760px; color:#2b2b2b; display:flex; flex-direction:column; gap:1rem}
+  .faq-item{border-bottom:1px solid var(--linha); padding:1rem 0}
+  .faq-q{all:unset; box-sizing:border-box; cursor:pointer; display:flex; justify-content:space-between; align-items:baseline; gap:1rem; width:100%; font-weight:700; font-family:"Inter",sans-serif; font-size:1.05rem}
+  .faq-q{padding:1.05rem 1rem; border-radius:14px; transition:background .3s, color .25s}
+  .faq-item:hover .faq-q, .faq-item.aberto .faq-q{background:var(--destaque); color:var(--papel)}
+  .faq-item:hover .faq-icone, .faq-item.aberto .faq-icone{color:var(--papel)}
+  .faq-a-in{padding:0 1rem}
+  .faq-a .f-maior{font-size:1.1rem; font-weight:600; color:var(--tinta); line-height:1.45}
+  .faq-a .f-menor{display:block; margin-top:.35rem; color:var(--suave); font-size:.97rem}
+  .faq-icone{color:var(--destaque); font-weight:400; transition:transform .35s}
+  .faq-item.aberto .faq-icone{transform:rotate(45deg)}
+  .faq-item.aberto .faq-a{grid-template-rows:1fr}
+  .faq-a{display:grid; grid-template-rows:0fr; transition:grid-template-rows .6s cubic-bezier(.25,.6,.25,1)}
+  .faq-a-in{overflow:hidden; min-height:0}
+  .faq-a p{margin-top:.6rem; color:#4a4a4a}
+  .final{text-align:center; max-width:700px; margin:0 auto}
+  .final h2::after{left:50%; transform:translateX(-50%)}
+  .final .intro{margin-left:auto; margin-right:auto}
+  .final .frase-maior{font-size:1.12rem; font-weight:600; color:var(--tinta); line-height:1.45}
+  footer{border-top:1px solid var(--linha); padding:2rem 0 1.2rem; color:var(--suave); font-size:.92rem}
+  footer p+p{margin-top:.45rem}
+  .endereco{white-space:nowrap}
+  @media (max-width:760px){ .endereco{font-size:3.15vw} }
+  .f-nome{font-family:'Inter',sans-serif; font-size:1.12rem; color:var(--tinta)}
+  #agendar{padding-top:2.2rem}
+  .credito{margin-top:1rem; font-size:.8rem; opacity:.75}
+  .credito a{color:inherit; text-decoration:underline; text-underline-offset:3px}
+  @media (max-width:760px){
+    .espaco-fotos{grid-template-columns:1fr} footer{padding-bottom:5.6rem} }
+  footer strong{color:var(--tinta)}
+  @media (max-width:760px){ .hero{padding:2.2rem 0 2.2rem} .hero-grade{display:flex; flex-direction:column; gap:1.05rem; align-items:stretch} .hero .rotulo,.hero h1,.hero .quem,.hero .publicos,.hero .preco-linha{margin:0} .preco-linha{display:flex; align-items:center; justify-content:space-between; gap:1rem} .preco-linha{align-items:stretch} .preco-linha .preco-cedo{justify-content:center} .preco-linha .preco-cedo{flex:none} .preco-linha .btn{margin-top:0; display:flex; align-items:center; justify-content:center; padding:.55rem .9rem; font-size:.82rem; line-height:1.2; text-align:center; flex:1; min-width:0} .hero img, .hero .foto-ph{aspect-ratio:4/3.4} .q2{display:block} .wrap{padding:0 1.25rem} }
+  @media (max-width:1024px){ .hero-grade{column-gap:1.6rem} .colunas{gap:1.6rem} }
+  @media (max-width:760px){ .colunas{grid-template-columns:1fr; gap:1.4rem} .colunas .foto-lado{grid-column:1; grid-row:auto; aspect-ratio:4/3.4; object-position:center 10%} .foto-pc{object-position:center 20%} .colunas .miolo{grid-column:1; grid-row:auto} section{padding:2.6rem 0} .preco-cedo{flex-direction:column; align-items:flex-start} .fixo{left:0; right:0; bottom:0; border-radius:18px 18px 0 0; text-align:center; padding:1rem 1rem env(safe-area-inset-bottom); font-size:.95rem; line-height:1.2} }
+
+/* Kit de animação ao rolar (padrão do serviço) */
+.revelar{opacity:0;transform:translateY(16px);transition:opacity 1.15s cubic-bezier(.25,.6,.25,1),transform 1.15s cubic-bezier(.25,.6,.25,1)}
+.revelar.visivel{opacity:1;transform:none}
+.revelar.a1{transition-delay:140ms}
+.revelar.a2{transition-delay:280ms}
+.revelar.a3{transition-delay:420ms}
+@media (prefers-reduced-motion: reduce){.revelar{opacity:1;transform:none;transition:none}}
+
+  .colunas.quadro{align-items:stretch}
+  .colunas.quadro .miolo{display:flex; flex-direction:column; gap:1.2rem; height:100%}
+  .colunas.quadro .btn-secao{margin-top:auto; align-self:flex-start}
+  .colunas.inv{grid-template-columns:.8fr 1.5fr}
+  .colunas.inv .foto-lado{grid-column:1}
+  .colunas.inv .miolo{grid-column:2}
+  .colunas.estica{align-items:stretch}
+  .colunas.estica .miolo{height:100%}
+  .colunas.estica .texto{justify-content:flex-start; gap:1.1rem}
+  @media (max-width:760px){ .colunas.inv .foto-lado{grid-column:1} .colunas.inv .miolo{grid-column:1} }
+
+  img{-webkit-user-drag:none; -webkit-touch-callout:none; user-select:none}
+/* Fotos: fade + zoom suave ao entrar na tela */
+.revelar-foto{opacity:0;transform:scale(1.04);transition:opacity 1.5s cubic-bezier(.25,.6,.25,1),transform 1.5s cubic-bezier(.25,.6,.25,1)}
+.revelar-foto.visivel{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.revelar-foto{opacity:1;transform:none;transition:none}}
+@media (max-width:760px){ .colunas.inv{grid-template-columns:1fr} }
+</style>
+  <script>
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+(function(){
+  var recarregou=false;
+  try{ var n=performance.getEntriesByType('navigation')[0]; if(n) recarregou=(n.type==='reload'); }catch(e){}
+  if(!recarregou && window.performance && performance.navigation) recarregou=(performance.navigation.type===1);
+  if(!recarregou && location.hash) return;
+  function topo(){ window.scrollTo(0,0); }
+  topo();
+  window.addEventListener('pageshow',function(){ topo(); setTimeout(topo,50); setTimeout(topo,250); });
+  window.addEventListener('load',function(){ topo(); setTimeout(topo,50); setTimeout(topo,250); setTimeout(topo,500); });
+  window.addEventListener('beforeunload',topo);
+})();
+</script>
+</head>
+<body>
+<div class="demo-aviso">Página de demonstração do modelo <b>Essencial</b> — profissional e dados fictícios. <a href="https://sites.jonasaraujo.com">Voltar ao serviço</a></div>
+
+<main class="wrap">
+
+  <div class="hero">
+    <div class="hero-grade">
+      <p class="rotulo"><span>Psicoterapia</span> <span>em</span> <span>Brasília</span> <span>·</span> <span>On-line</span> <span>e</span> <span>presencial</span></p>
+      <h1 class="revelar">Um espaço simples e reservado para você se escutar.</h1>
+      <div class="foto-ph revelar-foto" aria-hidden="true">AF</div>
+      <p class="quem revelar a1"><strong>Alice Ferraz</strong> · Psicóloga clínica · CRP 01/00000</p>
+      <p class="publicos revelar a2">Psicoterapia de orientação humanista<br>
+      para <strong>adultos</strong>.</p>
+      <div class="preco-linha revelar a3">
+        <div class="preco-cedo">
+          <span style="font-family:'Inter',sans-serif; font-weight:800; font-size:1.45rem; line-height:1">R$ 230 <span style="font-weight:600; font-size:.95rem; color:var(--suave)">/ sessão</span></span>
+          <span style="color:var(--suave); font-size:.95rem; line-height:1">Sessões de 50 minutos</span>
+        </div>
+        <a class="btn" href="https://wa.me/5500000000000" target="_blank" rel="noopener">Fale comigo</a>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <h2 class="revelar">Para quem é</h2>
+    <p class="intro revelar a1">Sem fórmulas e sem pressa. Um espaço de escuta para olhar, com calma, para o que você vive. <span class="q2">Algumas das frentes do trabalho:</span></p>
+    <div class="grade">
+      <article class="cartao revelar">
+        <p class="frase">Nomear já é um começo.</p>
+        <h3>Ansiedade e inquietação</h3>
+        <p>Uma preocupação que não desliga, um mal-estar sem causa aparente. A terapia oferece um espaço para dar nome ao que você sente — e, a partir daí, compreendê-lo.</p>
+      </article>
+      <article class="cartao revelar a1">
+        <p class="frase">Cada perda pede o seu tempo.</p>
+        <h3>Luto e despedidas</h3>
+        <p>A morte de alguém, o fim de uma relação, uma fase que se encerra. O luto não tem prazo nem roteiro: tem um espaço para ser vivido, no seu ritmo.</p>
+      </article>
+      <article class="cartao revelar a2">
+        <p class="frase">Quem é você, além dos papéis?</p>
+        <h3>Identidade e escolhas</h3>
+        <p>Crises com o trabalho, com as expectativas dos outros, com a própria história. Um processo para se reconhecer — e escolher com mais clareza o que continua e o que muda.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="revelar">Como funciona</h2>
+    <div class="colunas quadro">
+    <div class="foto-lado foto-ph revelar-foto" aria-hidden="true">AF</div>
+    <div class="miolo grade">
+      <article class="cartao revelar">
+        <h3>A primeira conversa</h3>
+        <p>Um encontro inicial para você dizer o que procura e conhecer o espaço. Sem compromisso de seguir.</p>
+      </article>
+      <article class="cartao revelar a1">
+        <h3>As sessões</h3>
+        <p>Sessões de 50 minutos, uma vez por semana. Você fala no seu tempo; a escuta acompanha, sem julgamentos e sem atalhos.</p>
+      </article>
+      <article class="cartao revelar a2">
+        <h3>Sigilo profissional</h3>
+        <p>Tudo o que é dito é sigiloso, conforme o Código de Ética do Psicólogo — presencial ou on-line.</p>
+      </article>
+      <a class="btn btn-secao revelar a3" href="https://wa.me/5500000000000" target="_blank" rel="noopener">Tirar uma dúvida pelo WhatsApp</a>
+    </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="revelar">Sobre Alice Ferraz</h2>
+    <div class="colunas inv estica">
+    <div class="foto-lado foto-ph revelar-foto" aria-hidden="true">AF</div>
+    <div class="miolo texto revelar a1">
+      <p>Sou psicóloga clínica formada pela Universidade de Brasília (UnB). Há dez anos atendo adultos, com uma escuta de orientação humanista: centrada na pessoa, na sua experiência e no seu ritmo.</p>
+      <p>Minha prática se mantém com formação continuada, supervisão e terapia pessoal. Acredito em um trabalho simples na forma e profundo no efeito: presença, escuta e tempo.</p>
+      <p>Atendo presencialmente em Brasília e on-line para todo o Brasil.</p>
+    </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="revelar">Perguntas frequentes</h2>
+    <div class="faq-item revelar"><button class="faq-q" aria-expanded="false">Como funciona a primeira conversa?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p><span class="f-maior">É uma conversa para você contar o que procura e conhecer o meu jeito de trabalhar.</span><span class="f-menor">Se fizer sentido, combinamos horários e frequência para começar.</span></p>
+    </div></div></div>
+    <div class="faq-item revelar a1"><button class="faq-q" aria-expanded="false">As sessões podem ser on-line?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p><span class="f-maior">Sim, por videochamada, com a mesma duração e o mesmo sigilo.</span><span class="f-menor">Basta um lugar reservado e uma conexão estável.</span></p>
+    </div></div></div>
+    <div class="faq-item revelar a2"><button class="faq-q" aria-expanded="false">Com que frequência são as sessões?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p><span class="f-maior">Uma vez por semana, com 50 minutos por sessão.</span><span class="f-menor">A frequência é combinada com você e pode mudar ao longo do processo.</span></p>
+    </div></div></div>
+    <div class="faq-item revelar a1"><button class="faq-q" aria-expanded="false">Qual é o valor da sessão?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p><span class="f-maior">R$ 230, com pagamento por Pix ou transferência.</span><span class="f-menor">O mesmo valor para o presencial e o on-line.</span></p>
+    </div></div></div>
+    <div class="faq-item revelar"><button class="faq-q" aria-expanded="false">Você atende por convênio?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p><span class="f-maior">Não. O atendimento é particular.</span><span class="f-menor">Se o seu plano trabalha com reembolso, vale consultar as condições com a operadora.</span></p>
+    </div></div></div>
+    <div class="faq-item revelar a2"><button class="faq-q" aria-expanded="false">Quanto tempo dura o processo?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p><span class="f-maior">O tempo de cada pessoa. Não há prazo definido de antemão.</span><span class="f-menor">Isso é conversado ao longo do caminho — inclusive o momento de encerrar.</span></p>
+    </div></div></div>
+  </section>
+
+  <section id="agendar">
+    <div class="final revelar">
+      <h2 class="revelar">Um convite, sem pressa</h2>
+      <p class="intro"><span class="frase-maior">Se algo do que você leu aqui fez sentido para o seu momento,</span> uma primeira conversa pode ser um bom começo.</p>
+      <a class="btn" href="https://wa.me/5500000000000" target="_blank" rel="noopener">Agendar uma primeira conversa</a>
+    </div>
+  </section>
+
+</main>
+
+<a class="btn fixo" href="https://wa.me/5500000000000" target="_blank" rel="noopener">WhatsApp</a>
+
+<footer>
+  <div class="wrap">
+    <p class="f-nome"><strong>Alice Ferraz</strong></p>
+    <p>Psicóloga clínica · CRP 01/00000</p>
+    <p>Psicoterapia on-line e presencial</p>
+    <p>Atendimento presencial: Asa Sul, Brasília</p>
+    <p>On-line para todo o Brasil</p>
+    <p>Página de demonstração do modelo Essencial — profissional e dados fictícios.</p>
+    <p class="credito">Site criado por <a href="https://sites.jonasaraujo.com" target="_blank" rel="noopener">Jonas Araújo</a></p>
+  </div>
+</footer>
+
+<script>
+/* Kit de animação ao rolar (padrão do serviço) */
+(function(){
+  var els=document.querySelectorAll('.revelar,.revelar-foto');
+  if(!('IntersectionObserver' in window)){
+    els.forEach(function(el){el.classList.add('visivel');});
+    return;
+  }
+  var io=new IntersectionObserver(function(entradas){
+    entradas.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add('visivel');io.unobserve(en.target);}
+    });
+  },{threshold:0,rootMargin:'0px 0px 80px 0px'});
+  els.forEach(function(el){io.observe(el);});
+})();
+</script>
+
+<script>
+/* Acordeao de FAQ (padrao do servico): hover abre no desktop, toque no mobile, um aberto por vez */
+(function(){
+  var itens=[].slice.call(document.querySelectorAll('.faq-item'));
+  if(!itens.length) return;
+  function abrir(it){itens.forEach(function(o){var on=o===it; o.classList.toggle('aberto',on); o.querySelector('.faq-q').setAttribute('aria-expanded',on?'true':'false');});}
+  function fechar(it){it.classList.remove('aberto'); it.querySelector('.faq-q').setAttribute('aria-expanded','false');}
+  itens.forEach(function(it){it.querySelector('.faq-q').addEventListener('click',function(){it.classList.contains('aberto')?fechar(it):abrir(it);});});
+  if(window.matchMedia('(hover: hover) and (pointer: fine)').matches){
+    var t;
+    itens.forEach(function(it){
+      it.addEventListener('mouseenter',function(){clearTimeout(t); abrir(it);});
+      it.addEventListener('mouseleave',function(){t=setTimeout(function(){fechar(it);},250);});
+    });
+  }
+})();
+</script>
+
+<script>
+/* Protecao das imagens: sem menu de contexto, sem arrastar */
+document.addEventListener('contextmenu', function(e){ if(e.target.closest('img')) e.preventDefault(); });
+document.addEventListener('dragstart', function(e){ if(e.target.closest('img')) e.preventDefault(); });
+</script>
+</body>
+</html>
