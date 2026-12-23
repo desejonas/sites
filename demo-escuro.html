@@ -28,6 +28,7 @@
   @media (max-width:760px){ .rotulo{display:flex; justify-content:space-between; align-self:stretch; font-size:2.9vw; letter-spacing:.06em} }
   .hero h1{font-size:clamp(2.2rem,5.4vw,3.6rem); font-weight:600}
   .publicos{margin-top:.55rem; font-size:1.05rem; color:#c9c4b8}
+  .para{margin-top:.35rem; font-size:1.05rem; color:#c9c4b8} .para strong{color:var(--tinta)}
   @media (max-width:480px){ .publicos br{display:none} }
   .hero .quem{margin-top:1.1rem; font-size:1.05rem; color:#c9c4b8; max-width:560px}
   .hero img{width:100%; border-radius:0; display:block; aspect-ratio:4/4; object-fit:cover; object-position:center 15%}
@@ -90,7 +91,7 @@
   @media (max-width:760px){
     .espaco-fotos{grid-template-columns:1fr} footer{padding-bottom:5.6rem} }
   footer strong{color:var(--tinta)}
-  @media (max-width:760px){ .hero{padding:2.2rem 0 2.2rem} .hero-grade{display:flex; flex-direction:column; gap:1.05rem; align-items:stretch} .hero .rotulo,.hero h1,.hero .quem,.hero .publicos,.hero .preco-linha{margin:0} .preco-linha{display:flex; align-items:center; justify-content:space-between; gap:1rem} .preco-linha{align-items:stretch} .preco-linha .preco-cedo{justify-content:center} .preco-linha .preco-cedo{flex:none} .preco-linha .btn{margin-top:0; display:flex; align-items:center; justify-content:center; padding:.55rem .9rem; font-size:.82rem; line-height:1.2; text-align:center; flex:1; min-width:0} .hero img, .hero .foto-ph{aspect-ratio:4/3.4} .q2{display:block} .wrap{padding:0 1.25rem} }
+  @media (max-width:760px){ .hero{padding:2.2rem 0 2.2rem} .hero-grade{display:flex; flex-direction:column; gap:1.05rem; align-items:stretch} .hero .rotulo,.hero h1,.hero .quem,.hero .publicos,.hero .para,.hero .preco-linha{margin:0} .preco-linha{display:flex; align-items:center; justify-content:space-between; gap:1rem} .preco-linha{align-items:stretch} .preco-linha .preco-cedo{justify-content:center} .preco-linha .preco-cedo{flex:none} .preco-linha .btn{margin-top:0; display:flex; align-items:center; justify-content:center; padding:.55rem .9rem; font-size:.82rem; line-height:1.2; text-align:center; flex:1; min-width:0} .hero img, .hero .foto-ph{aspect-ratio:4/3.4} .q2{display:block} .wrap{padding:0 1.25rem} }
   @media (max-width:1024px){ .hero-grade{column-gap:1.6rem} .colunas{gap:1.6rem} }
   @media (max-width:760px){ .colunas{grid-template-columns:1fr; gap:1.4rem} .colunas .foto-lado{grid-column:1; grid-row:auto; aspect-ratio:4/3.4; object-position:center 10%} .foto-pc{object-position:center 20%} .colunas .miolo{grid-column:1; grid-row:auto} section{padding:2.6rem 0} .preco-cedo{flex-direction:column; align-items:flex-start} .fixo{left:0; right:0; bottom:0; border-radius:0; display:flex; align-items:center; justify-content:center; padding:.95rem 1rem; padding-bottom:calc(.95rem + env(safe-area-inset-bottom)); font-size:.95rem; line-height:1.15} }
 
@@ -145,7 +146,7 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
 </head>
 <body>
 
-<div class="demo-aviso">Página de demonstração do modelo <b>Escuro e contido</b> — profissional e dados fictícios. <a href="https://sites.jonasaraujo.com">Voltar ao serviço</a></div>
+<div class="demo-aviso">Página de demonstração do modelo <b>Escuro e contido</b> — profissional e dados fictícios.</div>
 
 <main class="wrap">
 
@@ -155,8 +156,8 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
       <h1 class="revelar">O que não é dito também ocupa espaço.</h1>
       <div class="foto-ph revelar-foto" aria-hidden="true"><svg viewBox="0 0 200 220" style="stroke:var(--tinta);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round" aria-hidden="true"><path d="M45 205 V105 A55 55 0 0 1 155 105 V205 Z" style="fill:var(--destaque);opacity:.16" stroke="none"/><path d="M52 205 C52 168 74 148 100 148 C126 148 148 168 148 205"/><path d="M84 155 L100 178 L116 155"/><path d="M90 126 V145 M110 126 V145"/><ellipse cx="100" cy="102" rx="27" ry="34" style="fill:var(--papel)"/><path d="M74 97 C76 72 90 61 100 61 C112 61 125 74 126 97 C116 84 108 79 100 79 C92 79 82 85 74 97 Z" style="fill:var(--tinta)" stroke="none"/></svg></div>
       <p class="quem revelar a1"><strong>Rafael Nogueira</strong> · Psicólogo clínico · CRP 06/00000</p>
-      <p class="publicos revelar a2">Atendimento psicanalítico<br>
-      para <strong>adultos e adolescentes</strong>.</p>
+      <p class="publicos revelar a2">Atendimento psicanalítico.</p>
+          <p class="para revelar a2">Para: <strong>adultos e adolescentes</strong>.</p>
       <div class="preco-linha revelar a3">
         <div class="preco-cedo">
           <span style="font-family:'Fraunces',serif; font-weight:700; font-size:1.45rem; line-height:1">R$ 280 <span style="font-weight:600; font-size:.95rem; color:var(--suave)">/ sessão</span></span>
