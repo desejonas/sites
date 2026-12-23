@@ -179,22 +179,24 @@
 .cores button.ativo{box-shadow:0 0 0 2px var(--tinta)}
 .pv-moldura{border:1px solid var(--fio);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(28,26,23,.10)}
 .pv-topo{background:#efe9df;padding:.55rem .9rem;font-size:.8rem;color:var(--suave);display:flex;gap:.5rem;align-items:center}
-.pv-tela{padding:1.6rem 1.5rem 1.9rem;transition:background .3s,color .3s; display:grid; grid-template-columns:1.15fr .85fr; gap:1.3rem}
+.pv-tela{padding:3.6em 2em 3em;transition:background .3s,color .3s; display:grid; grid-template-columns:1.15fr .85fr; column-gap:2.2em; row-gap:0; font-size:8px}
 .pv-tela>*{min-width:0; grid-column:1}
 .pv-tela .pv-foto{grid-column:2; grid-row:1/span 6}
-.pv-tela .pv-nome{font-weight:700;font-size:.95rem}
+.pv-tela .pv-nome{font-weight:700}
 .pv-tela .pv-crp{font-size:.8rem;opacity:.75}
-.pv-tela h3{font-size:1.65rem;margin:.1rem 0 .55rem;line-height:1.2}
-.pv-rotulo{font-size:.62rem; letter-spacing:.14em; text-transform:uppercase; font-weight:700; opacity:.7; margin-bottom:.5rem}
-.pv-publicos{margin-top:.5rem}
-.pv-quem{margin-top:.55rem; font-size:.9rem}
+.pv-tela h3{font-size:3.6em;margin:0;line-height:1.1}
+.pv-rotulo{font-size:.8em; letter-spacing:.18em; text-transform:uppercase; font-weight:700; margin:0 0 .9em}
+.pv-publicos{margin-top:.55em; font-size:1.05em}
+.pv-quem{margin-top:1.1em; font-size:1.05em}
 .pv-quem .crp{white-space:nowrap}
-.pv-preco{display:flex; flex-direction:column; align-items:flex-start; gap:.55rem; margin-top:.95rem}
-.pv-preco .pv-chip{margin:0}
+.pv-preco{margin-top:1.4em}
+.pv-cedo{display:flex; flex-wrap:wrap; gap:.4em 1em; align-items:baseline; margin:0}
+.pv-valor{font-size:1.45em; line-height:1}
+.pv-suf{font-size:.66em; font-weight:600}
+.pv-dur{font-size:.95em}
 .pv-tela .pv-nome{margin-top:.7rem}
-.pv-tela p{font-size:.98rem;opacity:.85}
-.pv-chip{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:.3rem .8rem;font-size:.85rem;margin:.9rem 0}
-.pv-btn{display:inline-block;padding:.8rem 1.4rem;border-radius:999px;font-weight:700;text-decoration:none}
+.pv-tela .pv-btn{margin-top:1.4em}
+.pv-btn{display:inline-block;padding:.9em 1.55em;border-radius:999px;font-weight:700;text-decoration:none;font-size:1em}
 .t-editorial{background:#faf7f2;color:#1c1a17}.t-editorial h3{font-family:'Bricolage Grotesque',sans-serif}.t-editorial .pv-btn{background:#b4552d;color:#fff}
 .t-escuro{background:#101012;color:#ece9e2}.t-escuro h3{font-family:Georgia,serif}.t-escuro .pv-btn{background:#c9a35f;color:#141414;border-radius:4px}
 .t-claro{background:#fdf6ec;color:#3d3428}.t-claro h3{font-family:'Bricolage Grotesque',sans-serif}.t-claro .pv-btn{background:#7d9b76;color:#fff}
@@ -221,9 +223,14 @@
 .pv-tela.ff-arco .pv-foto{border-radius:999px 999px 14px 14px}
 .pv-tela.ff-circular .pv-foto{border-radius:50%; aspect-ratio:1/1; align-self:start; min-height:0}
 .pv-tela.ff-arredondada .pv-foto{border-radius:24px}
+.t-editorial .pv-rotulo{color:#b4552d}.t-escuro .pv-rotulo{color:#c9a35f}.t-claro .pv-rotulo{color:#7d9b76}.t-classico .pv-rotulo{color:#31456b}.t-organico .pv-rotulo{color:#0f766e}.t-urbano .pv-rotulo{color:#0047ab}.t-essencial .pv-rotulo{color:#111111}.t-neutro .pv-rotulo{color:#3a3f45}
+.t-editorial .pv-suf,.t-editorial .pv-dur{color:#5c564d}.t-escuro .pv-suf,.t-escuro .pv-dur{color:#a49e92}.t-claro .pv-suf,.t-claro .pv-dur{color:#7a6c58}.t-classico .pv-suf,.t-classico .pv-dur{color:#5d6068}.t-organico .pv-suf,.t-organico .pv-dur{color:#5f7268}.t-urbano .pv-suf,.t-urbano .pv-dur{color:#5a5e66}.t-essencial .pv-suf,.t-essencial .pv-dur{color:#6d6d6d}.t-neutro .pv-suf,.t-neutro .pv-dur{color:#6e747a}
+.t-editorial .pv-quem,.t-editorial .pv-publicos{color:#44403a}.t-escuro .pv-quem,.t-escuro .pv-publicos{color:#c9c4b8}.t-claro .pv-quem,.t-claro .pv-publicos{color:#57493a}.t-classico .pv-quem,.t-classico .pv-publicos{color:#3f434c}.t-organico .pv-quem,.t-organico .pv-publicos{color:#3d554c}.t-urbano .pv-quem,.t-urbano .pv-publicos{color:#3f434b}.t-essencial .pv-quem,.t-essencial .pv-publicos{color:#4a4a4a}.t-neutro .pv-quem,.t-neutro .pv-publicos{color:#454b51}
+.tp-editorial h3{font-weight:800}.tp-escuro h3{font-weight:600}.tp-claro h3{font-weight:700}.tp-classico h3{font-weight:700}.tp-organico h3{font-weight:800}.tp-urbano h3{font-weight:800}.tp-essencial h3{font-weight:800}.tp-neutro h3{font-weight:800}
+.tp-editorial .pv-valor{font-family:'Bricolage Grotesque',sans-serif;font-weight:800}.tp-escuro .pv-valor{font-family:'Fraunces',serif;font-weight:700}.tp-claro .pv-valor{font-family:'Quicksand',sans-serif;font-weight:700}.tp-classico .pv-valor{font-family:'Playfair Display',serif;font-weight:700}.tp-organico .pv-valor{font-family:'Sora',sans-serif;font-weight:800}.tp-urbano .pv-valor{font-family:'Libre Franklin',sans-serif;font-weight:800}.tp-essencial .pv-valor{font-family:'Inter',sans-serif;font-weight:800}.tp-neutro .pv-valor{font-family:'Archivo',sans-serif;font-weight:800}
 .pv-tela.ff-retangular .pv-foto{border-radius:0}
-.pv-tela.fc-retos .pv-btn,.pv-tela.fc-retos .pv-chip{border-radius:0}
-.pv-tela.fc-arredondados .pv-btn,.pv-tela.fc-arredondados .pv-chip{border-radius:99px}
+.pv-tela.fc-retos .pv-btn{border-radius:0}
+.pv-tela.fc-arredondados .pv-btn{border-radius:99px}
 .tp-editorial{font-family:'DM Sans',sans-serif} .tp-editorial h3{font-family:'Bricolage Grotesque',sans-serif}
 .tp-escuro{font-family:'Inter',sans-serif} .tp-escuro h3{font-family:'Fraunces',serif}
 .tp-claro{font-family:'Nunito Sans',sans-serif} .tp-claro h3{font-family:'Quicksand',sans-serif}
@@ -543,12 +550,12 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
       <div class="pv-moldura" aria-live="polite">
         <div class="pv-topo"><span>● ● ●</span><span id="pv-url">seusite.com.br</span></div>
         <div class="pv-tela t-editorial ff-arco fc-arredondados tp-editorial" id="pv-tela">
-          <div class="pv-rotulo">Psicoterapia · On-line e presencial</div>
-          <h3 id="pv-promessa">Psicoterapia para quem procura um espaço de escuta de verdade.</h3>
+          <div class="pv-rotulo" id="pv-rotulo">Psicoterapia em Recife · On-line e presencial</div>
+          <h3 id="pv-promessa">Psicoterapia para quem sente que a vida ficou estreita demais.</h3>
           <div class="pv-foto" aria-hidden="true"><svg viewBox="0 0 200 220" style="stroke:var(--tinta);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round" aria-hidden="true"><path d="M45 205 V105 A55 55 0 0 1 155 105 V205 Z" style="fill:var(--destaque);opacity:.16" stroke="none"/><path d="M52 205 C52 168 74 148 100 148 C126 148 148 168 148 205"/><path d="M84 155 L100 178 L116 155"/><path d="M90 126 V145 M110 126 V145"/><ellipse cx="100" cy="102" rx="27" ry="34" style="fill:var(--papel)"/><path d="M74 97 C76 72 90 61 100 61 C112 61 125 74 126 97 C116 84 108 79 100 79 C92 79 82 85 74 97 Z" style="fill:var(--tinta)" stroke="none"/></svg></div>
-          <div class="pv-quem"><span class="pv-nome" id="pv-nome">Seu nome aqui</span> · <span id="pv-prof">Psicóloga</span> <span class="crp">· CRP 00/00000</span></div>
-          <p class="pv-publicos">Psicoterapia para adultos, adolescentes e casais.</p>
-          <div class="pv-preco"><span class="pv-chip">Sessão: <b id="pv-valor">R$ 200</b></span><span class="pv-btn" id="pv-btn">Conversar no WhatsApp</span></div>
+          <div class="pv-quem"><span class="pv-nome" id="pv-nome">Seu nome aqui</span> · <span id="pv-prof">Psicóloga clínica</span> <span class="crp">· CRP 00/00000</span></div>
+          <p class="pv-publicos" id="pv-publicos">Psicoterapia com orientação psicanalítica para adultos.</p>
+          <div class="pv-preco"><p class="pv-cedo"><span class="pv-valor"><span id="pv-valor">R$ 220</span><span class="pv-suf"> / sessão</span></span><span class="pv-dur" id="pv-dur">Sessões de 50 minutos</span></p><span class="pv-btn" id="pv-btn">Fale comigo</span></div>
         </div>
       </div>
     </div>
@@ -789,14 +796,20 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
       pvBtn=document.getElementById('pv-btn');
   var pvProf=document.getElementById('pv-prof'), pvGenero='Psicóloga', pvGeneroManual=false;
   var moldura=document.querySelector('.pv-moldura'), pvTopo=document.querySelector('.pv-topo');
-  var promessas={'t-editorial':'Psicoterapia para quem procura um espaço de escuta de verdade.',
-    't-escuro':'Escuta psicanalítica para atravessar o que insiste em se repetir.',
-    't-claro':'Um espaço leve e seguro para cuidar de você, no seu ritmo.',
-    't-classico':'Psicoterapia com seriedade, sigilo e experiência.',
+  var promessas={'t-editorial':'Psicoterapia para quem sente que a vida ficou estreita demais.',
+    't-escuro':'O que não é dito também ocupa espaço.',
+    't-claro':'Um espaço para cuidar do que você sente, no seu tempo.',
+    't-classico':'Um espaço de escuta para compreender a própria história.',
     't-organico':'Escuta para acompanhar o que em você está mudando.',
     't-urbano':'Entender o que você sente. Decidir o que fazer com isso.',
     't-essencial':'Um espaço simples e reservado para você se escutar.',
     't-neutro':'Escuta clínica, com calma e sem atalhos.'};
+  var rotulos={'t-editorial':'Psicoterapia em Recife · On-line e presencial','t-escuro':'Psicoterapia em São Paulo · On-line e presencial','t-claro':'Psicoterapia em Curitiba · On-line e presencial','t-classico':'Psicoterapia em Belo Horizonte · On-line e presencial','t-organico':'Psicoterapia no Rio · On-line e presencial','t-urbano':'Psicoterapia em Porto Alegre · On-line e presencial','t-essencial':'Psicoterapia em Brasília · On-line e presencial','t-neutro':'Psicoterapia em Florianópolis · On-line e presencial'};
+  var publicos={'t-editorial':'Psicoterapia com orientação psicanalítica para adultos.','t-escuro':'Atendimento psicanalítico para adultos e adolescentes.','t-claro':'Psicoterapia com escuta fenomenológica para adultos e jovens.','t-classico':'Psicoterapia com orientação psicanalítica para adultos e casais.','t-organico':'Gestalt-terapia e escuta do corpo para adultos.','t-urbano':'Psicoterapia cognitivo-comportamental para adultos.','t-essencial':'Psicoterapia de orientação humanista para adultos.','t-neutro':'Escuta clínica de orientação psicanalítica para adultos.'};
+  var botoes={'t-editorial':'Fale comigo','t-escuro':'Conversar pelo WhatsApp','t-claro':'Fale comigo','t-classico':'Conversar pelo WhatsApp','t-organico':'Fale comigo','t-urbano':'Fale comigo','t-essencial':'Fale comigo','t-neutro':'Fale comigo'};
+  var duracoes={'t-editorial':'Sessões de 50 minutos','t-escuro':'Sessões de 50 minutos','t-claro':'Sessões de 45 minutos','t-classico':'Sessões de 50 minutos','t-organico':'Sessões de 50 minutos','t-urbano':'Sessões de 45 minutos','t-essencial':'Sessões de 50 minutos','t-neutro':'Sessões de 50 minutos'};
+  var precos={'t-editorial':'220','t-escuro':'280','t-claro':'180','t-classico':'250','t-organico':'240','t-urbano':'210','t-essencial':'230','t-neutro':'200'};
+  var pvRotulo=document.getElementById('pv-rotulo'), pvPublicos=document.getElementById('pv-publicos'), pvDur=document.getElementById('pv-dur');
   var acentos={'t-editorial':['#b4552d','#fff'],'t-escuro':['#c9a35f','#141414'],'t-claro':['#7d9b76','#fff'],'t-classico':['#31456b','#fff'],'t-organico':['#0f766e','#fff'],'t-urbano':['#0047ab','#fff'],'t-essencial':['#111111','#fff'],'t-neutro':['#3a3f45','#fff']};
   var pvEstado={tema:'t-editorial',foto:'ff-arco',cantos:'fc-arredondados',tipo:'tp-editorial'};
   var padroes={'t-editorial':['ff-arco','fc-arredondados','tp-editorial'],'t-escuro':['ff-retangular','fc-retos','tp-escuro'],'t-claro':['ff-circular','fc-arredondados','tp-claro'],'t-classico':['ff-retangular','fc-retos','tp-classico'],'t-organico':['ff-arredondada','fc-arredondados','tp-organico'],'t-urbano':['ff-retangular','fc-retos','tp-urbano'],'t-essencial':['ff-arco','fc-arredondados','tp-essencial'],'t-neutro':['ff-retangular','fc-retos','tp-neutro']};
@@ -804,18 +817,19 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
   function aplicaTela(){ tela.className='pv-tela '+pvEstado.tema+' '+pvEstado.foto+' '+pvEstado.cantos+' '+pvEstado.tipo; ajustaMoldura(); }
   function ajustaMoldura(){
     if(!moldura) return;
-    if(window.innerWidth>820){ tela.style.transform=''; tela.style.width=''; moldura.style.height=''; return; }
+    if(window.innerWidth>820){ tela.style.transform=''; tela.style.width=''; moldura.style.height=''; tela.style.fontSize=(moldura.clientWidth*0.01274).toFixed(2)+'px'; return; }
     var barra=pvTopo?pvTopo.offsetHeight:0;
     var disp=Math.max(280, moldura.clientWidth-2);
     var s=disp/620;
     tela.style.width='620px';
+    tela.style.fontSize=(620*0.01274).toFixed(2)+'px';
     tela.style.transform='scale('+s+')';
     moldura.style.height=(barra+tela.offsetHeight*s)+'px';
   }
   window.addEventListener('resize',ajustaMoldura);
   ajustaMoldura(); setTimeout(ajustaMoldura,400);
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ ajustaMoldura(); });
-  function aplicaGenero(g){ pvGenero=g; tela.dataset.genero=g; if(pvProf) pvProf.textContent=g;
+  function aplicaGenero(g){ pvGenero=g; tela.dataset.genero=g; if(pvProf) pvProf.textContent=g+(g==='Psicóloga'?' clínica':' clínico');
     document.querySelectorAll('#pv-genero button').forEach(function(x){ x.classList.toggle('ativo', x.dataset.g===g); }); }
   document.getElementById('pv-genero').addEventListener('click',function(e){
     var b=e.target.closest('button'); if(!b) return; pvGeneroManual=true; aplicaGenero(b.dataset.g); });
@@ -840,6 +854,11 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
     marca('#pv-fundos','fundo',fundosPadrao[b.dataset.m]);
     aplicaTela();
     document.getElementById('pv-promessa').textContent=promessas[b.dataset.m];
+    if(rotulos[b.dataset.m]){ pvRotulo.textContent=rotulos[b.dataset.m]; pvRotulo.style.color=''; }
+    if(publicos[b.dataset.m]) pvPublicos.textContent=publicos[b.dataset.m];
+    if(botoes[b.dataset.m]) pvBtn.textContent=botoes[b.dataset.m];
+    if(duracoes[b.dataset.m]) pvDur.textContent=duracoes[b.dataset.m];
+    if(!valorIn.value && precos[b.dataset.m]) pvValor.textContent='R$ '+precos[b.dataset.m];
     var ac=acentos[b.dataset.m];
     if(ac){ pvBtn.style.background=ac[0]; pvBtn.style.color=ac[1];
       document.querySelectorAll('#pv-cores button').forEach(function(x){x.classList.remove('ativo')}); }
@@ -852,16 +871,16 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
   document.getElementById('pv-cores').addEventListener('click',function(e){
     var b=e.target.closest('button'); if(!b) return;
     this.querySelectorAll('button').forEach(function(x){x.classList.remove('ativo')});
-    b.classList.add('ativo'); pvBtn.style.background=b.dataset.cor;
+    b.classList.add('ativo'); pvBtn.style.background=b.dataset.cor; pvRotulo.style.color=b.dataset.cor;
     if(b.dataset.cor==='#c9a35f'){pvBtn.style.color='#141414'}else{pvBtn.style.color='#fff'}
   });
   nomeIn.addEventListener('input',function(){
     var v=this.value.trim(); pvNome.textContent=v||'Seu nome aqui'; chutaGenero(v); ajustaMoldura(); var fn=document.getElementById('f-nome'); if(fn) fn.value=v;
     pvUrl.textContent=v? v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'')+'.com.br' : 'seusite.com.br';
   });
-  valorIn.addEventListener('input',function(){ pvValor.textContent='R$ '+(this.value||'200'); var fv=document.getElementById('f-valor'); if(fv) fv.value=this.value; });
+  valorIn.addEventListener('input',function(){ pvValor.textContent='R$ '+(this.value||precos[pvEstado.tema]||'200'); var fv=document.getElementById('f-valor'); if(fv) fv.value=this.value; });
   document.getElementById('pv-cta').addEventListener('click',function(){
-    var mapa={'t-editorial':0,'t-escuro':1,'t-claro':2,'t-classico':3};
+    var mapa={'t-editorial':0,'t-escuro':1,'t-claro':2,'t-classico':3,'t-organico':4,'t-urbano':5,'t-essencial':6,'t-neutro':7};
     var atual=tela.className.replace('pv-tela ','').trim();
     var radios=document.querySelectorAll('#f-modelos input[name=modelo]');
     if(radios[mapa[atual]]) radios[mapa[atual]].checked=true;
