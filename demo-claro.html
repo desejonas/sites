@@ -118,6 +118,12 @@
 @media (prefers-reduced-motion: reduce){.revelar-foto{opacity:1;transform:none;transition:none}}
 @media (max-width:760px){ .colunas.inv{grid-template-columns:1fr} }
 section[id]{scroll-margin-top:58px} @media (max-width:760px){section[id]{scroll-margin-top:42px}}
+
+@media (min-width:761px){
+  .hero{padding:2.4rem 0 2.2rem}
+  .hero + section{padding-top:2.2rem}
+  .hero-grade>.foto-ph{align-self:end}
+}
 </style>
   <script>
 if('scrollRestoration' in history)history.scrollRestoration='manual';
