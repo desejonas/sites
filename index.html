@@ -765,19 +765,19 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
         </div>
         <div class="etapa" data-etapa="2">
           <h3>Etapa 2 de 3 — Sua clínica</h3>
-          <div class="campo"><label for="f-abordagem">Sua abordagem</label><input id="f-abordagem" name="abordagem" type="text" placeholder="Ex.: Psicoterapia com orientação psicanalítica"><div class="atalhos"><button type="button" class="atalho" data-alvo="f-abordagem" data-valor="Psicoterapia com orientação psicanalítica">Psicoterapia com orientação psicanalítica</button><button type="button" class="atalho" data-alvo="f-abordagem" data-valor="Psicoterapia cognitivo-comportamental">Psicoterapia cognitivo-comportamental</button><button type="button" class="atalho" data-alvo="f-abordagem" data-valor="Gestalt-terapia">Gestalt-terapia</button><button type="button" class="atalho" data-alvo="f-abordagem" data-valor="Psicoterapia humanista">Psicoterapia humanista</button><button type="button" class="atalho" data-alvo="f-abordagem" data-valor="Psicoterapia fenomenológica">Psicoterapia fenomenológica</button></div></div>
-          <div class="campo"><label>Para quem é? (marque os públicos)</label><div class="checks"><label><input type="checkbox" name="publicos" value="crianças"> Crianças</label><label><input type="checkbox" name="publicos" value="adolescentes"> Adolescentes</label><label><input type="checkbox" name="publicos" value="jovens"> Jovens</label><label><input type="checkbox" name="publicos" value="adultos"> Adultos</label><label><input type="checkbox" name="publicos" value="casais"> Casais</label><label><input type="checkbox" name="publicos" value="público LGBT"> Público LGBT</label></div><input id="f-publicos-outro" name="publicos_outro" type="text" placeholder="Outro público — escreva o seu (opcional)" style="margin-top:.55rem"></div>
-          <div class="campo"><label>Como você atende?</label>
+          <div class="campo"><label for="f-abordagem">Sua abordagem <span class="obrig">*</span></label><input id="f-abordagem" name="abordagem" required type="text" placeholder="Ex.: Psicoterapia com orientação psicanalítica"><div class="atalhos"><button type="button" class="atalho" data-alvo="f-abordagem" data-valor="Psicoterapia com orientação psicanalítica">Psicoterapia com orientação psicanalítica</button><button type="button" class="atalho" data-alvo="f-abordagem" data-valor="Psicoterapia cognitivo-comportamental">Psicoterapia cognitivo-comportamental</button><button type="button" class="atalho" data-alvo="f-abordagem" data-valor="Gestalt-terapia">Gestalt-terapia</button><button type="button" class="atalho" data-alvo="f-abordagem" data-valor="Psicoterapia humanista">Psicoterapia humanista</button><button type="button" class="atalho" data-alvo="f-abordagem" data-valor="Psicoterapia fenomenológica">Psicoterapia fenomenológica</button></div></div>
+          <div class="campo"><label>Para quem é? (marque os públicos) <span class="obrig">*</span></label><div class="checks"><label><input type="checkbox" name="publicos" value="crianças"> Crianças</label><label><input type="checkbox" name="publicos" value="adolescentes"> Adolescentes</label><label><input type="checkbox" name="publicos" value="jovens"> Jovens</label><label><input type="checkbox" name="publicos" value="adultos"> Adultos</label><label><input type="checkbox" name="publicos" value="casais"> Casais</label><label><input type="checkbox" name="publicos" value="público LGBT"> Público LGBT</label></div><input id="f-publicos-outro" name="publicos_outro" type="text" placeholder="Outro público — escreva o seu (opcional)" style="margin-top:.55rem"></div>
+          <div class="campo"><label>Como você atende? <span class="obrig">*</span></label>
             <div class="opcoes">
-              <label><input type="radio" name="modalidade" value="On-line"><span>On-line</span></label>
+              <label><input type="radio" name="modalidade" value="On-line" required><span>On-line</span></label>
               <label><input type="radio" name="modalidade" value="Presencial"><span>Presencial</span></label>
               <label><input type="radio" name="modalidade" value="Presencial e on-line"><span>Presencial e on-line</span></label>
             </div></div>
           <div class="duas">
-            <div class="campo"><label for="f-cidade">Cidade e bairro do consultório (se presencial)</label><input id="f-cidade" name="cidade" type="text"></div>
-            <div class="campo"><label for="f-duracao">Duração da sessão</label><input id="f-duracao" name="duracao" type="text" placeholder="Ex.: 50 minutos"><div class="atalhos"><button type="button" class="atalho" data-alvo="f-duracao" data-valor="40 minutos">40 minutos</button><button type="button" class="atalho" data-alvo="f-duracao" data-valor="45 minutos">45 minutos</button><button type="button" class="atalho" data-alvo="f-duracao" data-valor="50 minutos">50 minutos</button><button type="button" class="atalho" data-alvo="f-duracao" data-valor="1 hora">1 hora</button></div></div>
+            <div class="campo"><label for="f-cidade">Cidade e bairro do consultório (se presencial) <span class="obrig">*</span></label><input id="f-cidade" name="cidade" type="text"></div>
+            <div class="campo"><label for="f-duracao">Duração da sessão <span class="obrig">*</span></label><input id="f-duracao" name="duracao" required type="text" placeholder="Ex.: 50 minutos"><div class="atalhos"><button type="button" class="atalho" data-alvo="f-duracao" data-valor="40 minutos">40 minutos</button><button type="button" class="atalho" data-alvo="f-duracao" data-valor="45 minutos">45 minutos</button><button type="button" class="atalho" data-alvo="f-duracao" data-valor="50 minutos">50 minutos</button><button type="button" class="atalho" data-alvo="f-duracao" data-valor="1 hora">1 hora</button></div></div>
           </div>
-          <div class="campo"><label for="f-valor">Valor da sessão (R$)</label><input id="f-valor" name="valor" type="text" placeholder="Ex.: 200"></div>
+          <div class="campo"><label for="f-valor">Valor da sessão (R$) <span class="obrig">*</span></label><input id="f-valor" name="valor" required type="text" placeholder="Ex.: 200"></div>
           <div class="campo"><label for="f-pacotes">Você oferece pacotes de sessões? (opcional)</label><textarea id="f-pacotes" name="pacotes" rows="2" placeholder="Ex.: pacote de 4 sessões por R$ 700, plano mensal... Se não oferece, deixe em branco."></textarea></div>
         </div>
         <div class="etapa" data-etapa="3">
@@ -785,9 +785,9 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
           <div class="campo"><label for="f-sobre">Sobre você (formação, abordagem, trajetória) — pode ser rascunho</label><textarea id="f-sobre" name="sobre"></textarea></div>
           <div class="campo"><label for="f-atend">Sobre o atendimento (como é a terapia com você, para quem é)</label><textarea id="f-atend" name="sobre_atendimento"></textarea></div>
           <p class="dica-campo">Quais perguntas você mais ouve de quem te procura? Se quiser, liste as principais no campo "Algo mais?", aqui embaixo — as respostas eu redijo.</p>
-          <div class="campo"><label for="f-dominio">Você já tem domínio?</label>
+          <div class="campo"><label for="f-dominio">Você já tem domínio? <span class="obrig">*</span></label>
             <select id="f-dominio" name="dominio"><option value="">Selecione</option><option>Sim, já tenho</option><option>Não, preciso registrar</option><option>Não sei o que é isso</option></select></div>
-          <div class="campo" id="campo-dominio-atual" style="display:none"><label for="f-dominio-atual">Qual é o seu domínio?</label><input id="f-dominio-atual" name="dominio_atual" type="text" placeholder="Ex.: marialima.com.br"><p class="dica-campo">Ele continua na sua conta, no seu nome. Quem faz a ligação técnica (o DNS) para ele abrir o seu site sou eu: eu te guio passo a passo ou, se você preferir, você me passa o acesso e eu configuro tudo.</p></div>
+          <div class="campo" id="campo-dominio-atual" style="display:none"><label for="f-dominio-atual">Qual é o seu domínio? <span class="obrig">*</span></label><input id="f-dominio-atual" name="dominio_atual" type="text" placeholder="Ex.: marialima.com.br"><p class="dica-campo">Ele continua na sua conta, no seu nome. Quem faz a ligação técnica (o DNS) para ele abrir o seu site sou eu: eu te guio passo a passo ou, se você preferir, você me passa o acesso e eu configuro tudo.</p></div>
           <div class="campo" id="campo-dominio-ajuda" style="display:none"><p class="dica-campo">Domínio é o seu endereço na internet: o nome que as pessoas digitam para chegar ao seu site — por exemplo, marialima.com.br. Ele fica registrado no seu nome e custa cerca de R$ 40 por ano. Você não precisa entender a parte técnica: escolha abaixo os nomes que você gostaria de ter, que eu verifico quais estão livres, registro o primeiro disponível no seu nome e cuido de todo o resto.</p></div>
           <div class="campo" id="campo-dominio-opcoes" style="display:none"><label>Que endereço você gostaria de ter? Escreva até 3 opções, na ordem da sua preferência — pode ser .com.br ou .com</label>
             <input id="f-dom-op1" name="dominio_opcao1" type="text" placeholder="1ª opção — Ex.: marialima.com.br" style="margin-bottom:.5rem">
@@ -958,6 +958,22 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
       var em=document.getElementById('f-email');
       if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value)){alert('Confira o e-mail, por favor.');em.focus();return false;}
     }
+    if(atual===1){
+      var pubs=form.querySelectorAll('input[name="publicos"]:checked'), outro=document.getElementById('f-publicos-outro');
+      if(!pubs.length && !(outro && outro.value.trim())){alert('Marque pelo menos um público — ou escreva o seu no campo "Outro público".');return false;}
+      var mod=form.querySelector('input[name="modalidade"]:checked'), cid=document.getElementById('f-cidade');
+      if(mod && mod.value!=='On-line' && cid && !cid.value.trim()){alert('Preencha a cidade e o bairro do consultório — você atende presencialmente.');cid.focus();return false;}
+    }
+    if(atual===2){
+      var dom=document.getElementById('f-dominio');
+      if(dom && !dom.value){alert('Responda se você já tem domínio — é só escolher uma das opções.');dom.focus();return false;}
+      var da=document.getElementById('f-dominio-atual');
+      if(dom && dom.value.indexOf('Sim')===0 && da && !da.value.trim()){alert('Escreva qual é o seu domínio, por favor.');da.focus();return false;}
+    }
+    return true;
+  }
+  function validaTudo(){
+    for(var i=0;i<etapas.length;i++){ atual=i; if(!valida()){ mostra(i); return false; } }
     return true;
   }
   avancar.addEventListener('click',function(){ if(valida()) mostra(atual+1); });
@@ -969,7 +985,7 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
     });
   });
   form.addEventListener('submit',function(ev){
-    ev.preventDefault(); if(!valida()) return;
+    ev.preventDefault(); if(!validaTudo()) return;
     if(!form.querySelector('input[name="modelo"]:checked') || !form.querySelector('input[name="pacote"]:checked')){
       alert('Falta escolher o modelo e o pacote: é só clicar nos cartões das seções Modelos e Pacotes, aqui em cima, que o pedido se monta sozinho.');
       document.getElementById('modelos').scrollIntoView({behavior:'smooth'});
