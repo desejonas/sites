@@ -237,6 +237,7 @@
 .etapa h3{font-size:1.25rem;margin-bottom:.8rem}
 .campo{margin-bottom:1rem}
 .campo label{display:block;font-weight:600;font-size:.95rem;margin-bottom:.35rem}
+.dica-campo{font-size:.85rem;color:var(--suave);margin-top:.4rem;line-height:1.45}
 .campo input,.campo select,.campo textarea{width:100%;padding:.7rem .8rem;border:1px solid var(--fio);border-radius:10px;background:#fff;font:inherit}
 .campo textarea{min-height:96px;resize:vertical}
 .duas{display:grid;grid-template-columns:1fr 1fr;gap:1rem}@media(max-width:640px){.duas{grid-template-columns:1fr}}
@@ -669,7 +670,7 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
     <div class="faq-item revelar"><button class="faq-q" aria-expanded="false">Posso divulgar minha terapia no Google Ads?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p><span class="f-maior">Pode, com cuidados: nome completo e CRP visíveis, nada de promessa de resultado e nada de depoimento de paciente, como pede o CFP.</span><span class="f-menor">No Google, saúde não permite anúncio personalizado nem remarketing — por isso a campanha é construída sobre a intenção de quem está buscando agora.</span></p></div></div></div>
     <div class="faq-item revelar"><button class="faq-q" aria-expanded="false">Em quanto tempo fica pronto?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p><span class="f-maior">Com o briefing completo, o prazo típico é de 7 a 10 dias úteis até a publicação, incluindo a sua rodada de ajustes.</span></p></div></div></div>
     <div class="faq-item revelar"><button class="faq-q" aria-expanded="false">O site é meu?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p><span class="f-maior">Sim. O domínio é seu, a conta do Google Ads é sua e os acessos ficam com você.</span><span class="f-menor">O resumo de entrega diz onde cada coisa mora.</span></p></div></div></div>
-    <div class="faq-item revelar"><button class="faq-q" aria-expanded="false">Quanto eu gasto com o Google, além do pacote?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p><span class="f-maior">A verba do anúncio é separada do pacote, e quem define o valor é você.</span><span class="f-menor">Você paga direto ao Google, da sua conta, e a campanha só gasta depois que você ativar. O Google cobra por clique de quem está procurando terapia; um ponto de partida comum fica entre R$ 300 e R$ 1.000 por mês, e dá para começar menor, para conhecer o custo das conversas na sua cidade. Antes de ativar, conversamos sobre o valor com calma.</span></p></div></div></div>
+    <div class="faq-item revelar"><button class="faq-q" aria-expanded="false">Quanto eu gasto com o Google, além do pacote?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p><span class="f-maior">A verba do anúncio é separada do pacote, e quem define o valor é você.</span><span class="f-menor">Você paga direto ao Google, da sua conta, e a campanha só gasta depois que você ativar. O Google cobra por clique de quem está procurando terapia; um ponto de partida comum fica entre R$ 300 e R$ 1.000 por mês. Abaixo de R$ 300, o mês não gera cliques suficientes pra campanha mostrar resultado — é o mínimo pra ter dado de verdade; em capitais onde o clique é mais caro, o ponto de partida sobe pra R$ 500 ou R$ 600. Antes de ativar, conversamos sobre o valor com calma.</span></p></div></div></div>
 <div class="faq-item revelar"><button class="faq-q" aria-expanded="false">Quem cuida da campanha depois que ela está montada?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p><span class="f-maior">No pacote Página + Google Ads, eu entrego a campanha montada e pausada — a gestão contínua não está incluída.</span><span class="f-menor">Você pode tocar sozinha, chamar outro profissional (você recebe a Ficha para a Campanha, com a estrutura toda documentada) ou entrar no plano Site + gestão do Ads, em que os dados são acompanhados e os ajustes propostos todo mês. O plano de R$ 190/mês cuida só do site, não da campanha.</span></p></div></div></div>
 <div class="faq-item revelar"><button class="faq-q" aria-expanded="false">E se eu quiser mudar algo depois?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p><span class="f-maior">Ajustes dentro do modelo podem ser pedidos avulsos ou pelo plano de acompanhamento mensal.</span><span class="f-menor">Mudança de estrutura é um novo escopo, orçado antes — nunca cobrado de surpresa.</span></p></div></div></div>
         </section>
@@ -745,7 +746,7 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
           <div class="campo"><label for="f-atend">Sobre o atendimento (como é a terapia com você, para quem é)</label><textarea id="f-atend" name="sobre_atendimento"></textarea></div>
           <div class="campo"><label for="f-dominio">Você já tem domínio?</label>
             <select id="f-dominio" name="dominio"><option value="">Selecione</option><option>Sim, já tenho</option><option>Não, preciso registrar</option><option>Não sei o que é isso</option></select></div>
-          <div class="campo" id="campo-verba" style="display:none"><label for="f-verba">Quanto você pretende investir por mês no Google? (R$)</label><input id="f-verba" name="verba" type="text" placeholder="Ex.: 300"></div>
+          <div class="campo" id="campo-verba" style="display:none"><label for="f-verba">Quanto você pretende investir por mês no Google? (R$)</label><input id="f-verba" name="verba" type="text" placeholder="Ex.: 300"><p class="dica-campo">Abaixo de R$ 300 por mês, a campanha recebe cliques de menos pra gerar conversas. A faixa comum de quem começa é de R$ 300 a R$ 1.000.</p></div>
           <div class="campo"><label for="f-obs">Algo mais que eu deva saber?</label><textarea id="f-obs" name="observacoes"></textarea></div>
         </div>
         <div class="form-nav">
@@ -884,13 +885,15 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
       return;
     }
     enviar.disabled=true; enviar.textContent='Enviando…';
-    var dados={_subject:'Novo briefing — Sites para Psicólogos',_template:'table',_captcha:'false'};
-    new FormData(form).forEach(function(v,k){ dados[k]=v; });
+    var dados={};
+    new FormData(form).forEach(function(v,k){ if(k!=='adicionais') dados[k]=v; });
+    var adds=[]; form.querySelectorAll('input[name="adicionais"]:checked').forEach(function(c){ adds.push(c.value); });
+    dados.adicionais=adds.join('; ');
     var pac=(form.querySelector('input[name="pacote"]:checked')||{}).value||'';
-    dados['Campanha no Google Ads']=pac.indexOf('Google Ads')>-1?'Sim, com o pacote Página + Google Ads':(pac.indexOf('Ainda')===0?'Quero entender melhor':'Não por agora');
+    dados.campanha_google_ads=pac.indexOf('Google Ads')>-1?'Sim, com o pacote Página + Google Ads':(pac.indexOf('Ainda')===0?'Quero entender melhor':'Não por agora');
     function rotulo(sel){ var b=document.querySelector(sel+' button.ativo'); return b?(b.getAttribute('aria-label')||b.textContent.trim()):''; }
-    dados['Escolhas na prévia']='Destaque: '+rotulo('#pv-cores')+' · Fundo: '+rotulo('#pv-fundos')+' · Cantos: '+rotulo('#pv-cantos')+' · Foto: '+rotulo('#pv-fotos')+' · Tipografia: '+rotulo('#pv-tipos');
-    fetch('https://formsubmit.co/ajax/contatojonasaraujo@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(dados)})
+    dados.escolhas_na_previa='Destaque: '+rotulo('#pv-cores')+' · Fundo: '+rotulo('#pv-fundos')+' · Cantos: '+rotulo('#pv-cantos')+' · Foto: '+rotulo('#pv-fotos')+' · Tipografia: '+rotulo('#pv-tipos');
+    fetch('https://script.google.com/macros/s/AKfycbyN5locjVBuYCfzWI3K5YffL3spaPt3-5kV-ttdvEKIqdWER10s_t7-yjldXhLu4hI8/exec',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(dados)})
     .then(function(r){ if(!r.ok) throw new Error('falha'); return r.json(); })
     .then(function(){ try{ localStorage.removeItem('briefing-sites-psis'); }catch(e){} window.location.href='obrigado.html'; })
     .catch(function(){ enviar.disabled=false; enviar.textContent='Enviar o briefing'; document.getElementById('form-erro').style.display='block'; });
