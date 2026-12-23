@@ -90,7 +90,7 @@
   footer strong{color:var(--tinta)}
   @media (max-width:760px){ .hero{padding:2.2rem 0 2.2rem} .hero-grade{display:flex; flex-direction:column; gap:1.05rem; align-items:stretch} .hero .rotulo,.hero h1,.hero .quem,.hero .publicos,.hero .preco-linha{margin:0} .preco-linha{display:flex; align-items:center; justify-content:space-between; gap:1rem} .preco-linha{align-items:stretch} .preco-linha .preco-cedo{justify-content:center} .preco-linha .preco-cedo{flex:none} .preco-linha .btn{margin-top:0; display:flex; align-items:center; justify-content:center; padding:.55rem .9rem; font-size:.82rem; line-height:1.2; text-align:center; flex:1; min-width:0} .hero img, .hero .foto-ph{aspect-ratio:4/3.4} .q2{display:block} .wrap{padding:0 1.25rem} }
   @media (max-width:1024px){ .hero-grade{column-gap:1.6rem} .colunas{gap:1.6rem} }
-  @media (max-width:760px){ .colunas{grid-template-columns:1fr; gap:1.4rem} .colunas .foto-lado{grid-column:1; grid-row:auto; aspect-ratio:4/3.4; object-position:center 10%} .foto-pc{object-position:center 20%} .colunas .miolo{grid-column:1; grid-row:auto} section{padding:2.6rem 0} .preco-cedo{flex-direction:column; align-items:flex-start} .fixo{left:0; right:0; bottom:0; border-radius:18px 18px 0 0; text-align:center; padding:1rem 1rem env(safe-area-inset-bottom); font-size:.95rem; line-height:1.2} }
+  @media (max-width:760px){ .colunas{grid-template-columns:1fr; gap:1.4rem} .colunas .foto-lado{grid-column:1; grid-row:auto; aspect-ratio:4/3.4; object-position:center 10%} .foto-pc{object-position:center 20%} .colunas .miolo{grid-column:1; grid-row:auto} section{padding:2.6rem 0} .preco-cedo{flex-direction:column; align-items:flex-start} .fixo{left:0; right:0; bottom:0; border-radius:18px 18px 0 0; display:flex; align-items:center; justify-content:center; padding:.95rem 1rem; padding-bottom:calc(.95rem + env(safe-area-inset-bottom)); font-size:.95rem; line-height:1.15} }
 
 /* Kit de animação ao rolar (padrão do serviço) */
 .revelar{opacity:0;transform:translateY(16px);transition:opacity 1.15s cubic-bezier(.25,.6,.25,1),transform 1.15s cubic-bezier(.25,.6,.25,1)}
@@ -117,6 +117,7 @@
 .revelar-foto.visivel{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){.revelar-foto{opacity:1;transform:none;transition:none}}
 @media (max-width:760px){ .colunas.inv{grid-template-columns:1fr} }
+section[id]{scroll-margin-top:58px} @media (max-width:760px){section[id]{scroll-margin-top:42px}}
 </style>
   <script>
 if('scrollRestoration' in history)history.scrollRestoration='manual';
