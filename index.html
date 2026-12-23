@@ -77,14 +77,15 @@
   /* Modelos */
   .grade-modelos{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.2rem}
   .modelo{background:#fff; border:1px solid var(--linha); border-radius:var(--raio); overflow:hidden; display:flex; flex-direction:column}
-  .mock{height:190px; padding:14px; display:flex; flex-direction:column; gap:7px}
+  .mock{height:176px; padding:14px; display:grid; grid-template-columns:1.15fr .85fr; gap:10px}
+.mock .txt{display:flex; flex-direction:column; gap:6px; align-items:flex-start}
   .mock .barra{height:8px; border-radius:99px; opacity:.85}
   .mock .curta{width:55%} .mock .media{width:78%} .mock .longa{width:94%}
-  .mock .foto{border-radius:10px; flex:1}
+  .mock .foto{border-radius:10px; width:100%; aspect-ratio:4/4; align-self:start}
   .mock .botao{height:20px; width:110px; border-radius:99px}
   .m1{background:#f6f2ea} .m1 .barra{background:#171512} .m1 .foto{background:linear-gradient(135deg,#e9dfca,#cdbd97); border-radius:999px 999px 10px 10px} .m1 .botao{background:#c8502e}
   .m2{background:#141311} .m2 .barra{background:#efe9db} .m2 .foto{background:linear-gradient(135deg,#3a382f,#211f1b)} .m2 .botao{background:#f2b705}
-  .m3{background:#eef3ee} .m3 .barra{background:#20503c} .m3 .foto{background:linear-gradient(135deg,#cfe0d2,#9fbfA9); border-radius:50%; flex:none; width:118px; aspect-ratio:1/1; align-self:center} .m3 .botao{background:#20503c}
+  .m3{background:#eef3ee} .m3 .barra{background:#20503c} .m3 .foto{background:linear-gradient(135deg,#cfe0d2,#9fbfA9); border-radius:50%; aspect-ratio:1/1; align-self:center} .m3 .botao{background:#20503c}
   .m4{background:#f2efe8} .m4 .barra{background:#1d2f52} .m4 .foto{background:linear-gradient(135deg,#d7dde8,#a9b6cc)} .m4 .botao{background:#1d2f52}
 .m2 .barra,.m2 .botao{border-radius:0}
 .m2 .foto{border-radius:0}
@@ -154,7 +155,7 @@
   .form-caixa ul li::before{content:"— "; color:var(--destaque); font-weight:700}
   footer{border-top:1px solid var(--linha); padding:2.2rem 0 3rem; color:var(--suave); font-size:.92rem}
   footer strong{color:var(--tinta)}
-  @media (max-width:760px){ nav{display:none} #menu-btn{display:block} .hero{padding:1.5rem 0 1.8rem}
+  @media (max-width:760px){ nav{display:none} #menu-btn{display:block} .hero{padding:.7rem 0 1.8rem} .hero h1{font-size:2.15rem}
     .rotulo{font-size:.68rem; letter-spacing:.1em; line-height:1.55; margin-bottom:.8rem; text-wrap:balance} .wrap{padding:0 1.25rem} .topo-in{padding:.9rem 1.25rem} section{padding:2.6rem 0} }
 
 /* ===== Interativo: prévia, checklist e formulário ===== */
@@ -164,19 +165,22 @@
 .pv-controles input[type=text],.pv-controles input[type=number]{width:100%;padding:.7rem .8rem;border:1px solid var(--fio);border-radius:10px;background:#fff;font:inherit}
 .pv-modelos{display:flex;gap:.5rem;flex-wrap:wrap}
 .pv-modelos button,.cores button{cursor:pointer}
-.pv-modelos button{border:1px solid var(--fio);background:#fff;border-radius:999px;padding:.5rem .95rem;font:inherit;font-size:.92rem}
+.pv-modelos button{border:1px solid var(--fio);background:#fff;color:var(--tinta);border-radius:999px;padding:.5rem .95rem;font:inherit;font-size:.92rem;cursor:pointer}
 .pv-modelos button.ativo{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
 .cores{display:flex;gap:.55rem;flex-wrap:wrap}
 .cores button{width:38px;height:38px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--fio)}
 .cores button.ativo{box-shadow:0 0 0 2px var(--tinta)}
 .pv-moldura{border:1px solid var(--fio);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(28,26,23,.10)}
 .pv-topo{background:#efe9df;padding:.55rem .9rem;font-size:.8rem;color:var(--suave);display:flex;gap:.5rem;align-items:center}
-.pv-tela{padding:1.6rem 1.5rem 1.9rem;transition:background .3s,color .3s; display:grid; grid-template-columns:1fr 190px; gap:1.3rem}
+.pv-tela{padding:1.6rem 1.5rem 1.9rem;transition:background .3s,color .3s; display:grid; grid-template-columns:1.15fr .85fr; gap:1.3rem}
 .pv-tela .pv-nome{font-weight:700;font-size:.95rem}
 .pv-tela .pv-crp{font-size:.8rem;opacity:.75}
 .pv-tela h3{font-size:1.65rem;margin:.1rem 0 .55rem;line-height:1.2}
 .pv-rotulo{font-size:.62rem; letter-spacing:.14em; text-transform:uppercase; font-weight:700; opacity:.7; margin-bottom:.5rem}
 .pv-publicos{margin-top:.5rem}
+.pv-quem{margin-top:.55rem; font-size:.95rem}
+.pv-preco{display:flex; flex-direction:column; align-items:flex-start; gap:.55rem; margin-top:.95rem}
+.pv-preco .pv-chip{margin:0}
 .pv-tela .pv-nome{margin-top:.7rem}
 .pv-tela p{font-size:.98rem;opacity:.85}
 .pv-chip{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:.3rem .8rem;font-size:.85rem;margin:.9rem 0}
@@ -194,7 +198,7 @@
 .t-essencial .pv-btn{background:#111111;color:#fff;border-radius:99px}
 .t-neutro{background:#f5f5f5;color:#2b2f33}
 .t-neutro .pv-btn{background:#3a3f45;color:#fff;border-radius:0}
-.pv-foto{min-height:230px; border-radius:14px; background:linear-gradient(135deg,#e9dfca,#cdbd97)}
+.pv-foto{aspect-ratio:4/4; border-radius:14px; background:linear-gradient(135deg,#e9dfca,#cdbd97)}
 .t-escuro .pv-foto{background:linear-gradient(135deg,#3a382f,#211f1b)}
 .t-claro .pv-foto{background:linear-gradient(135deg,#cfe0d2,#9fbfa9)}
 .t-classico .pv-foto{background:linear-gradient(135deg,#d7dde8,#a9b6cc)}
@@ -272,12 +276,17 @@
 /* Aberturas largas e alinhadas a esquerda (centralizacao revertida pelo Jonas, 2026-12-23); rotulo do hero numa linha so */
 .hero>p:not(.rotulo):not(.nota){max-width:920px}
 section .intro{max-width:940px}
-.rotulo{white-space:nowrap; font-size:min(.78rem,1.78vw); letter-spacing:.1em}
-@media (max-width:760px){
-  .pv-tela{grid-template-columns:1fr 102px; gap:.9rem; padding:1.15rem 1.05rem 1.3rem}
-  .pv-tela h3{font-size:1.22rem}
-  .pv-foto{min-height:168px}
-  .pv-tela.ff-circular .pv-foto{min-height:0}
+.rotulo{white-space:nowrap; font-size:min(.78rem,1.5vw); letter-spacing:.06em}
+@media (max-width:820px){
+  .pv{display:flex; flex-direction:column; align-items:stretch}
+  .pv-tela{order:-1; position:sticky; top:64px; z-index:9; box-shadow:0 12px 32px rgba(28,26,23,.18); gap:.9rem; padding:1rem 1.05rem 1.1rem}
+  .pv-tela h3{font-size:1.12rem}
+  .pv-rotulo{font-size:.55rem; margin-bottom:.35rem}
+  .pv-quem{font-size:.82rem; margin-top:.4rem}
+  .pv-publicos{display:none}
+  .pv-preco{flex-direction:row; align-items:center; gap:.6rem; margin-top:.65rem}
+  .pv-btn{padding:.55rem .85rem; font-size:.82rem}
+  .pv-chip{font-size:.78rem; padding:.28rem .6rem}
 }
 </style>
   <script>
@@ -337,7 +346,7 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
     <div class="grade-modelos">
 
       <article class="modelo revelar a1">
-        <div class="mock m1"><div class="barra media"></div><div class="barra curta"></div><div class="foto"></div><div class="botao"></div></div>
+        <div class="mock m1"><div class="txt"><div class="barra curta"></div><div class="barra longa"></div><div class="barra media"></div><div class="barra curta"></div><div class="botao"></div></div><div class="foto"></div></div>
         <div class="corpo">
           <p class="num">Modelo 1</p>
           <h3>Editorial</h3>
@@ -351,7 +360,7 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
       </article>
 
       <article class="modelo revelar a2">
-        <div class="mock m2"><div class="barra media"></div><div class="barra curta"></div><div class="foto"></div><div class="botao"></div></div>
+        <div class="mock m2"><div class="txt"><div class="barra curta"></div><div class="barra longa"></div><div class="barra media"></div><div class="barra curta"></div><div class="botao"></div></div><div class="foto"></div></div>
         <div class="corpo">
           <p class="num">Modelo 2</p>
           <h3>Escuro e contido</h3>
@@ -365,7 +374,7 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
       </article>
 
       <article class="modelo revelar a3">
-        <div class="mock m3"><div class="barra media"></div><div class="barra curta"></div><div class="foto"></div><div class="botao"></div></div>
+        <div class="mock m3"><div class="txt"><div class="barra curta"></div><div class="barra longa"></div><div class="barra media"></div><div class="barra curta"></div><div class="botao"></div></div><div class="foto"></div></div>
         <div class="corpo">
           <p class="num">Modelo 3</p>
           <h3>Claro e acolhedor</h3>
@@ -379,7 +388,7 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
       </article>
 
       <article class="modelo revelar a1">
-        <div class="mock m4"><div class="barra media"></div><div class="barra curta"></div><div class="foto"></div><div class="botao"></div></div>
+        <div class="mock m4"><div class="txt"><div class="barra curta"></div><div class="barra longa"></div><div class="barra media"></div><div class="barra curta"></div><div class="botao"></div></div><div class="foto"></div></div>
         <div class="corpo">
           <p class="num">Modelo 4</p>
           <h3>Clássico e sóbrio</h3>
@@ -392,7 +401,7 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
         </div>
       </article>
       <article class="modelo revelar a1">
-        <div class="mock m5"><div class="barra media"></div><div class="barra curta"></div><div class="foto"></div><div class="botao"></div></div>
+        <div class="mock m5"><div class="txt"><div class="barra curta"></div><div class="barra longa"></div><div class="barra media"></div><div class="barra curta"></div><div class="botao"></div></div><div class="foto"></div></div>
         <div class="corpo">
           <p class="num">Modelo 5</p>
           <h3>Orgânico e fluido</h3>
@@ -405,7 +414,7 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
         </div>
       </article>
       <article class="modelo revelar a2">
-        <div class="mock m6"><div class="barra media"></div><div class="barra curta"></div><div class="foto"></div><div class="botao"></div></div>
+        <div class="mock m6"><div class="txt"><div class="barra curta"></div><div class="barra longa"></div><div class="barra media"></div><div class="barra curta"></div><div class="botao"></div></div><div class="foto"></div></div>
         <div class="corpo">
           <p class="num">Modelo 6</p>
           <h3>Urbano e direto</h3>
@@ -418,7 +427,7 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
         </div>
       </article>
       <article class="modelo revelar a3">
-        <div class="mock m7"><div class="barra media"></div><div class="barra curta"></div><div class="foto"></div><div class="botao"></div></div>
+        <div class="mock m7"><div class="txt"><div class="barra curta"></div><div class="barra longa"></div><div class="barra media"></div><div class="barra curta"></div><div class="botao"></div></div><div class="foto"></div></div>
         <div class="corpo">
           <p class="num">Modelo 7</p>
           <h3>Essencial</h3>
@@ -431,7 +440,7 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
         </div>
       </article>
       <article class="modelo revelar a1">
-        <div class="mock m8"><div class="barra media"></div><div class="barra curta"></div><div class="foto"></div><div class="botao"></div></div>
+        <div class="mock m8"><div class="txt"><div class="barra curta"></div><div class="barra longa"></div><div class="barra media"></div><div class="barra curta"></div><div class="botao"></div></div><div class="foto"></div></div>
         <div class="corpo">
           <p class="num">Modelo 8</p>
           <h3>Neutro</h3>
@@ -521,12 +530,9 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
           <div class="pv-texto">
             <div class="pv-rotulo">Psicoterapia · On-line e presencial</div>
             <h3 id="pv-promessa">Psicoterapia para quem procura um espaço de escuta de verdade.</h3>
-            <div class="pv-nome" id="pv-nome">Seu nome aqui</div>
-            <div class="pv-crp">Psicóloga · CRP 00/00000</div>
+            <div class="pv-quem"><span class="pv-nome" id="pv-nome">Seu nome aqui</span> · Psicóloga · CRP 00/00000</div>
             <p class="pv-publicos">Psicoterapia para adultos, adolescentes e casais.</p>
-            <p>Atendimento on-line e presencial, com hora marcada e sigilo garantido.</p>
-            <span class="pv-chip">Sessão: <b id="pv-valor">R$ 200</b></span><br>
-            <span class="pv-btn" id="pv-btn">Conversar no WhatsApp</span>
+            <div class="pv-preco"><span class="pv-chip">Sessão: <b id="pv-valor">R$ 200</b></span><span class="pv-btn" id="pv-btn">Conversar no WhatsApp</span></div>
           </div>
           <div class="pv-foto" aria-hidden="true"></div>
         </div>
