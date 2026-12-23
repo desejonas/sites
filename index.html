@@ -167,6 +167,7 @@
 
 /* ===== Interativo: prévia, checklist e formulário ===== */
 .pv{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;align-items:start}
+@media(min-width:821px){.pv-moldura{position:sticky;top:84px}}
 @media(max-width:820px){.pv{grid-template-columns:1fr}}
 .pv-controles label{display:block;font-weight:600;font-size:.95rem;margin:.9rem 0 .35rem}
 .pv-controles input[type=text],.pv-controles input[type=number]{width:100%;padding:.7rem .8rem;border:1px solid var(--fio);border-radius:10px;background:#fff;font:inherit}
