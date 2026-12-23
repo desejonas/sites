@@ -37,11 +37,17 @@
   .marca{font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:1.05rem; text-decoration:none}
   .marca span{color:var(--destaque)}
   nav a{margin-left:1.1rem; text-decoration:none; font-size:.95rem; color:var(--suave)}
+  section[id]{scroll-margin-top:84px}
+  #menu-btn{display:none; font:inherit; font-weight:600; font-size:.92rem; color:var(--tinta); background:transparent; border:1px solid var(--linha); border-radius:99px; padding:.45rem 1.05rem; cursor:pointer}
+  #menu-movel{display:none}
+  #menu-movel.aberto{display:flex; flex-direction:column; background:rgba(246,242,234,.98); border-bottom:1px solid var(--linha); padding:.4rem 1.25rem .8rem}
+  #menu-movel a{padding:.75rem 0; text-decoration:none; color:var(--tinta); font-weight:600; border-top:1px solid var(--linha)}
+  #menu-movel a:first-child{border-top:none}
   nav a:hover{color:var(--tinta)}
   .wrap{max-width:1320px; margin:0 auto; padding:0 2rem}
   .hero{padding:3.6rem 0 3rem; max-width:820px}
-  .rotulo{font-size:.8rem; letter-spacing:.18em; text-transform:uppercase; color:var(--destaque); font-weight:700; margin-bottom:1rem}
-  .hero h1{font-size:clamp(2.4rem,6vw,4.2rem); font-weight:800}
+  .rotulo{font-size:.76rem; letter-spacing:.15em; text-transform:uppercase; color:var(--destaque); font-weight:700; margin-bottom:.85rem}
+  .hero h1{font-size:clamp(2.4rem,6vw,4.2rem); font-weight:800; text-wrap:balance}
   .hero h1 em{font-style:normal; color:var(--destaque)}
   .hero p{margin-top:1.3rem; font-size:1.15rem; color:#3c382f; max-width:640px}
   .cta-linha{display:flex; flex-wrap:wrap; gap:.8rem; margin-top:2rem}
@@ -112,7 +118,8 @@
   .form-caixa ul li::before{content:"— "; color:var(--destaque); font-weight:700}
   footer{border-top:1px solid var(--linha); padding:2.2rem 0 3rem; color:var(--suave); font-size:.92rem}
   footer strong{color:var(--tinta)}
-  @media (max-width:760px){ nav{display:none} .hero{padding:2.2rem 0 2.2rem} .wrap{padding:0 1.25rem} .topo-in{padding:.9rem 1.25rem} section{padding:2.6rem 0} }
+  @media (max-width:760px){ nav{display:none} #menu-btn{display:block} .hero{padding:2.2rem 0 2.2rem}
+    .rotulo{font-size:.68rem; letter-spacing:.1em; line-height:1.55; margin-bottom:.8rem; text-wrap:balance} .wrap{padding:0 1.25rem} .topo-in{padding:.9rem 1.25rem} section{padding:2.6rem 0} }
 
 /* ===== Interativo: prévia, checklist e formulário ===== */
 .pv{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;align-items:start}
@@ -195,11 +202,17 @@
 </style>
   <script>
 if('scrollRestoration' in history)history.scrollRestoration='manual';
-if(!location.hash){
-  window.addEventListener('pageshow',function(){window.scrollTo(0,0);});
-  window.addEventListener('load',function(){setTimeout(function(){window.scrollTo(0,0);},50);});
-  window.addEventListener('beforeunload',function(){window.scrollTo(0,0);});
-}
+(function(){
+  var recarregou=false;
+  try{ var n=performance.getEntriesByType('navigation')[0]; if(n) recarregou=(n.type==='reload'); }catch(e){}
+  if(!recarregou && window.performance && performance.navigation) recarregou=(performance.navigation.type===1);
+  if(!recarregou && location.hash) return;
+  function topo(){ window.scrollTo(0,0); }
+  topo();
+  window.addEventListener('pageshow',function(){ topo(); setTimeout(topo,50); setTimeout(topo,250); });
+  window.addEventListener('load',function(){ topo(); setTimeout(topo,50); setTimeout(topo,250); setTimeout(topo,500); });
+  window.addEventListener('beforeunload',topo);
+})();
 </script>
 </head>
 <body>
@@ -207,6 +220,7 @@ if(!location.hash){
 <header class="topo">
   <div class="topo-in">
     <a class="marca" href="#">Sites para <span>Psicólogos</span></a>
+    <button id="menu-btn" aria-expanded="false" aria-controls="menu-movel">Menu</button>
     <nav>
       <a href="#modelos">Modelos</a>
       <a href="#como-funciona">Como funciona</a>
@@ -214,6 +228,13 @@ if(!location.hash){
       <a href="#duvidas">Dúvidas</a>
       <a href="#briefing">Briefing</a>
     </nav>
+  </div>
+  <div id="menu-movel">
+    <a href="#modelos">Modelos</a>
+    <a href="#como-funciona">Como funciona</a>
+    <a href="#precos">Pacotes</a>
+    <a href="#duvidas">Dúvidas</a>
+    <a href="#briefing">Briefing</a>
   </div>
 </header>
 
@@ -362,7 +383,7 @@ if(!location.hash){
 
   <section id="precos">
     <h2 class="revelar">Pacotes</h2>
-    <p class="intro revelar a1">Preço fechado, por pacote — não por hora. Você sabe quanto custa antes de começar. Clique num pacote para escolhê-lo: a página desce até o briefing com a sua escolha já marcada.</p>
+    <p class="intro revelar a1">Preço fechado, por pacote — não por hora. Você sabe quanto custa antes de começar. Clique num pacote para escolhê-lo — a página desce até a próxima seção, e a escolha já vai marcada no briefing.</p>
     <div class="grade-precos">
 
       <article class="pacote revelar a1" data-pacote="Só a página — R$ 1.490">
@@ -443,6 +464,7 @@ if(!location.hash){
       </article>
     </div>
 
+    <p id="total-vivo" style="display:none; margin-top:1.4rem; font-weight:600"></p>
     <p class="aviso-preco">Não estão incluídos: o domínio (cerca de R$ 40/ano no .com.br ou US$ 11/ano no .com, pago por você ao registrador) e a verba dos anúncios, paga por você diretamente ao Google, na sua conta. Nenhum valor aqui compra promessa de pacientes: anúncio em saúde não permite prometer resultado, e a campanha trabalha com intenção de busca, sem remarketing.</p>
   </section>
 
@@ -462,6 +484,7 @@ if(!location.hash){
       <div id="resumo-escolhas">
         <p><strong>Suas escolhas até aqui</strong> — elas já fazem parte do briefing:</p>
         <p style="margin-top:.35rem">Modelo: <strong id="res-modelo">a escolher</strong> · Pacote: <strong id="res-pacote">a escolher</strong> · Adicionais: <strong id="res-adicionais">nenhum</strong></p>
+        <p id="res-total" style="margin-top:.35rem; display:none"></p>
         <p style="font-size:.88rem; color:var(--suave); margin-top:.35rem">Faltou escolher alguma coisa? É só voltar às seções de modelos e pacotes e clicar nos cartões — este quadro se atualiza na hora.</p>
       </div>
       <div class="etapas-barra"><i id="barra"></i></div>
@@ -673,6 +696,15 @@ if(!location.hash){
     if(rm) rm.textContent=m||'a escolher';
     if(rp) rp.textContent=p||'a escolher';
     if(ra) ra.textContent=adds.length?adds.join(' · '):'nenhum';
+    var PRECOS={'Só a página — R$ 1.490':1490,'Página + Google Ads — R$ 2.390':2390,'Ensaio fotográfico profissional — R$ 600':600};
+    var MENSAIS_V={'Acompanhamento do site — R$ 190/mês':190,'Site + gestão do Ads — R$ 690/mês':690};
+    var total=0, mensal=0;
+    if(PRECOS[p]) total+=PRECOS[p];
+    adds.forEach(function(a){ if(PRECOS[a]) total+=PRECOS[a]; if(MENSAIS_V[a]) mensal=MENSAIS_V[a]; });
+    function brl(v){ return 'R$ '+v.toLocaleString('pt-BR'); }
+    var rt=document.getElementById('res-total'), tv=document.getElementById('total-vivo');
+    if(rt){ rt.innerHTML= total? ('Projeto: <strong>'+brl(total)+'</strong> · Entrada de 50%: <strong>'+brl(total/2)+'</strong>'+(mensal?(' · Mensalidade: <strong>'+brl(mensal)+'/mês</strong>'):'')) : ''; rt.style.display=total?'block':'none'; }
+    if(tv){ tv.innerHTML= total? ('Seu projeto até aqui: '+brl(total)+' · entrada de '+brl(total/2)+(mensal?(' · + '+brl(mensal)+'/mês de mensalidade'):'')) : ''; tv.style.display=total?'block':'none'; }
   }
   document.querySelectorAll('.modelo').forEach(function(card){
     var b=card.querySelector('.quero-este'); if(!b) return;
@@ -793,6 +825,20 @@ if(!location.hash){
   form.addEventListener('change',salvar);
   ['pv-in-nome','pv-in-valor'].forEach(function(id){ var el=document.getElementById(id); if(el) el.addEventListener('input',salvar); });
   restaurar();
+})();
+</script>
+<script>
+// Menu movel: abre e fecha no toque; fecha ao escolher uma ancora
+(function(){
+  var b=document.getElementById('menu-btn'), m=document.getElementById('menu-movel');
+  if(!b || !m) return;
+  b.addEventListener('click',function(){
+    var aberto=m.classList.toggle('aberto');
+    b.setAttribute('aria-expanded',aberto?'true':'false');
+  });
+  m.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){ m.classList.remove('aberto'); b.setAttribute('aria-expanded','false'); });
+  });
 })();
 </script>
 </body>
