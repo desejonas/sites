@@ -173,6 +173,7 @@
 .pv-moldura{border:1px solid var(--fio);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(28,26,23,.10)}
 .pv-topo{background:#efe9df;padding:.55rem .9rem;font-size:.8rem;color:var(--suave);display:flex;gap:.5rem;align-items:center}
 .pv-tela{padding:1.6rem 1.5rem 1.9rem;transition:background .3s,color .3s; display:grid; grid-template-columns:1.15fr .85fr; gap:1.3rem}
+.pv-tela>*{min-width:0}
 .pv-tela .pv-nome{font-weight:700;font-size:.95rem}
 .pv-tela .pv-crp{font-size:.8rem;opacity:.75}
 .pv-tela h3{font-size:1.65rem;margin:.1rem 0 .55rem;line-height:1.2}
@@ -285,7 +286,7 @@ section .intro{max-width:940px}
   .pv-rotulo{font-size:.55rem; margin-bottom:.35rem}
   .pv-quem{font-size:.82rem; margin-top:.4rem}
   .pv-publicos{display:none}
-  .pv-preco{flex-direction:row; align-items:center; gap:.6rem; margin-top:.65rem}
+  .pv-preco{flex-direction:column; align-items:flex-start; gap:.5rem; margin-top:.65rem}
   .pv-btn{padding:.55rem .85rem; font-size:.82rem}
   .pv-chip{font-size:.78rem; padding:.28rem .6rem}
 }
