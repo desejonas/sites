@@ -43,6 +43,17 @@
   #menu-movel.aberto{display:flex; flex-direction:column; background:rgba(246,242,234,.98); border-bottom:1px solid var(--linha); padding:.4rem 1.25rem .8rem}
   #menu-movel a{padding:.75rem 0; text-decoration:none; color:var(--tinta); font-weight:600; border-top:1px solid var(--linha)}
   #menu-movel a:first-child{border-top:none}
+  #demo-modal{position:fixed; inset:0; z-index:60; background:rgba(20,18,15,.55); display:flex; align-items:center; justify-content:center; padding:1.2rem}
+  #demo-modal[hidden]{display:none}
+  .dm-caixa{background:#fff; width:min(1060px,100%); height:min(88vh,920px); display:flex; flex-direction:column; border-radius:18px; overflow:hidden; box-shadow:0 24px 60px rgba(0,0,0,.3)}
+  .dm-topo{display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:.75rem 1.1rem; border-bottom:1px solid var(--linha)}
+  .dm-topo strong{font-size:.98rem}
+  .dm-acoes{display:flex; align-items:center; gap:1.1rem}
+  #dm-abrir{font-size:.88rem; color:var(--suave)}
+  #dm-fechar{background:none; border:none; font-size:1.6rem; line-height:1; cursor:pointer; color:var(--tinta); padding:.1rem .3rem}
+  #dm-frame{flex:1; width:100%; border:0; background:#fff}
+  .dm-rodape{padding:.8rem 1.1rem; border-top:1px solid var(--linha); text-align:right}
+  @media (max-width:760px){ #demo-modal{padding:.5rem} .dm-caixa{height:94dvh; border-radius:14px} }
   nav a:hover{color:var(--tinta)}
   .wrap{max-width:1320px; margin:0 auto; padding:0 2rem}
   .hero{padding:3.6rem 0 3rem; max-width:820px}
@@ -74,6 +85,30 @@
   .m2{background:#141311} .m2 .barra{background:#efe9db} .m2 .foto{background:linear-gradient(135deg,#3a382f,#211f1b)} .m2 .botao{background:#f2b705}
   .m3{background:#eef3ee} .m3 .barra{background:#20503c} .m3 .foto{background:linear-gradient(135deg,#cfe0d2,#9fbfA9)} .m3 .botao{background:#20503c}
   .m4{background:#f2efe8} .m4 .barra{background:#1d2f52} .m4 .foto{background:linear-gradient(135deg,#d7dde8,#a9b6cc)} .m4 .botao{background:#1d2f52}
+.m2 .barra,.m2 .botao{border-radius:0}
+.m2 .foto{border-radius:0}
+.m4 .barra,.m4 .botao{border-radius:0}
+.m4 .foto{border-radius:0}
+.m5{background:#f6f1e7}
+.m5 .barra{background:#14342f}
+.m5 .foto{background:linear-gradient(135deg,#c2d6c4,#84ab90)}
+.m5 .botao{background:#0f766e}
+.m6{background:#f7f6f2}
+.m6 .barra{background:#16181d}
+.m6 .foto{background:linear-gradient(135deg,#d9e2f4,#a7bde6)}
+.m6 .botao{background:#0047ab}
+.m6 .barra,.m6 .botao{border-radius:0}
+.m6 .foto{border-radius:0}
+.m7{background:#ffffff}
+.m7 .barra{background:#111111}
+.m7 .foto{background:linear-gradient(135deg,#e4e4e4,#c7c7c7)}
+.m7 .botao{background:#111111}
+.m8{background:#f5f5f5}
+.m8 .barra{background:#2b2f33}
+.m8 .foto{background:linear-gradient(135deg,#e3e3e3,#c8c8c8)}
+.m8 .botao{background:#3a3f45}
+.m8 .barra,.m8 .botao{border-radius:0}
+.m8 .foto{border-radius:0}
   .modelo .corpo{padding:1.1rem 1.2rem 1.3rem; display:flex; flex-direction:column; gap:.5rem; flex:1}
   .modelo h3{font-size:1.2rem}
   .modelo .num{font-size:.78rem; letter-spacing:.16em; color:var(--destaque); font-weight:700; text-transform:uppercase}
@@ -273,7 +308,7 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
           <p><span class="escolhido">✓ Escolhido</span></p>
           <p>Claro, com respiro e tipografia forte. Abertura ampla, cartões suaves e leitura calma: o desenho mais próximo de uma página editorial.</p>
           <div class="acoes">
-            <a class="mini-btn" href="demo-editorial.html" target="_blank" rel="noopener">Ver demonstração</a>
+            <a class="mini-btn ver-demo" href="demo-editorial.html" target="_blank" rel="noopener" data-modelo="1" data-titulo="Modelo 1 — Editorial">Ver demonstração</a>
             <a class="mini-btn claro quero-este" data-modelo="1" href="#precos">Quero este</a>
           </div>
         </div>
@@ -287,7 +322,7 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
           <p><span class="escolhido">✓ Escolhido</span></p>
           <p>Fundo escuro, foto em destaque e texto enxuto. Um clima mais introspectivo, para uma presença discreta e concentrada.</p>
           <div class="acoes">
-            <a class="mini-btn" href="demo-escuro.html" target="_blank" rel="noopener">Ver demonstração</a>
+            <a class="mini-btn ver-demo" href="demo-escuro.html" target="_blank" rel="noopener" data-modelo="2" data-titulo="Modelo 2 — Escuro e contido">Ver demonstração</a>
             <a class="mini-btn claro quero-este" data-modelo="2" href="#precos">Quero este</a>
           </div>
         </div>
@@ -301,7 +336,7 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
           <p><span class="escolhido">✓ Escolhido</span></p>
           <p>Foto lateral, cor suave trocável e blocos próximos. Leveza sem perder a seriedade que a clínica pede.</p>
           <div class="acoes">
-            <a class="mini-btn" href="demo-claro.html" target="_blank" rel="noopener">Ver demonstração</a>
+            <a class="mini-btn ver-demo" href="demo-claro.html" target="_blank" rel="noopener" data-modelo="3" data-titulo="Modelo 3 — Claro e acolhedor">Ver demonstração</a>
             <a class="mini-btn claro quero-este" data-modelo="3" href="#precos">Quero este</a>
           </div>
         </div>
@@ -315,55 +350,59 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
           <p><span class="escolhido">✓ Escolhido</span></p>
           <p>Tipografia serifada e composição formal. Para quem atende um público que espera tradição e quer transmitir solidez logo na abertura.</p>
           <div class="acoes">
-            <a class="mini-btn" href="demo-classico.html" target="_blank" rel="noopener">Ver demonstração</a>
+            <a class="mini-btn ver-demo" href="demo-classico.html" target="_blank" rel="noopener" data-modelo="4" data-titulo="Modelo 4 — Clássico e sóbrio">Ver demonstração</a>
             <a class="mini-btn claro quero-este" data-modelo="4" href="#precos">Quero este</a>
           </div>
         </div>
       </article>
       <article class="modelo revelar a1">
+        <div class="mock m5"><div class="barra media"></div><div class="barra curta"></div><div class="foto"></div><div class="botao"></div></div>
         <div class="corpo">
           <p class="num">Modelo 5</p>
           <h3>Orgânico e fluido</h3>
           <p><span class="escolhido">✓ Escolhido</span></p>
           <p>Cores da natureza — verde-petróleo e areia — e formas bem arredondadas. Para uma presença acolhedora e contemporânea.</p>
           <div class="acoes">
-            <a class="mini-btn" href="demo-organico.html" target="_blank" rel="noopener">Ver demonstração</a>
+            <a class="mini-btn ver-demo" href="demo-organico.html" target="_blank" rel="noopener" data-modelo="5" data-titulo="Modelo 5 — Orgânico e fluido">Ver demonstração</a>
             <a class="mini-btn claro quero-este" data-modelo="5" href="#precos">Quero este</a>
           </div>
         </div>
       </article>
       <article class="modelo revelar a2">
+        <div class="mock m6"><div class="barra media"></div><div class="barra curta"></div><div class="foto"></div><div class="botao"></div></div>
         <div class="corpo">
           <p class="num">Modelo 6</p>
           <h3>Urbano e direto</h3>
           <p><span class="escolhido">✓ Escolhido</span></p>
           <p>Off-white e azul cobalto, arestas retas e texto enxuto. Para quem prefere uma presença direta, sem rodeio.</p>
           <div class="acoes">
-            <a class="mini-btn" href="demo-urbano.html" target="_blank" rel="noopener">Ver demonstração</a>
+            <a class="mini-btn ver-demo" href="demo-urbano.html" target="_blank" rel="noopener" data-modelo="6" data-titulo="Modelo 6 — Urbano e direto">Ver demonstração</a>
             <a class="mini-btn claro quero-este" data-modelo="6" href="#precos">Quero este</a>
           </div>
         </div>
       </article>
       <article class="modelo revelar a3">
+        <div class="mock m7"><div class="barra media"></div><div class="barra curta"></div><div class="foto"></div><div class="botao"></div></div>
         <div class="corpo">
           <p class="num">Modelo 7</p>
           <h3>Essencial</h3>
           <p><span class="escolhido">✓ Escolhido</span></p>
           <p>Preto e branco, uma fonte só e muito respiro. O minimalismo levado a sério: nada além do necessário.</p>
           <div class="acoes">
-            <a class="mini-btn" href="demo-essencial.html" target="_blank" rel="noopener">Ver demonstração</a>
+            <a class="mini-btn ver-demo" href="demo-essencial.html" target="_blank" rel="noopener" data-modelo="7" data-titulo="Modelo 7 — Essencial">Ver demonstração</a>
             <a class="mini-btn claro quero-este" data-modelo="7" href="#precos">Quero este</a>
           </div>
         </div>
       </article>
       <article class="modelo revelar a1">
+        <div class="mock m8"><div class="barra media"></div><div class="barra curta"></div><div class="foto"></div><div class="botao"></div></div>
         <div class="corpo">
           <p class="num">Modelo 8</p>
           <h3>Neutro</h3>
           <p><span class="escolhido">✓ Escolhido</span></p>
           <p>Cinza e branco, arestas retas e nenhum acento de cor. Discrição completa, em tons de cinza.</p>
           <div class="acoes">
-            <a class="mini-btn" href="demo-neutro.html" target="_blank" rel="noopener">Ver demonstração</a>
+            <a class="mini-btn ver-demo" href="demo-neutro.html" target="_blank" rel="noopener" data-modelo="8" data-titulo="Modelo 8 — Neutro">Ver demonstração</a>
             <a class="mini-btn claro quero-este" data-modelo="8" href="#precos">Quero este</a>
           </div>
         </div>
@@ -903,6 +942,56 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
   });
   m.querySelectorAll('a').forEach(function(a){
     a.addEventListener('click',function(){ m.classList.remove('aberto'); b.setAttribute('aria-expanded','false'); });
+  });
+})();
+</script>
+<div id="demo-modal" hidden role="dialog" aria-modal="true" aria-label="Demonstração do modelo">
+  <div class="dm-caixa">
+    <div class="dm-topo">
+      <strong id="dm-titulo">Demonstração</strong>
+      <div class="dm-acoes">
+        <a id="dm-abrir" href="#" target="_blank" rel="noopener">Abrir em nova aba</a>
+        <button id="dm-fechar" aria-label="Fechar demonstração">×</button>
+      </div>
+    </div>
+    <iframe id="dm-frame" title="Demonstração do modelo"></iframe>
+    <div class="dm-rodape">
+      <button id="dm-quero" class="btn">Quero este modelo</button>
+    </div>
+  </div>
+</div>
+<script>
+// Previa da demonstracao na propria pagina; nova aba so como opcao secundaria
+(function(){
+  var modal=document.getElementById('demo-modal'), frame=document.getElementById('dm-frame'),
+      titulo=document.getElementById('dm-titulo'), abrir=document.getElementById('dm-abrir'),
+      fechar=document.getElementById('dm-fechar'), quero=document.getElementById('dm-quero'),
+      modeloAtual=null, ultimoFoco=null;
+  function abrirDemo(a){
+    modeloAtual=a.dataset.modelo;
+    titulo.textContent=a.dataset.titulo||'Demonstração';
+    abrir.href=a.getAttribute('href');
+    if(frame.getAttribute('src')!==a.getAttribute('href')) frame.src=a.getAttribute('href');
+    modal.hidden=false;
+    document.documentElement.style.overflow='hidden';
+    ultimoFoco=document.activeElement;
+    fechar.focus();
+  }
+  function fecharDemo(){
+    modal.hidden=true;
+    document.documentElement.style.overflow='';
+    if(ultimoFoco && ultimoFoco.focus) ultimoFoco.focus();
+  }
+  document.querySelectorAll('a.ver-demo').forEach(function(a){
+    a.addEventListener('click',function(e){ e.preventDefault(); abrirDemo(a); });
+  });
+  fechar.addEventListener('click',fecharDemo);
+  modal.addEventListener('click',function(e){ if(e.target===modal) fecharDemo(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !modal.hidden) fecharDemo(); });
+  quero.addEventListener('click',function(){
+    var m=modeloAtual;
+    fecharDemo();
+    if(m){ var b=document.querySelector('.quero-este[data-modelo="'+m+'"]'); if(b) b.click(); }
   });
 })();
 </script>
