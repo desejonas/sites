@@ -746,6 +746,12 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
           <div class="campo"><label for="f-atend">Sobre o atendimento (como é a terapia com você, para quem é)</label><textarea id="f-atend" name="sobre_atendimento"></textarea></div>
           <div class="campo"><label for="f-dominio">Você já tem domínio?</label>
             <select id="f-dominio" name="dominio"><option value="">Selecione</option><option>Sim, já tenho</option><option>Não, preciso registrar</option><option>Não sei o que é isso</option></select></div>
+          <div class="campo" id="campo-dominio-atual" style="display:none"><label for="f-dominio-atual">Qual é o seu domínio?</label><input id="f-dominio-atual" name="dominio_atual" type="text" placeholder="Ex.: marialima.com.br"></div>
+          <div class="campo" id="campo-dominio-opcoes" style="display:none"><label>Que endereço você gostaria de ter? Escreva até 3 opções, na ordem da sua preferência</label>
+            <input id="f-dom-op1" name="dominio_opcao1" type="text" placeholder="1ª opção — Ex.: marialima.com.br" style="margin-bottom:.5rem">
+            <input id="f-dom-op2" name="dominio_opcao2" type="text" placeholder="2ª opção — Ex.: marialimapsicologa.com.br" style="margin-bottom:.5rem">
+            <input id="f-dom-op3" name="dominio_opcao3" type="text" placeholder="3ª opção — Ex.: espacolima.com.br">
+            <p class="dica-campo">Eu verifico quais estão livres e registro o primeiro disponível no seu nome. A parte técnica é toda comigo — você só paga o registro, cerca de R$ 40 por ano, direto ao Registro.br.</p></div>
           <div class="campo" id="campo-verba" style="display:none"><label for="f-verba">Quanto você pretende investir por mês no Google? (R$)</label><input id="f-verba" name="verba" type="text" placeholder="Ex.: 300"><p class="dica-campo">Abaixo de R$ 300 por mês, a campanha recebe cliques de menos pra gerar conversas. A faixa comum de quem começa é de R$ 300 a R$ 1.000.</p></div>
           <div class="campo"><label for="f-obs">Algo mais que eu deva saber?</label><textarea id="f-obs" name="observacoes"></textarea></div>
         </div>
@@ -908,6 +914,8 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
   function sincroniza(){
     var m=marcado('modelo'), p=marcado('pacote'), adds=[];
     var cv=document.getElementById('campo-verba'); if(cv) cv.style.display=(p.indexOf('Google Ads')>-1||p.indexOf('Ainda')===0)?'':'none';
+    var sd=document.getElementById('f-dominio'), ca=document.getElementById('campo-dominio-atual'), co=document.getElementById('campo-dominio-opcoes');
+    if(sd&&ca&&co){ var sv=sd.value||''; ca.style.display=(sv.indexOf('Sim')===0)?'':'none'; co.style.display=(sv.indexOf('Não')===0)?'':'none'; }
     document.querySelectorAll('input[name="adicionais"]:checked').forEach(function(c){adds.push(c.value);});
     document.querySelectorAll('.modelo').forEach(function(card){
       var b=card.querySelector('.quero-este'); if(!b) return;
