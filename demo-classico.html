@@ -3,59 +3,93 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f7f5f0">
 <title>Eduardo Salles — Psicoterapia | Demonstração do modelo Clássico e sóbrio</title>
 <meta name="description" content="Página de demonstração com profissional fictício, criada para mostrar o modelo Clássico e sóbrio do serviço Sites para Psicólogos.">
-<meta name="theme-color" content="#f7f5f0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--fundo:#f7f5f0;--tinta:#23252d;--suave:#5d6068;--acento:#31456b;--cartao:#ffffff;--fio:#ddd8ce}
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--fundo);color:var(--tinta);font-family:'Source Sans 3',sans-serif;line-height:1.65;font-size:17px}
-h1,h2,h3{font-family:'Playfair Display',serif;font-weight:600;line-height:1.15;letter-spacing:-.01em}
-.wrap{max-width:760px;margin:0 auto;padding:0 22px}
-header{padding:26px 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
-.logo{font-family:'Playfair Display',serif;font-size:20px;font-weight:700}
-.crp{color:var(--suave);font-size:14px}
-.hero{padding:52px 0 40px}
-.hero h1{font-size:clamp(32px,6vw,50px);margin-bottom:18px}
-.hero p{font-size:19px;color:var(--suave);max-width:34em}
-.preco{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0}
-.chip{border:1px solid var(--fio);background:var(--cartao);border-radius:999px;padding:9px 16px;font-size:15px}
-.chip b{color:var(--acento)}
-.btn{display:inline-block;background:var(--acento);color:#ffffff;text-decoration:none;font-weight:600;padding:15px 26px;border-radius:2px;font-size:17px}
-.btn:hover{opacity:.92}
-section{padding:36px 0;border-top:1px solid var(--fio)}
-section h2{font-size:27px;margin-bottom:16px}
-section p, section li{color:var(--suave)}
-ul{padding-left:20px} li{margin-bottom:8px}
-.foto{width:118px;height:118px;border-radius:2px;background:var(--acento);color:#ffffff;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:42px;font-weight:700;margin-bottom:22px}
-.faq-item{border:1px solid var(--fio);background:var(--cartao);border-radius:12px;padding:16px 18px;margin-bottom:10px}
-.faq-q{all:unset; box-sizing:border-box; cursor:pointer; display:flex; justify-content:space-between; align-items:baseline; gap:1rem; width:100%; font-weight:600}
-.faq-icone{opacity:.6; font-weight:400; transition:transform .35s}
-.faq-item.aberto .faq-icone{transform:rotate(45deg)}
-.faq-item.aberto .faq-a{grid-template-rows:1fr}
-  .faq-item{transition:background .3s, border-color .3s}
-  .faq-item:hover, .faq-item.aberto{background:var(--acento); border-color:var(--acento)}
-  .faq-item:hover .faq-q, .faq-item.aberto .faq-q{color:#fff}
-  .faq-item.aberto .faq-a p{color:#fff}
-  .faq-item.aberto .faq-a .f-maior{color:#fff}
-  .faq-item.aberto .faq-a .f-menor{color:rgba(255,255,255,.85)}
-  .faq-item:hover .faq-icone, .faq-item.aberto .faq-icone{color:#fff; opacity:1}
-.faq-a{display:grid; grid-template-rows:0fr; transition:grid-template-rows .6s cubic-bezier(.25,.6,.25,1)}
-.faq-a-in{overflow:hidden; min-height:0}
-.faq-a p{margin-top:8px}
-
-
-
-footer{padding:34px 0 110px;color:var(--suave);font-size:14px;border-top:1px solid var(--fio)}
-.fixo{position:fixed;left:0;right:0;bottom:0;background:var(--cartao);border-top:1px solid var(--fio);padding:12px 16px;text-align:center;z-index:10}
-.fixo a{color:var(--acento);font-weight:700;text-decoration:none;font-size:17px}
-.demo-aviso{background:var(--cartao);border-bottom:1px solid var(--fio);text-align:center;font-size:13.5px;color:var(--suave);padding:9px 14px}
-.demo-aviso a{color:var(--acento)}
+  :root{--papel:#f7f5f0; --tinta:#23252d; --suave:#5d6068; --linha:#ddd8ce; --destaque:#31456b; --cartao:#ffffff}
+  *{box-sizing:border-box; margin:0; padding:0}
+  body{background:var(--papel); color:var(--tinta); font-family:"Source Sans 3",sans-serif; line-height:1.55; font-size:17px}
+  h1,h2,h3{font-family:"Playfair Display",serif; line-height:1.15}
+  .wrap{max-width:1320px; margin:0 auto; padding:0 2rem}
+  .demo-aviso{background:var(--cartao); border-bottom:1px solid var(--linha); text-align:center; font-size:.85rem; color:var(--suave); padding:.55rem 1rem}
+  .demo-aviso a{color:var(--destaque)}
+  .hero{padding:3.6rem 0 3rem}
+  .hero-grade{display:grid; grid-template-columns:1.15fr .85fr; column-gap:2.2rem; align-items:start}
+  .hero-grade>img, .hero-grade>.foto-ph{grid-column:2; grid-row:1 / span 7}
+  .rotulo{font-size:.8rem; letter-spacing:.18em; text-transform:uppercase; color:var(--destaque); font-weight:700; margin-bottom:.9rem}
+  .rotulo{white-space:nowrap}
+  @media (max-width:760px){ .rotulo{display:flex; justify-content:space-between; align-self:stretch; font-size:3.4vw; letter-spacing:.06em} }
+  .hero h1{font-size:clamp(2.2rem,5.4vw,3.6rem); font-weight:700}
+  .publicos{margin-top:.55rem; font-size:1.05rem; color:#3f434c}
+  @media (max-width:480px){ .publicos br{display:none} }
+  .hero .quem{margin-top:1.1rem; font-size:1.05rem; color:#3f434c; max-width:560px}
+  .hero img{width:100%; border-radius:4px; display:block; aspect-ratio:4/4; object-fit:cover; object-position:center 15%}
+  .foto-ph{display:flex; align-items:center; justify-content:center; background:linear-gradient(155deg,#eae4d6,#d9d0bb); color:#31456b; font-family:"Playfair Display",serif; font-weight:700}
+  .hero .foto-ph{width:100%; border-radius:4px; aspect-ratio:4/4; font-size:3.2rem}
+  .colunas{display:grid; grid-template-columns:1.5fr .8fr; gap:2.2rem; align-items:start}
+  .colunas .foto-lado{grid-column:2; grid-row:1; width:100%; border-radius:4px; display:block; aspect-ratio:4/5; object-fit:cover; object-position:center 0%}
+  .colunas .foto-ph{font-size:1.5rem}
+  .espaco-fotos{display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; margin-top:1.6rem}
+  .espaco-fotos img{width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:4px; display:block}
+  .colunas .miolo{grid-column:1; grid-row:1; min-width:0}
+  .colunas .grade{grid-template-columns:1fr}
+  .colunas .texto{max-width:none; background:var(--cartao); border-radius:6px; padding:1.6rem 1.7rem}
+  .preco-cedo{margin-top:1.4rem; display:flex; flex-wrap:wrap; gap:.4rem 1rem; align-items:baseline}
+  .preco-linha{margin-top:1.4rem}
+  .preco-linha .preco-cedo{margin-top:0}
+  .preco-linha .btn{margin-top:1.4rem}
+  .btn{display:inline-block; padding:.9rem 1.55rem; border-radius:2px; text-decoration:none; font-weight:700; background:var(--destaque); color:#ffffff; border:1.5px solid var(--destaque)}
+  .btn:hover{background:var(--tinta); border-color:var(--tinta)}
+  .fixo{position:fixed; right:max(1rem, calc((100vw - 1320px)/2 + 2rem)); bottom:1rem; background:var(--tinta); color:#fff; border:none; z-index:20; box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  section{padding:3.6rem 0; border-top:1px solid var(--linha)}
+  section h2{font-size:clamp(1.6rem,3.4vw,2.3rem); font-weight:700; margin-bottom:1.5rem; position:relative; padding-bottom:.6rem}
+  section h2::after{content:""; position:absolute; left:0; bottom:0; width:52px; height:3px; border-radius:2px; background:var(--destaque)}
+  section .intro{color:#3f434c; max-width:700px; margin:-.7rem 0 1.8rem}
+  .grade{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.1rem}
+  .cartao{background:var(--cartao); border:none; border-radius:6px; padding:1.6rem}
+  .cartao h3{font-size:1.15rem; margin-bottom:.45rem}
+  .cartao p{font-size:.96rem; color:#54575f}
+  .cartao .frase{font-family:"Playfair Display",serif; font-weight:600; color:var(--destaque); margin-bottom:.5rem}
+  .texto{max-width:760px; color:#2e3138; display:flex; flex-direction:column; gap:1rem}
+  .faq-item{border-bottom:1px solid var(--linha); padding:1rem 0}
+  .faq-q{all:unset; box-sizing:border-box; cursor:pointer; display:flex; justify-content:space-between; align-items:baseline; gap:1rem; width:100%; font-weight:700; font-family:"Playfair Display",serif; font-size:1.05rem}
+  .faq-q{padding:1.05rem 1rem; border-radius:6px; transition:background .3s, color .25s}
+  .faq-item:hover .faq-q, .faq-item.aberto .faq-q{background:var(--destaque); color:var(--papel)}
+  .faq-item:hover .faq-icone, .faq-item.aberto .faq-icone{color:var(--papel)}
+  .faq-a-in{padding:0 1rem}
+  .faq-a .f-maior{font-size:1.1rem; font-weight:600; color:var(--tinta); line-height:1.45}
+  .faq-a .f-menor{display:block; margin-top:.35rem; color:var(--suave); font-size:.97rem}
+  .faq-icone{color:var(--destaque); font-weight:400; transition:transform .35s}
+  .faq-item.aberto .faq-icone{transform:rotate(45deg)}
+  .faq-item.aberto .faq-a{grid-template-rows:1fr}
+  .faq-a{display:grid; grid-template-rows:0fr; transition:grid-template-rows .6s cubic-bezier(.25,.6,.25,1)}
+  .faq-a-in{overflow:hidden; min-height:0}
+  .faq-a p{margin-top:.6rem; color:#3f434c}
+  .final{text-align:center; max-width:700px; margin:0 auto}
+  .final h2::after{left:50%; transform:translateX(-50%)}
+  .final .intro{margin-left:auto; margin-right:auto}
+  .final .frase-maior{font-size:1.12rem; font-weight:600; color:var(--tinta); line-height:1.45}
+  footer{border-top:1px solid var(--linha); padding:2rem 0 1.2rem; color:var(--suave); font-size:.92rem}
+  footer p+p{margin-top:.45rem}
+  .endereco{white-space:nowrap}
+  @media (max-width:760px){ .endereco{font-size:3.15vw} }
+  .f-nome{font-family:'Playfair Display',serif; font-size:1.12rem; color:var(--tinta)}
+  #agendar{padding-top:2.2rem}
+  .credito{margin-top:1rem; font-size:.8rem; opacity:.75}
+  .credito a{color:inherit; text-decoration:underline; text-underline-offset:3px}
+  @media (max-width:760px){
+    .espaco-fotos{grid-template-columns:1fr} footer{padding-bottom:5.6rem} }
+  footer strong{color:var(--tinta)}
+  @media (max-width:760px){ .hero{padding:2.2rem 0 2.2rem} .hero-grade{display:flex; flex-direction:column; gap:1.05rem; align-items:stretch} .hero .rotulo,.hero h1,.hero .quem,.hero .publicos,.hero .preco-linha{margin:0} .preco-linha{display:flex; align-items:center; justify-content:space-between; gap:1rem} .preco-linha{align-items:stretch} .preco-linha .preco-cedo{justify-content:center} .preco-linha .preco-cedo{flex:none} .preco-linha .btn{margin-top:0; display:flex; align-items:center; justify-content:center; padding:.55rem .9rem; font-size:.82rem; line-height:1.2; text-align:center; flex:1; min-width:0} .hero img, .hero .foto-ph{aspect-ratio:4/3.4} .q2{display:block} .wrap{padding:0 1.25rem} }
+  @media (max-width:1024px){ .hero-grade{column-gap:1.6rem} .colunas{gap:1.6rem} }
+  @media (max-width:760px){ .colunas{grid-template-columns:1fr; gap:1.4rem} .colunas .foto-lado{grid-column:1; grid-row:auto; aspect-ratio:4/3.4; object-position:center 10%} .foto-pc{object-position:center 20%} .colunas .miolo{grid-column:1; grid-row:auto} section{padding:2.6rem 0} .preco-cedo{flex-direction:column; align-items:flex-start} .fixo{left:0; right:0; bottom:0; border-radius:18px 18px 0 0; text-align:center; padding:1rem 1rem env(safe-area-inset-bottom); font-size:.95rem; line-height:1.2} }
 
 /* Kit de animação ao rolar (padrão do serviço) */
 .revelar{opacity:0;transform:translateY(16px);transition:opacity 1.15s cubic-bezier(.25,.6,.25,1),transform 1.15s cubic-bezier(.25,.6,.25,1)}
@@ -65,30 +99,158 @@ footer{padding:34px 0 110px;color:var(--suave);font-size:14px;border-top:1px sol
 .revelar.a3{transition-delay:420ms}
 @media (prefers-reduced-motion: reduce){.revelar{opacity:1;transform:none;transition:none}}
 
+  .colunas.quadro{align-items:stretch}
+  .colunas.quadro .miolo{display:flex; flex-direction:column; gap:1.2rem; height:100%}
+  .colunas.quadro .btn-secao{margin-top:auto; align-self:flex-start}
+  .colunas.inv{grid-template-columns:.8fr 1.5fr}
+  .colunas.inv .foto-lado{grid-column:1}
+  .colunas.inv .miolo{grid-column:2}
+  .colunas.estica{align-items:stretch}
+  .colunas.estica .miolo{height:100%}
+  .colunas.estica .texto{justify-content:flex-start; gap:1.1rem}
+  @media (max-width:760px){ .colunas.inv .foto-lado{grid-column:1} .colunas.inv .miolo{grid-column:1} }
+
+  img{-webkit-user-drag:none; -webkit-touch-callout:none; user-select:none}
 /* Fotos: fade + zoom suave ao entrar na tela */
 .revelar-foto{opacity:0;transform:scale(1.04);transition:opacity 1.5s cubic-bezier(.25,.6,.25,1),transform 1.5s cubic-bezier(.25,.6,.25,1)}
 .revelar-foto.visivel{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){.revelar-foto{opacity:1;transform:none;transition:none}}
+@media (max-width:760px){ .colunas.inv{grid-template-columns:1fr} }
 </style>
-  <script>if('scrollRestoration' in history)history.scrollRestoration='manual';</script>
+  <script>
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+(function(){
+  var recarregou=false;
+  try{ var n=performance.getEntriesByType('navigation')[0]; if(n) recarregou=(n.type==='reload'); }catch(e){}
+  if(!recarregou && window.performance && performance.navigation) recarregou=(performance.navigation.type===1);
+  if(!recarregou && location.hash) return;
+  function topo(){ window.scrollTo(0,0); }
+  topo();
+  window.addEventListener('pageshow',function(){ topo(); setTimeout(topo,50); setTimeout(topo,250); });
+  window.addEventListener('load',function(){ topo(); setTimeout(topo,50); setTimeout(topo,250); setTimeout(topo,500); });
+  window.addEventListener('beforeunload',topo);
+})();
+</script>
 </head>
 <body>
+
 <div class="demo-aviso">Página de demonstração do modelo <b>Clássico e sóbrio</b> — profissional e dados fictícios. <a href="https://sites.jonasaraujo.com">Voltar ao serviço</a></div>
-<div class="wrap">
-<header><span class="logo">Eduardo Salles</span><span class="crp">CRP 04/00000 · Belo Horizonte, MG</span></header>
-<div class="hero">
-<div class="foto revelar-foto" aria-hidden="true">ES</div>
-<h1 class="revelar">Psicoterapia com seriedade, sigilo e experiência.</h1>
-<p class="revelar a1">Há mais de 20 anos atendo adultos em Belo Horizonte e on-line. Um trabalho pautado pela ética, pela formação sólida e pelo respeito à singularidade de cada paciente.</p>
-<div class="preco revelar a2"><span class="chip">Sessão de 50 minutos: <b>R$ 250</b></span><span class="chip">Presencial e on-line</span></div>
-<a class="btn revelar a3" href="https://wa.me/5500000000000" target="_blank" rel="noopener">Conversar no WhatsApp</a>
-</div>
-<section><h2 class="revelar">Para quem é</h2><ul class="revelar a1"><li>Quadros de ansiedade e depressão</li><li>Conflitos familiares e conjugais</li><li>Questões profissionais e de carreira</li><li>Processos de luto e de adoecimento</li></ul></section>
-<section><h2 class="revelar">Sobre mim</h2><p class="revelar a1">Eduardo Salles é psicólogo formado pela UFMG, com especialização em psicologia clínica e longa trajetória de consultório. Atende em endereço reservado na Savassi, em Belo Horizonte, e por videoconferência. Emite recibo para reembolso de planos de saúde.</p></section>
-<section><h2 class="revelar">Perguntas frequentes</h2><div class="faq-item revelar"><button class="faq-q" aria-expanded="false">Você emite recibo para reembolso?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p>Sim. Emito recibo e nota para que você solicite o reembolso junto ao seu plano de saúde, conforme as regras do convênio.</p></div></div></div><div class="faq-item revelar a1"><button class="faq-q" aria-expanded="false">Qual o valor da sessão?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p>R$ 250, com duração de 50 minutos.</p></div></div></div><div class="faq-item revelar a2"><button class="faq-q" aria-expanded="false">Como agendo?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p>Pelo WhatsApp ou telefone do consultório. A secretária confirma o horário e envia as orientações para a primeira sessão.</p></div></div></div></section>
-<footer>Eduardo Salles · CRP 04/00000 · Belo Horizonte, MG · Atendimento presencial e on-line.<br>Demonstração criada por Jonas Araújo (sites.jonasaraujo.com) com dados fictícios, apenas para apresentar o modelo Clássico e sóbrio.</footer>
-</div>
-<div class="fixo"><a href="https://wa.me/5500000000000" target="_blank" rel="noopener">Agendar uma conversa no WhatsApp</a></div>
+
+<main class="wrap">
+
+  <div class="hero">
+    <div class="hero-grade">
+      <p class="rotulo"><span>Psicoterapia</span> <span>em</span> <span>Belo</span> <span>Horizonte</span> <span>·</span> <span>On-line</span> <span>e</span> <span>presencial</span></p>
+      <h1 class="revelar">Um espaço de escuta para compreender a própria história.</h1>
+      <div class="foto-ph revelar-foto" aria-hidden="true">ES</div>
+      <p class="quem revelar a1"><strong>Eduardo Salles</strong> · Psicólogo clínico · CRP 04/00000</p>
+      <p class="publicos revelar a2">Psicoterapia com orientação psicanalítica<br>
+      para <strong>adultos e casais</strong>.</p>
+      <div class="preco-linha revelar a3">
+        <div class="preco-cedo">
+          <span style="font-family:'Playfair Display',serif; font-weight:700; font-size:1.45rem; line-height:1">R$ 250 <span style="font-weight:600; font-size:.95rem; color:var(--suave)">/ sessão</span></span>
+          <span style="color:var(--suave); font-size:.95rem; line-height:1">Sessões de 50 minutos</span>
+        </div>
+        <a class="btn" href="https://wa.me/5500000000000" target="_blank" rel="noopener">Conversar pelo WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <h2 class="revelar">Para quem é</h2>
+    <p class="intro revelar a1">A clínica recebe quem sente que algo da própria história pede elaboração: um sofrimento que se repete, uma relação que não se sustenta, uma pergunta que não se cala. <span class="q2">O trabalho se dedica, entre outras, a estas frentes:</span></p>
+    <div class="grade">
+      <article class="cartao revelar">
+        <p class="frase">A história de cada um merece ser ouvida inteira.</p>
+        <h3>Sofrimento psíquico</h3>
+        <p>Angústia, sintomas, inibições, um mal-estar sem nome preciso. A psicanálise oferece um espaço para que esse sofrimento possa ser dito — e, ao ser dito, trabalhado.</p>
+      </article>
+      <article class="cartao revelar a1">
+        <p class="frase">Um casal também é uma história a dois.</p>
+        <h3>Terapia de casal</h3>
+        <p>Conflitos que se repetem, silêncios que se acumulam, decisões que não se tomam. O atendimento de casal escuta a relação — não procura culpados.</p>
+      </article>
+      <article class="cartao revelar a2">
+        <p class="frase">Há lutos que pedem tempo e palavra.</p>
+        <h3>Perdas e separações</h3>
+        <p>Mortes, separações, rupturas e mudanças profundas de vida. Elaborar uma perda é um trabalho que não se faz apressado — e não precisa ser feito sozinho.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="revelar">Como funciona</h2>
+    <div class="colunas quadro">
+    <div class="foto-lado foto-ph revelar-foto" aria-hidden="true">ES</div>
+    <div class="miolo grade">
+      <article class="cartao revelar">
+        <h3>A primeira conversa</h3>
+        <p>O primeiro encontro destina-se a ouvir o que o traz e a apresentar o modo de trabalho. Nele se combinam horários, frequência e condições do acompanhamento.</p>
+      </article>
+      <article class="cartao revelar a1">
+        <h3>As sessões</h3>
+        <p>Sessões de 50 minutos, em frequência semanal, no consultório na Savassi ou por videochamada. No caso de casais, os dois participam dos encontros, salvo combinação distinta.</p>
+      </article>
+      <article class="cartao revelar a2">
+        <h3>Sigilo profissional</h3>
+        <p>O conteúdo das sessões é protegido pelo sigilo profissional, conforme o Código de Ética do Psicólogo, no atendimento individual e no de casal.</p>
+      </article>
+      <a class="btn btn-secao revelar a3" href="https://wa.me/5500000000000" target="_blank" rel="noopener">Tirar uma dúvida pelo WhatsApp</a>
+    </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="revelar">Sobre Eduardo Salles</h2>
+    <div class="colunas inv estica">
+    <div class="foto-lado foto-ph revelar-foto" aria-hidden="true">ES</div>
+    <div class="miolo texto revelar a1">
+      <p>Sou psicólogo clínico, formado pela Universidade Federal de Minas Gerais (UFMG), com mais de vinte anos de prática em consultório. Minha formação em psicanálise se sustenta na análise pessoal, na supervisão e no estudo permanente.</p>
+      <p>Ao longo do percurso, atuei também na formação de novos psicólogos, como supervisor clínico. Ensinar a escutar é, para mim, uma forma de continuar aprendendo a fazê-lo.</p>
+      <p>Atendo adultos e casais, presencialmente em Belo Horizonte e on-line para todo o Brasil.</p>
+    </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="revelar">Perguntas frequentes</h2>
+    <div class="faq-item revelar"><button class="faq-q" aria-expanded="false">Como funciona a primeira conversa?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p><span class="f-maior">É uma conversa inicial para ouvir o que o traz e apresentar o enquadre do trabalho.</span><span class="f-menor">Horários, frequência e valores são combinados nela, antes de qualquer compromisso.</span></p>
+    </div></div></div>
+    <div class="faq-item revelar a1"><button class="faq-q" aria-expanded="false">O atendimento on-line tem a mesma validade?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p><span class="f-maior">Sim. As sessões por videochamada têm a mesma duração, o mesmo sigilo e o mesmo enquadre do presencial.</span><span class="f-menor">É necessário um ambiente reservado e uma conexão estável. Atendo on-line para todo o Brasil.</span></p>
+    </div></div></div>
+    <div class="faq-item revelar a2"><button class="faq-q" aria-expanded="false">Você atende casais?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p><span class="f-maior">Sim. A terapia de casal recebe os dois parceiros, em sessões de 50 minutos.</span><span class="f-menor">O trabalho escuta a relação e o que nela se repete — sem tomar partido de um dos lados.</span></p>
+    </div></div></div>
+    <div class="faq-item revelar a1"><button class="faq-q" aria-expanded="false">Qual é o valor da sessão?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p><span class="f-maior">R$ 250, pagos por Pix ou transferência.</span><span class="f-menor">O valor é idêntico para o atendimento presencial e o on-line, individual ou de casal.</span></p>
+    </div></div></div>
+    <div class="faq-item revelar"><button class="faq-q" aria-expanded="false">Você atende por convênio?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p><span class="f-maior">Não. O atendimento é particular.</span><span class="f-menor">Caso o seu plano contemple reembolso de sessões fora da rede credenciada, consulte as condições com a operadora.</span></p></div></div></div>
+    <div class="faq-item revelar a2"><button class="faq-q" aria-expanded="false">Qual é a duração do tratamento?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p><span class="f-maior">Não se define de antemão.</span><span class="f-menor">Cada processo tem o seu tempo. A questão pode ser retomada em qualquer momento do percurso, inclusive para encerrá-lo.</span></p>
+    </div></div></div>
+  </section>
+
+  <section id="agendar">
+    <div class="final revelar">
+      <h2 class="revelar">O primeiro passo</h2>
+      <p class="intro"><span class="frase-maior">Se o que você leu aqui corresponde ao que procura,</span> uma primeira conversa é o modo de começar — com tempo, com palavra e sem compromisso.</p>
+      <a class="btn" href="https://wa.me/5500000000000" target="_blank" rel="noopener">Agendar uma primeira conversa</a>
+    </div>
+  </section>
+
+</main>
+
+<a class="btn fixo" href="https://wa.me/5500000000000" target="_blank" rel="noopener">WhatsApp</a>
+
+<footer>
+  <div class="wrap">
+    <p class="f-nome"><strong>Eduardo Salles</strong></p>
+    <p>Psicólogo clínico · CRP 04/00000</p>
+    <p>Psicoterapia on-line e presencial</p>
+    <p>Atendimento presencial: Savassi, Belo Horizonte</p>
+    <p>On-line para todo o Brasil</p>
+    <p>Página de demonstração do modelo Clássico e sóbrio — profissional e dados fictícios.</p>
+    <p class="credito">Site criado por <a href="https://sites.jonasaraujo.com" target="_blank" rel="noopener">Jonas Araújo</a></p>
+  </div>
+</footer>
+
 <script>
 /* Kit de animação ao rolar (padrão do serviço) */
 (function(){
@@ -122,6 +284,12 @@ footer{padding:34px 0 110px;color:var(--suave);font-size:14px;border-top:1px sol
     });
   }
 })();
+</script>
+
+<script>
+/* Protecao das imagens: sem menu de contexto, sem arrastar */
+document.addEventListener('contextmenu', function(e){ if(e.target.closest('img')) e.preventDefault(); });
+document.addEventListener('dragstart', function(e){ if(e.target.closest('img')) e.preventDefault(); });
 </script>
 </body>
 </html>
