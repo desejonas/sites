@@ -744,15 +744,11 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
           <div class="campo"><label for="f-sobre">Sobre você (formação, abordagem, trajetória) — pode ser rascunho</label><textarea id="f-sobre" name="sobre"></textarea></div>
           <div class="campo"><label for="f-atend">Sobre o atendimento (como é a terapia com você, para quem é)</label><textarea id="f-atend" name="sobre_atendimento"></textarea></div>
           <div class="duas">
-            <div class="campo"><label for="f-cores">Cores e referências de que você gosta</label><input id="f-cores" name="cores" type="text"></div>
+            <div class="campo"><label for="f-cores">Referências de que você gosta (um site, um perfil, uma imagem)</label><input id="f-cores" name="referencias" type="text"></div>
             <div class="campo"><label for="f-dominio">Você já tem domínio?</label>
               <select id="f-dominio" name="dominio"><option value="">Selecione</option><option>Sim, já tenho</option><option>Não, preciso registrar</option><option>Não sei o que é isso</option></select></div>
           </div>
-          <div class="duas">
-            <div class="campo"><label for="f-ads">Quer campanha no Google Ads?</label>
-              <select id="f-ads" name="ads"><option value="">Selecione</option><option>Sim, com o pacote Página + Google Ads</option><option>Sim, mas só a campanha depois</option><option>Não por agora</option><option>Quero entender melhor</option></select></div>
-            <div class="campo"><label for="f-verba">Se sim, quanto pretende investir por mês no Google? (R$)</label><input id="f-verba" name="verba" type="text" placeholder="Ex.: 300"></div>
-          </div>
+          <div class="campo" id="campo-verba" style="display:none"><label for="f-verba">Quanto você pretende investir por mês no Google? (R$)</label><input id="f-verba" name="verba" type="text" placeholder="Ex.: 300"></div>
           <div class="campo"><label for="f-obs">Algo mais que eu deva saber?</label><textarea id="f-obs" name="observacoes"></textarea></div>
         </div>
         <div class="form-nav">
@@ -825,10 +821,10 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
     if(b.dataset.cor==='#c9a35f'){pvBtn.style.color='#141414'}else{pvBtn.style.color='#fff'}
   });
   nomeIn.addEventListener('input',function(){
-    var v=this.value.trim(); pvNome.textContent=v||'Seu nome aqui';
+    var v=this.value.trim(); pvNome.textContent=v||'Seu nome aqui'; var fn=document.getElementById('f-nome'); if(fn) fn.value=v;
     pvUrl.textContent=v? v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'')+'.com.br' : 'seusite.com.br';
   });
-  valorIn.addEventListener('input',function(){ pvValor.textContent='R$ '+(this.value||'200'); });
+  valorIn.addEventListener('input',function(){ pvValor.textContent='R$ '+(this.value||'200'); var fv=document.getElementById('f-valor'); if(fv) fv.value=this.value; });
   document.getElementById('pv-cta').addEventListener('click',function(){
     var mapa={'t-editorial':0,'t-escuro':1,'t-claro':2,'t-classico':3};
     var atual=tela.className.replace('pv-tela ','').trim();
@@ -893,6 +889,10 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
     enviar.disabled=true; enviar.textContent='Enviando…';
     var dados={_subject:'Novo briefing — Sites para Psicólogos',_template:'table',_captcha:'false'};
     new FormData(form).forEach(function(v,k){ dados[k]=v; });
+    var pac=(form.querySelector('input[name="pacote"]:checked')||{}).value||'';
+    dados['Campanha no Google Ads']=pac.indexOf('Google Ads')>-1?'Sim, com o pacote Página + Google Ads':(pac.indexOf('Ainda')===0?'Quero entender melhor':'Não por agora');
+    function rotulo(sel){ var b=document.querySelector(sel+' button.ativo'); return b?(b.getAttribute('aria-label')||b.textContent.trim()):''; }
+    dados['Escolhas na prévia']='Destaque: '+rotulo('#pv-cores')+' · Fundo: '+rotulo('#pv-fundos')+' · Cantos: '+rotulo('#pv-cantos')+' · Foto: '+rotulo('#pv-fotos')+' · Tipografia: '+rotulo('#pv-tipos');
     fetch('https://formsubmit.co/ajax/contatojonasaraujo@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(dados)})
     .then(function(r){ if(!r.ok) throw new Error('falha'); return r.json(); })
     .then(function(){ try{ localStorage.removeItem('briefing-sites-psis'); }catch(e){} window.location.href='obrigado.html'; })
@@ -907,6 +907,7 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
   function marcado(nome){var r=document.querySelector('input[name="'+nome+'"]:checked');return r?r.value:'';}
   function sincroniza(){
     var m=marcado('modelo'), p=marcado('pacote'), adds=[];
+    var cv=document.getElementById('campo-verba'); if(cv) cv.style.display=(p.indexOf('Google Ads')>-1||p.indexOf('Ainda')===0)?'':'none';
     document.querySelectorAll('input[name="adicionais"]:checked').forEach(function(c){adds.push(c.value);});
     document.querySelectorAll('.modelo').forEach(function(card){
       var b=card.querySelector('.quero-este'); if(!b) return;
