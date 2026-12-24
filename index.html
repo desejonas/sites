@@ -1011,7 +1011,7 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
     dados.escolhas_na_previa='Você é: '+(document.getElementById('pv-tela').dataset.genero||'Psicóloga')+' · Destaque: '+rotulo('#pv-cores')+' · Fundo: '+rotulo('#pv-fundos')+' · Cantos: '+rotulo('#pv-cantos')+' · Foto: '+rotulo('#pv-fotos')+' · Tipografia: '+rotulo('#pv-tipos');
     fetch('https://script.google.com/macros/s/AKfycbyN5locjVBuYCfzWI3K5YffL3spaPt3-5kV-ttdvEKIqdWER10s_t7-yjldXhLu4hI8/exec',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(dados)})
     .then(function(r){ if(!r.ok) throw new Error('falha'); return r.json(); })
-    .then(function(){ try{ localStorage.removeItem('briefing-sites-psis'); }catch(e){} window.location.href='obrigado.html'; })
+    .then(function(){ try{ localStorage.removeItem('briefing-sites-psis'); }catch(e){} window.location.href='obrigado'; })
     .catch(function(){ enviar.disabled=false; enviar.textContent='Enviar o pedido'; document.getElementById('form-erro').style.display='block'; });
   });
 })();
