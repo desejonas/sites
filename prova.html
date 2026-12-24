@@ -417,7 +417,11 @@ function encerrada() {
   document.getElementById("app").innerHTML = '<div class="fim"><p class="rotulo">Prova de ajustes</p><h2>Esta prova não está aberta.</h2><p class="sub" style="max-width:520px;margin:0 auto">O link pode ter expirado ou a prova já foi devolvida. Se você acha que é um engano, me chama no WhatsApp.</p></div>';
   var b = document.getElementById("barra"); if (b) b.style.display = "none";
 }
-try { CODIGO = new URLSearchParams(location.search).get("p") || ""; } catch (e) {}
+try {
+  var mp = location.pathname.match(/\/prova\/([^\/?#]+)/);
+  if (mp) CODIGO = decodeURIComponent(mp[1]);
+  else CODIGO = new URLSearchParams(location.search).get("p") || "";
+} catch (e) {}
 if (typeof DADOS !== "undefined" && DADOS && DADOS.cliente && String(DADOS.cliente).charAt(0) !== "[") {
   montar();
 } else if (CODIGO) {
@@ -434,8 +438,12 @@ if (typeof DADOS !== "undefined" && DADOS && DADOS.cliente && String(DADOS.clien
   sc.src = CANAL + "?prova=" + encodeURIComponent(CODIGO) + "&callback=__provaCb";
   sc.onerror = function () { encerrada(); };
   document.head.appendChild(sc);
-} else {
+} else if (/\/prova/.test(location.pathname)) {
   encerrada();
+} else {
+  // esta pagina tambem e a 404 do site: endereco errado qualquer
+  document.getElementById("app").innerHTML = '<div class="fim"><p class="rotulo">Sites para Psicólogos</p><h2>Página não encontrada.</h2><p class="sub" style="max-width:520px;margin:0 auto">Este endereço não existe. <a href="https://sites.jonasaraujo.com" style="color:var(--destaque);font-weight:700">Voltar ao início</a></p></div>';
+  var b2 = document.getElementById("barra"); if (b2) b2.style.display = "none";
 }
 </script>
 </body>
