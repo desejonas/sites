@@ -25,7 +25,7 @@
   .sec-intro{color:var(--suave);margin-bottom:.8rem}
   .item{background:var(--cartao);border:1px solid var(--fio);border-radius:16px;padding:1.05rem 1.15rem;margin-bottom:.8rem}
   .item h3{font-size:1.02rem;margin-bottom:.3rem}
-  .item .txt{color:#3c382f}
+  .item .txt{color:#3c382f;white-space:pre-line}
   .item .fixo-nota{margin-top:.6rem;color:var(--suave);font-size:.93rem}
   .escolha{display:flex;gap:.55rem;margin-top:.85rem;flex-wrap:wrap}
   .escolha button{flex:1;min-width:140px;font:inherit;font-weight:600;font-size:.95rem;padding:.65rem .8rem;border-radius:999px;border:1.5px solid var(--fio);background:#fff;color:var(--suave);cursor:pointer;transition:all .15s ease}
@@ -44,6 +44,23 @@
   .quadros-linha figure{flex:1;margin:0;min-width:0}
   .quadro{overflow:hidden;background:var(--cartao)}
   .quadro img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+  .quadro-natural img{height:auto}
+  @media (max-width:560px){.quadros-linha{flex-direction:column}.quadros-linha figure{max-width:340px;margin:0 auto;width:100%}}
+  .item.faltando{outline:2px solid var(--destaque);outline-offset:3px;animation:pulso 1.2s ease-in-out 2}
+  @keyframes pulso{50%{outline-offset:7px}}
+  .vis-ops{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.4rem}
+  .vis-op{font:inherit;font-weight:600;padding:.55rem 1rem;border:1.5px solid var(--fio);border-radius:999px;background:#fff;cursor:pointer}
+  .vis-op.sel{border-color:var(--destaque);background:rgba(180,85,45,.06);color:var(--destaque)}
+  .miniatura{border:1px solid var(--fio);border-radius:14px;overflow:hidden;background:#fff;margin:.4rem 0 1.2rem}
+  .miniatura .mf-wrap{position:relative;width:100%;height:320px;overflow:hidden}
+  .miniatura iframe{position:absolute;top:0;left:0;width:1280px;height:800px;border:0;transform-origin:top left;pointer-events:none}
+  .mini .m-nome{font-size:calc(1.35rem * var(--mp-fonte,1))}
+  .mini .m-frase{font-size:calc(.95rem * var(--mp-fonte,1) * var(--mp-cit,1))}
+  .mini .m-preco{font-weight:800;font-size:calc(1.05rem * var(--mp-preco,1));margin-top:.35rem}
+  .mini .m-preco small{font-weight:600;color:var(--suave);font-size:.8rem}
+  .mini .m-sec{margin-top:calc(.8rem * var(--mp-resp,1));padding-top:calc(.8rem * var(--mp-resp,1));border-top:1px dashed var(--fio)}
+  .mini .m-cards{display:flex;gap:.4rem}
+  .mini .m-card{flex:1;background:var(--cartao);border-radius:var(--mp-raio,12px);height:26px}
   .quadros-linha figcaption{font-size:.8rem;color:var(--suave);text-align:center;margin-top:.35rem}
   .amostras{display:flex;gap:.5rem;flex-wrap:wrap}
   .amostra{width:44px;height:44px;border-radius:12px;border:2px solid transparent;cursor:pointer;position:relative}
@@ -87,6 +104,7 @@
   <a class="btn" id="abrir-previa" href="https://[dominio.com.br]" target="_blank" rel="noopener">Abrir uma demonstração</a>
   <p class="intro">Estes ajustes valem para <strong>todos os modelos de uma vez</strong>: espaçamentos, alinhamentos, tamanhos de fonte, layout e a ordem das seções. Marque o que está certo e o que quer ajustar — no ajuste, escreva como você quer. Ao enviar, eu aplico nos 8 modelos, nas demonstrações e na prévia interativa, e te aviso quando estiver no ar.</p>
   <p class="intro" id="prazo-linha" style="display:none;margin-top:.6rem"></p>
+  <p class="intro" id="ultima-linha" style="display:none;margin-top:.6rem"></p>
   <div id="secoes"></div>
   <h2><span class="n">+</span> Pra fechar</h2>
   <div class="extra-box">
@@ -110,7 +128,7 @@
 <div class="barra" id="barra">
   <div class="barra-in">
     <span class="prog" id="prog">0 de 0 itens marcados</span>
-    <button id="enviar" disabled>Enviar os ajustes</button>
+    <button id="enviar">Enviar os ajustes</button>
   </div>
 </div>
 
@@ -119,134 +137,529 @@
    Tipos de item: texto (padrão) · foto (anexa o arquivo) · cor (amostras
    + mini-prévia) · tipografia (opções + mini-prévia) · fixo (só confirma) */
 var DADOS = {
-  "cliente": "Os 8 modelos do serviço",
-  "dominio": "sites.jonasaraujo.com/demo-editorial",
-  "email": "contatojonasaraujo@gmail.com",
-  "codigo": "ajustes",
-  "semEmail": true,
-  "propria": true,
-  "frase": "Ajustes de design dos modelos",
-  "secoes": [
+ "cliente": "Os 8 modelos do serviço",
+ "dominio": "sites.jonasaraujo.com/demo-editorial",
+ "email": "contatojonasaraujo@gmail.com",
+ "codigo": "ajustes",
+ "semEmail": true,
+ "propria": true,
+ "frase": "Ajustes de design dos modelos",
+ "secoes": [
+  {
+   "titulo": "Espaçamentos",
+   "intro": "Os respiros que valem para todos os modelos de uma vez.",
+   "itens": [
     {
-      "titulo": "Espaçamentos",
-      "intro": "Os respiros que valem para todos os modelos de uma vez.",
-      "itens": [
-        {
-          "titulo": "Margens laterais e largura",
-          "texto": "Margens de 2rem no computador e 1,25rem no celular, com o conteúdo em até 1320px — igual em todos os modelos."
-        },
-        {
-          "titulo": "Respiro entre as seções",
-          "texto": "O espaço vertical entre uma seção e outra (entre o fim de “Para quem é” e o começo da citação, por exemplo), uniforme nos modelos."
-        },
-        {
-          "titulo": "Respiro dentro dos cartões",
-          "texto": "O espaço interno dos cartões de texto, dos cartões de “Para quem é” e das perguntas do FAQ."
-        }
+     "titulo": "Margens laterais e largura",
+     "texto": "Margens de 2rem no computador e 1,25rem no celular, com o conteúdo em até 1320px — igual em todos os modelos.",
+     "fonte": {
+      "t": "css",
+      "regras": [
+       {
+        "rotulo": "Contêiner",
+        "sels": [
+         ".wrap"
+        ],
+        "props": [
+         "max-width",
+         "padding"
+        ]
+       }
       ]
+     }
     },
     {
-      "titulo": "Alinhamento e largura dos textos",
-      "itens": [
-        {
-          "titulo": "Alinhamento dos textos",
-          "texto": "Textos corridos e títulos alinhados à esquerda; só a frase de destaque (a citação) é centralizada."
-        },
-        {
-          "titulo": "Largura dos textos de abertura",
-          "texto": "Na página do serviço, os textos de abertura das seções ocupam a largura toda da margem (sua decisão de 23/12). Nos modelos, hoje eles têm largura limitada — marque ajustar se quiser o mesmo comportamento nos modelos."
-        }
+     "titulo": "Respiro entre as seções",
+     "texto": "O espaço vertical entre uma seção e outra (entre o fim de “Para quem é” e o começo da citação, por exemplo), uniforme nos modelos.",
+     "tipo": "visual",
+     "opcoes": [
+      {
+       "rotulo": "Mais compacto",
+       "vars": {
+        "resp": 0.8
+       }
+      },
+      {
+       "rotulo": "Como está",
+       "vars": {
+        "resp": 1
+       }
+      },
+      {
+       "rotulo": "Mais arejado",
+       "vars": {
+        "resp": 1.25
+       }
+      }
+     ],
+     "atualIdx": 1,
+     "fonte": {
+      "t": "css",
+      "regras": [
+       {
+        "rotulo": "Respiro das seções",
+        "sels": [
+         "section"
+        ],
+        "props": [
+         "padding"
+        ]
+       }
       ]
+     }
     },
     {
-      "titulo": "Tamanhos de fonte",
-      "itens": [
-        {
-          "titulo": "Título principal da abertura",
-          "texto": "O tamanho do título de abertura de cada modelo, que se adapta entre o celular e o computador."
-        },
-        {
-          "titulo": "Títulos das seções",
-          "texto": "O tamanho dos títulos de seção (Para quem é, Como funciona, Sobre, Perguntas frequentes)."
-        },
-        {
-          "titulo": "Texto corrido",
-          "texto": "O tamanho do texto comum e o espaçamento entre as linhas."
-        },
-        {
-          "titulo": "Perguntas do FAQ",
-          "texto": "O tamanho das perguntas na barra do acordeão."
-        }
+     "titulo": "Respiro dentro dos cartões",
+     "texto": "O espaço interno dos cartões de texto, dos cartões de “Para quem é” e das perguntas do FAQ.",
+     "tipo": "visual",
+     "opcoes": [
+      {
+       "rotulo": "Mais compacto",
+       "vars": {
+        "resp": 0.8
+       }
+      },
+      {
+       "rotulo": "Como está",
+       "vars": {
+        "resp": 1
+       }
+      },
+      {
+       "rotulo": "Mais arejado",
+       "vars": {
+        "resp": 1.25
+       }
+      }
+     ],
+     "atualIdx": 1,
+     "fonte": {
+      "t": "css",
+      "regras": [
+       {
+        "rotulo": "Respiro dos cartões",
+        "sels": [
+         ".cartao"
+        ],
+        "props": [
+         "padding"
+        ]
+       }
       ]
-    },
-    {
-      "titulo": "Ordem das seções",
-      "itens": [
-        {
-          "titulo": "A ordem atual das seções",
-          "texto": "Abertura → Para quem é → Citação → Como funciona → O espaço (quando presencial) → Sobre → Perguntas frequentes → Convite final. Pra mudar a ordem, escreva a nova no campo do ajuste."
-        }
-      ]
-    },
-    {
-      "titulo": "Layout",
-      "itens": [
-        {
-          "titulo": "Abertura no computador",
-          "ancora": "",
-          "texto": "Texto à esquerda e foto à direita, com a base da foto terminando exatamente no fim do botão (a sua regra)."
-        },
-        {
-          "titulo": "Abertura no celular",
-          "texto": "Empilhada: rótulo, título, foto em largura total dentro das margens, nome e CRP, públicos, valor e botão."
-        },
-        {
-          "titulo": "Botão de WhatsApp",
-          "texto": "No computador, uma pílula no canto inferior, alinhada à margem; no celular, uma barra fixa de ponta a ponta, fina."
-        }
-      ]
-    },
-    {
-      "titulo": "Formas",
-      "itens": [
-        {
-          "titulo": "Cantos por modelo",
-          "texto": "Cantos retos no Escuro e contido, no Clássico e sóbrio, no Urbano e direto e no Neutro; cantos curvados no Editorial, no Claro e acolhedor, no Orgânico e fluido e no Essencial."
-        },
-        {
-          "titulo": "Forma da foto de abertura",
-          "texto": "Arco no Editorial e no Essencial, círculo no Claro e acolhedor, recorte arredondado no Orgânico e fluido, reta nos demais."
-        }
-      ]
-    },
-    {
-      "titulo": "Movimento",
-      "itens": [
-        {
-          "titulo": "Animação ao rolar",
-          "texto": "Os elementos surgem subindo de leve (16px, em 1,15s) quando aparecem na tela, em cascata suave; a foto de abertura abre com um zoom leve."
-        },
-        {
-          "titulo": "Acordeão do FAQ",
-          "ancora": "faq",
-          "texto": "Abre ao passar o mouse no computador e no toque no celular, um aberto por vez, com a barra inteira da pergunta na cor de destaque."
-        }
-      ]
-    },
-    {
-      "titulo": "Tipografia e cores dos modelos",
-      "itens": [
-        {
-          "titulo": "Pares de fontes de cada modelo",
-          "texto": "Editorial: Bricolage + DM Sans · Escuro: Fraunces + Inter · Claro: Quicksand + Nunito Sans · Clássico: Playfair + Source Sans · Orgânico: Sora + Manrope · Urbano: Libre Franklin + Work Sans · Essencial: Inter · Neutro: Archivo."
-        },
-        {
-          "titulo": "Cor de destaque de cada modelo",
-          "texto": "Terracota (Editorial), dourado (Escuro), verde-sálvia (Claro), azul-marinho (Clássico), verde-petróleo (Orgânico), azul (Urbano), preto (Essencial) e grafite (Neutro)."
-        }
-      ]
+     }
     }
-  ]
+   ],
+   "miniatura": true
+  },
+  {
+   "titulo": "Alinhamento e largura dos textos",
+   "itens": [
+    {
+     "titulo": "Alinhamento dos textos",
+     "texto": "Textos corridos e títulos alinhados à esquerda; só a frase de destaque (a citação) é centralizada."
+    },
+    {
+     "titulo": "Largura dos textos de abertura",
+     "texto": "Na página do serviço, os textos de abertura das seções ocupam a largura toda da margem (sua decisão de 23/12). Nos modelos, hoje eles têm largura limitada — marque ajustar se quiser o mesmo comportamento nos modelos.",
+     "fonte": {
+      "t": "css",
+      "regras": [
+       {
+        "rotulo": "Largura dos textos longos",
+        "sels": [
+         ".texto"
+        ],
+        "props": [
+         "max-width"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Tamanhos de fonte",
+   "itens": [
+    {
+     "titulo": "Título principal da abertura",
+     "texto": "O tamanho do título de abertura de cada modelo, que se adapta entre o celular e o computador.",
+     "tipo": "visual",
+     "opcoes": [
+      {
+       "rotulo": "Menor",
+       "vars": {
+        "fonte": 0.92
+       }
+      },
+      {
+       "rotulo": "Como está",
+       "vars": {
+        "fonte": 1
+       }
+      },
+      {
+       "rotulo": "Maior",
+       "vars": {
+        "fonte": 1.1
+       }
+      }
+     ],
+     "atualIdx": 1,
+     "fonte": {
+      "t": "css",
+      "regras": [
+       {
+        "rotulo": "Título principal",
+        "sels": [
+         ".hero h1"
+        ],
+        "props": [
+         "font-size"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "titulo": "Títulos das seções",
+     "texto": "O tamanho dos títulos de seção (Para quem é, Como funciona, Sobre, Perguntas frequentes).",
+     "tipo": "visual",
+     "opcoes": [
+      {
+       "rotulo": "Menor",
+       "vars": {
+        "fonte": 0.92
+       }
+      },
+      {
+       "rotulo": "Como está",
+       "vars": {
+        "fonte": 1
+       }
+      },
+      {
+       "rotulo": "Maior",
+       "vars": {
+        "fonte": 1.1
+       }
+      }
+     ],
+     "atualIdx": 1,
+     "fonte": {
+      "t": "css",
+      "regras": [
+       {
+        "rotulo": "Títulos de seção",
+        "sels": [
+         "h2"
+        ],
+        "props": [
+         "font-size"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "titulo": "Texto corrido",
+     "texto": "O tamanho do texto comum e o espaçamento entre as linhas.",
+     "tipo": "visual",
+     "opcoes": [
+      {
+       "rotulo": "Menor",
+       "vars": {
+        "fonte": 0.92
+       }
+      },
+      {
+       "rotulo": "Como está",
+       "vars": {
+        "fonte": 1
+       }
+      },
+      {
+       "rotulo": "Maior",
+       "vars": {
+        "fonte": 1.1
+       }
+      }
+     ],
+     "atualIdx": 1,
+     "fonte": {
+      "t": "css",
+      "regras": [
+       {
+        "rotulo": "Texto corrido",
+        "sels": [
+         "body"
+        ],
+        "props": [
+         "font-size"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "titulo": "Perguntas do FAQ",
+     "texto": "O tamanho das perguntas na barra do acordeão.",
+     "fonte": {
+      "t": "css",
+      "regras": [
+       {
+        "rotulo": "Perguntas do FAQ",
+        "sels": [
+         ".faq-q"
+        ],
+        "props": [
+         "font-size"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Ordem das seções",
+   "itens": [
+    {
+     "titulo": "A ordem atual das seções",
+     "texto": "Abertura → Para quem é → Citação → Como funciona → O espaço (quando presencial) → Sobre → Perguntas frequentes → Convite final. Pra mudar a ordem, escreva a nova no campo do ajuste.",
+     "fonte": {
+      "t": "secoes"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Layout",
+   "itens": [
+    {
+     "titulo": "Abertura no computador",
+     "ancora": "",
+     "texto": "Texto à esquerda e foto à direita, com a base da foto terminando exatamente no fim do botão (a sua regra)."
+    },
+    {
+     "titulo": "Abertura no celular",
+     "texto": "Empilhada: rótulo, título, foto em largura total dentro das margens, nome e CRP, públicos, valor e botão."
+    },
+    {
+     "titulo": "Botão de WhatsApp",
+     "texto": "No computador, uma pílula no canto inferior, alinhada à margem; no celular, uma barra fixa de ponta a ponta, fina."
+    }
+   ]
+  },
+  {
+   "titulo": "Formas",
+   "itens": [
+    {
+     "titulo": "Cantos por modelo",
+     "texto": "Cantos retos no Escuro e contido, no Clássico e sóbrio, no Urbano e direto e no Neutro; cantos curvados no Editorial, no Claro e acolhedor, no Orgânico e fluido e no Essencial.",
+     "fonte": {
+      "t": "modelos",
+      "campo": "raio"
+     }
+    },
+    {
+     "titulo": "Forma da foto de abertura",
+     "texto": "Arco no Editorial e no Essencial, círculo no Claro e acolhedor, recorte arredondado no Orgânico e fluido, reta nos demais."
+    }
+   ]
+  },
+  {
+   "titulo": "Movimento",
+   "itens": [
+    {
+     "titulo": "Animação ao rolar",
+     "texto": "Os elementos surgem subindo de leve (16px, em 1,15s) quando aparecem na tela, em cascata suave; a foto de abertura abre com um zoom leve.",
+     "fonte": {
+      "t": "css",
+      "regras": [
+       {
+        "rotulo": "Transição dos elementos",
+        "sels": [
+         ".revelar"
+        ],
+        "props": [
+         "transition"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "titulo": "Acordeão do FAQ",
+     "ancora": "faq",
+     "texto": "Abre ao passar o mouse no computador e no toque no celular, um aberto por vez, com a barra inteira da pergunta na cor de destaque."
+    }
+   ]
+  },
+  {
+   "titulo": "Tipografia e cores dos modelos",
+   "itens": [
+    {
+     "titulo": "Pares de fontes de cada modelo",
+     "texto": "Editorial: Bricolage + DM Sans · Escuro: Fraunces + Inter · Claro: Quicksand + Nunito Sans · Clássico: Playfair + Source Sans · Orgânico: Sora + Manrope · Urbano: Libre Franklin + Work Sans · Essencial: Inter · Neutro: Archivo.",
+     "fonte": {
+      "t": "modelos",
+      "campo": "fonte"
+     }
+    },
+    {
+     "titulo": "Cor de destaque de cada modelo",
+     "texto": "Terracota (Editorial), dourado (Escuro), verde-sálvia (Claro), azul-marinho (Clássico), verde-petróleo (Orgânico), azul (Urbano), preto (Essencial) e grafite (Neutro).",
+     "fonte": {
+      "t": "modelos",
+      "campo": "cor"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Clima e destaques",
+   "itens": [
+    {
+     "titulo": "Clima geral",
+     "tipo": "visual",
+     "texto": "O conjunto da página: quanto respiro ela tem, quantos cantos arredondados e quanta presença. Escolha um clima e veja na mini-prévia; os itens finos continuam valendo por cima dele.",
+     "opcoes": [
+      {
+       "rotulo": "Mais sóbrio",
+       "vars": {
+        "resp": 0.85,
+        "raio": "2px"
+       }
+      },
+      {
+       "rotulo": "Como está",
+       "vars": {
+        "resp": 1,
+        "raio": "14px"
+       }
+      },
+      {
+       "rotulo": "Mais acolhedor",
+       "vars": {
+        "resp": 1.2,
+        "raio": "26px"
+       }
+      }
+     ],
+     "atualIdx": 1
+    },
+    {
+     "titulo": "A frase de destaque",
+     "tipo": "visual",
+     "texto": "O tamanho da frase em destaque no meio da página (a citação). Veja na mini-prévia, na linha da frase.",
+     "opcoes": [
+      {
+       "rotulo": "Menor",
+       "vars": {
+        "cit": 0.85
+       }
+      },
+      {
+       "rotulo": "Como está",
+       "vars": {
+        "cit": 1
+       }
+      },
+      {
+       "rotulo": "Maior",
+       "vars": {
+        "cit": 1.2
+       }
+      }
+     ],
+     "atualIdx": 1
+    },
+    {
+     "titulo": "Cartões do “Para quem é”",
+     "tipo": "visual",
+     "texto": "A disposição dos três cartões de públicos: lado a lado ou empilhados. Veja na mini-prévia, no bloco de cartões.",
+     "opcoes": [
+      {
+       "rotulo": "Como está · três colunas",
+       "vars": {
+        "cardsCol": 0
+       }
+      },
+      {
+       "rotulo": "Empilhados",
+       "vars": {
+        "cardsCol": 1
+       }
+      }
+     ],
+     "atualIdx": 0
+    },
+    {
+     "titulo": "O preço na abertura",
+     "tipo": "visual",
+     "texto": "Quanto destaque o valor da sessão tem na abertura, junto ao botão. Veja na mini-prévia, na linha do preço.",
+     "opcoes": [
+      {
+       "rotulo": "Mais discreto",
+       "vars": {
+        "preco": 0.85
+       }
+      },
+      {
+       "rotulo": "Como está",
+       "vars": {
+        "preco": 1
+       }
+      },
+      {
+       "rotulo": "Mais destaque",
+       "vars": {
+        "preco": 1.25
+       }
+      }
+     ],
+     "atualIdx": 1
+    }
+   ]
+  }
+ ],
+ "pagina": "https://sites.jonasaraujo.com/demo-editorial",
+ "precoMini": "R$ 220",
+ "fontesModelos": [
+  {
+   "nome": "Editorial",
+   "url": "https://sites.jonasaraujo.com/demo-editorial"
+  },
+  {
+   "nome": "Escuro e contido",
+   "url": "https://sites.jonasaraujo.com/demo-escuro"
+  },
+  {
+   "nome": "Claro e acolhedor",
+   "url": "https://sites.jonasaraujo.com/demo-claro"
+  },
+  {
+   "nome": "Clássico e sóbrio",
+   "url": "https://sites.jonasaraujo.com/demo-classico"
+  },
+  {
+   "nome": "Orgânico e fluido",
+   "url": "https://sites.jonasaraujo.com/demo-organico"
+  },
+  {
+   "nome": "Urbano e direto",
+   "url": "https://sites.jonasaraujo.com/demo-urbano"
+  },
+  {
+   "nome": "Essencial",
+   "url": "https://sites.jonasaraujo.com/demo-essencial"
+  },
+  {
+   "nome": "Neutro",
+   "url": "https://sites.jonasaraujo.com/demo-neutro"
+  }
+ ]
 };
 
 var CORES = [
@@ -282,9 +695,20 @@ function miniPrevia() {
   d.innerHTML = '<p class="m-rot">Psicoterapia</p>' +
     '<p class="m-nome">' + DADOS.cliente + '</p>' +
     '<p class="m-frase">“' + DADOS.frase + '”</p>' +
-    '<span class="m-btn">Fale comigo</span>';
+    (DADOS.precoMini ? '<p class="m-preco">' + DADOS.precoMini + ' <small>/ sessão</small></p>' : '') +
+    '<span class="m-btn">Fale comigo</span>' +
+    '<div class="m-sec"><div class="m-cards"><div class="m-card"></div><div class="m-card"></div><div class="m-card"></div></div></div>';
   return {
     el: d,
+    vars: function (v) {
+      if (!v) return;
+      if (v.resp != null) d.style.setProperty("--mp-resp", v.resp);
+      if (v.fonte != null) d.style.setProperty("--mp-fonte", v.fonte);
+      if (v.cit != null) d.style.setProperty("--mp-cit", v.cit);
+      if (v.preco != null) d.style.setProperty("--mp-preco", v.preco);
+      if (v.raio != null) d.style.setProperty("--mp-raio", v.raio);
+      if (v.cardsCol != null) d.querySelector(".m-cards").style.flexDirection = v.cardsCol ? "column" : "row";
+    },
     aplica: function (corHex, fonte) {
       d.querySelector(".m-rot").style.color = corHex;
       var btn = d.querySelector(".m-btn");
@@ -296,6 +720,200 @@ function miniPrevia() {
       }
     }
   };
+}
+
+/* ===== LEITURA DO ESTADO ATUAL DA PAGINA ===== */
+function normSel(x) { return x.replace(/\s+/g, " ").trim(); }
+function parseCSS(css) {
+  css = css.replace(/\/\*[\s\S]*?\*\//g, "");
+  var base = {}, medias = [];
+  function regras(txt, alvo) {
+    var re = /([^{}]+)\{([^{}]*)\}/g, m;
+    while ((m = re.exec(txt))) {
+      m[1].split(",").forEach(function (sel) {
+        sel = normSel(sel);
+        if (!sel || sel.charAt(0) === "@") return;
+        var props = {};
+        m[2].split(";").forEach(function (d) {
+          var i = d.indexOf(":");
+          if (i > 0) props[d.slice(0, i).trim()] = d.slice(i + 1).trim();
+        });
+        alvo[sel] = Object.assign(alvo[sel] || {}, props);
+      });
+    }
+  }
+  var resto = "", i = 0;
+  while (i < css.length) {
+    var j = css.indexOf("@media", i);
+    if (j < 0) { resto += css.slice(i); break; }
+    resto += css.slice(i, j);
+    var abre = css.indexOf("{", j), prof = 0, k = abre;
+    for (; k < css.length; k++) { if (css[k] === "{") prof++; else if (css[k] === "}") { prof--; if (!prof) break; } }
+    var pre = css.slice(j, abre), corpo = css.slice(abre + 1, k);
+    var mm = pre.match(/max-width:\s*(\d+)px/);
+    var alvoM = {}; regras(corpo, alvoM);
+    medias.push({ maxw: mm ? +mm[1] : 99999, regras: alvoM });
+    i = k + 1;
+  }
+  regras(resto, base);
+  medias.sort(function (a, b) { return a.maxw - b.maxw; });
+  return { base: base, medias: medias };
+}
+function regraDe(cssI, sels, midia) {
+  if (!midia) {
+    for (var i = 0; i < sels.length; i++) { var rb = cssI.base[normSel(sels[i])]; if (rb) return rb; }
+    return null;
+  }
+  for (var mi = 0; mi < cssI.medias.length; mi++) {
+    var fm = cssI.medias[mi].regras;
+    for (var j = 0; j < sels.length; j++) { var rm = fm[normSel(sels[j])]; if (rm) return rm; }
+  }
+  return null;
+}
+function textoLimpo(el) {
+  if (!el) return "";
+  var c = el.cloneNode(true);
+  c.querySelectorAll("br").forEach(function (b) { b.replaceWith("\n"); });
+  return c.textContent.replace(/[ \t]+/g, " ").replace(/ *\n */g, "\n").trim();
+}
+function carregaPagina(url, cache) {
+  if (!cache[url]) {
+    cache[url] = fetch(url, { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (h) {
+      var doc = new DOMParser().parseFromString(h, "text/html");
+      var cssTxt = "";
+      doc.querySelectorAll("style").forEach(function (st) { cssTxt += st.textContent + "\n"; });
+      return { doc: doc, cssI: parseCSS(cssTxt), cssTxt: cssTxt, url: url };
+    });
+  }
+  return cache[url];
+}
+function specDeRegra(r) {
+  if (!r) return null;
+  var sp = {};
+  if (r["aspect-ratio"]) sp.ar = r["aspect-ratio"];
+  if (r["border-radius"]) sp.br = r["border-radius"];
+  if (r["object-position"]) sp.op = r["object-position"];
+  return (sp.ar || sp.br) ? sp : null;
+}
+function aplicaFonte(it, P) {
+  var f = it.fonte;
+  if (!f || !P) return;
+  var doc = P.doc, cssI = P.cssI;
+  try {
+    if (f.t === "h1") { var h = doc.querySelector("h1"); if (h) it.texto = textoLimpo(h); }
+    else if (f.t === "sel") { var el = doc.querySelector(f.sel); if (el) it.texto = textoLimpo(el); }
+    else if (f.t === "cssvar") {
+      var m = new RegExp(f.nome + "\\s*:\\s*([^;]+)").exec(P.cssTxt);
+      if (m) { it.texto = "Cor atual: " + m[1].trim(); it.atual = m[1].trim(); }
+    }
+    else if (f.t === "faq") {
+      var qs = doc.querySelectorAll(".faq-q");
+      if (qs.length) it.texto = Array.prototype.map.call(qs, function (q) { return textoLimpo(q).replace(/\s*\+\s*$/, ""); }).join("\n");
+    }
+    else if (f.t === "secoes") {
+      var hs = doc.querySelectorAll("h2");
+      if (hs.length) it.texto = "Abertura → " + Array.prototype.map.call(hs, function (x) { return textoLimpo(x); }).join(" → ");
+    }
+    else if (f.t === "secaoTexto") {
+      var alvo = null;
+      doc.querySelectorAll("h2").forEach(function (hh) { if (!alvo && textoLimpo(hh).toLowerCase().indexOf(f.trecho.toLowerCase()) >= 0) alvo = hh; });
+      if (alvo) {
+        var sec = alvo.closest("section") || alvo.parentElement;
+        var tx = Array.prototype.map.call(sec.querySelectorAll("p"), function (p) { return textoLimpo(p); }).filter(Boolean).join(" ");
+        if (tx) it.texto = tx.length > 620 ? tx.slice(0, 620) + "…" : tx;
+      }
+    }
+    else if (f.t === "foto") {
+      var imgs = doc.querySelectorAll(f.selImg);
+      if (imgs.length) {
+        it.fotos = Array.prototype.map.call(imgs, function (im) { return new URL(im.getAttribute("src"), P.url).href; });
+        it.foto = it.fotos[0];
+        it.quadrosSpec = { pc: specDeRegra(regraDe(cssI, f.selsRegra, false)), cel: specDeRegra(regraDe(cssI, f.selsRegra, true)) };
+      }
+    }
+    else if (f.t === "og") {
+      var og = doc.querySelector('meta[property="og:image"]');
+      if (og) { it.fotoUnica = new URL(og.getAttribute("content"), P.url).href; it.texto = "A imagem que aparece quando o link do site é compartilhado — é esta, hoje:"; }
+    }
+    else if (f.t === "whats") {
+      var a = doc.querySelector('a[href*="wa.me"], a[href*="api.whatsapp.com"]');
+      if (a) {
+        var mm2 = a.href.match(/phone=(\d+)/) || a.href.match(/wa\.me\/(\d+)/);
+        if (mm2) it.texto = "O botão abre conversa com o número +" + mm2[1] + " — toque em \u201cTestar o WhatsApp agora\u201d pra conferir.";
+        it.acao = { href: a.href, rotulo: "Testar o WhatsApp agora" };
+      }
+    }
+    else if (f.t === "contem") {
+      var achou = null;
+      doc.querySelectorAll("section p, footer p, address").forEach(function (p) { if (!achou && p.textContent.indexOf(f.trecho) >= 0) achou = p; });
+      if (achou) it.texto = textoLimpo(achou);
+    }
+    else if (f.t === "fontesPagina") {
+      var r1 = regraDe(cssI, ["h1"], false), r2 = regraDe(cssI, ["body"], false);
+      var n1 = r1 && r1["font-family"] ? r1["font-family"].split(",")[0].replace(/['"]/g, "") : "";
+      var n2 = r2 && r2["font-family"] ? r2["font-family"].split(",")[0].replace(/['"]/g, "") : "";
+      if (n1) it.texto = "Títulos em " + n1 + (n2 ? " · texto em " + n2 : "") + " — como está hoje na página.";
+    }
+    else if (f.t === "css") {
+      var linhasCss = [];
+      (f.regras || []).forEach(function (rg) {
+        var rb = regraDe(cssI, rg.sels, false), rm = regraDe(cssI, rg.sels, true);
+        rg.props.forEach(function (p) {
+          var vb = rb && rb[p], vm = rm && rm[p];
+          if (vb || vm) linhasCss.push(rg.rotulo + ": " + (vb || "—") + (vm && vm !== vb ? " · no celular: " + vm : ""));
+        });
+      });
+      if (linhasCss.length) it.texto = linhasCss.join("\n");
+    }
+  } catch (e) {}
+}
+function lerEstado() {
+  var cache = {};
+  var jobs = [];
+  var itens = [];
+  DADOS.secoes.forEach(function (s) { s.itens.forEach(function (it) { itens.push(it); }); });
+  if (DADOS.pagina) {
+    jobs.push(carregaPagina(DADOS.pagina, cache).then(function (P) {
+      itens.forEach(function (it) { if (it.fonte && it.fonte.t !== "modelos") aplicaFonte(it, P); });
+    }).catch(function () {}));
+  }
+  var temModelos = itens.some(function (it) { return it.fonte && it.fonte.t === "modelos"; });
+  if (temModelos && DADOS.fontesModelos) {
+    jobs.push(Promise.all(DADOS.fontesModelos.map(function (fm) {
+      return carregaPagina(fm.url, cache).then(function (P) { return { nome: fm.nome, P: P }; }).catch(function () { return null; });
+    })).then(function (lista) {
+      itens.forEach(function (it) {
+        if (!it.fonte || it.fonte.t !== "modelos") return;
+        var campo = it.fonte.campo, linhasM = [];
+        lista.forEach(function (e) {
+          if (!e) return;
+          var doc = e.P.doc, cssI = e.P.cssI, val = "";
+          var quem = doc.querySelector(".hero .quem strong, .hero .quem");
+          var prof = quem ? textoLimpo(quem).split("·")[0].trim() : "";
+          if (campo === "cor") { var mc = /--destaque\s*:\s*([^;]+)/.exec(e.P.cssTxt); val = mc ? mc[1].trim() : ""; }
+          else if (campo === "fonte") {
+            var rf = regraDe(cssI, ["h1"], false), rt = regraDe(cssI, ["body"], false);
+            var nf = rf && rf["font-family"] ? rf["font-family"].split(",")[0].replace(/['"]/g, "") : "";
+            var nt = rt && rt["font-family"] ? rt["font-family"].split(",")[0].replace(/['"]/g, "") : "";
+            val = nf + (nt && nt !== nf ? " + " + nt : "");
+          }
+          else if (campo === "raio") { var rc = regraDe(cssI, [".cartao"], false); val = rc && rc["border-radius"] ? "cantos de " + rc["border-radius"] : ""; }
+          if (val) linhasM.push(e.nome + (prof ? " · " + prof : "") + " — " + val);
+        });
+        if (linhasM.length) it.texto = linhasM.join("\n");
+      });
+    }).catch(function () {}));
+  }
+  return Promise.all(jobs);
+}
+function iniciar() {
+  if (DADOS.pagina || DADOS.fontesModelos) {
+    var pai0 = document.getElementById("secoes");
+    if (pai0) pai0.innerHTML = '<p class="intro">Lendo o estado atual da página…</p>';
+    Promise.race([lerEstado(), new Promise(function (res) { setTimeout(res, 9000); })]).then(function () { montar(); });
+  } else {
+    montar();
+  }
 }
 
 function montar() {
@@ -313,7 +931,13 @@ function montar() {
   document.getElementById("cliente-nome").textContent = DADOS.cliente;
   document.getElementById("cliente-dominio").textContent = DADOS.dominio;
   document.getElementById("abrir-previa").href = "https://" + DADOS.dominio;
+  if (DADOS.ultima) {
+    var ul = document.getElementById("ultima-linha");
+    ul.textContent = "Última devolução registrada em " + DADOS.ultima + ".";
+    ul.style.display = "block";
+  }
   var pai = document.getElementById("secoes");
+  pai.innerHTML = "";
   DADOS.secoes.forEach(function (s, si) {
     var h = document.createElement("h2");
     h.innerHTML = '<span class="n">' + String(si + 1).padStart(2, "0") + '</span> ' + s.titulo;
@@ -323,6 +947,18 @@ function montar() {
       p.className = "sec-intro"; p.textContent = s.intro;
       pai.appendChild(p);
     }
+    if (s.miniatura && DADOS.pagina) {
+      var mf = document.createElement("div");
+      mf.className = "miniatura";
+      mf.innerHTML = '<div class="mf-wrap"><iframe src="' + DADOS.pagina + '" title="Miniatura da página" loading="lazy"></iframe></div><p class="quadros-t" style="padding:.5rem .8rem .6rem">A página como ela está hoje, em miniatura — só pra olhar; as marcações são nos itens abaixo.</p>';
+      pai.appendChild(mf);
+      requestAnimationFrame(function () {
+        var w = mf.querySelector(".mf-wrap"), ifr = mf.querySelector("iframe");
+        var esc = w.clientWidth / 1280;
+        ifr.style.transform = "scale(" + esc + ")";
+        w.style.height = Math.round(800 * esc) + "px";
+      });
+    }
     s.itens.forEach(function (it, ii) {
       var chave = si + "|" + ii;
       var tipo = it.tipo || "texto";
@@ -330,6 +966,7 @@ function montar() {
       var salvo = estado[chave];
       var div = document.createElement("div");
       div.className = "item";
+      div.setAttribute("data-ch", chave);
       var html = "<h3>" + it.titulo + '</h3><p class="txt">' + it.texto + "</p>";
       if (typeof it.ancora === "string") {
         html += '<a class="ver-link" target="_blank" rel="noopener" href="https://' + DADOS.dominio + "/" + (it.ancora ? "#" + it.ancora : "") + '">Ver na prévia</a>';
@@ -337,14 +974,28 @@ function montar() {
       if (it.acao) {
         html += ' &nbsp;·&nbsp; <a class="ver-link" target="_blank" rel="noopener" href="' + it.acao.href + '">' + it.acao.rotulo + '</a>';
       }
+      if (it.fotoUnica) {
+        html += '<div class="quadros"><div class="quadros-linha"><figure><div class="quadro quadro-natural" style="border-radius:14px"><img data-q src="' + it.fotoUnica + '" alt="" style="object-position:center"></div><figcaption>Como aparece no compartilhamento</figcaption></figure></div></div>';
+      }
       if (it.foto) {
         var radQ = { arco: "999px 999px 18px 18px", circulo: "50%", redonda: "24px", reta: "0" }[it.forma || "redonda"];
         var aspD = it.forma === "circulo" ? "1/1" : (it.proporcao === "paisagem" ? "4/3" : "4/5");
         var aspM = it.forma === "circulo" ? "1/1" : "4/3.2";
-        html += '<div class="quadros"><p class="quadros-t">Como a foto fica nos quadros da página — confira o enquadramento, sem cortar a cabeça:</p><div class="quadros-linha">' +
-          '<figure><div class="quadro" style="aspect-ratio:' + aspD + ';border-radius:' + radQ + '"><img data-q src="' + it.foto + '" alt=""></div><figcaption>No computador</figcaption></figure>' +
-          '<figure><div class="quadro" style="aspect-ratio:' + aspM + ';border-radius:' + radQ + '"><img data-q src="' + it.foto + '" alt=""></div><figcaption>No celular</figcaption></figure>' +
-          '</div></div>';
+        var listaFotos = (it.fotos && it.fotos.length) ? it.fotos : [it.foto];
+        function estiloQ(spec, legadoAsp, legadoRad) {
+          if (spec) return (spec.ar ? "aspect-ratio:" + spec.ar + ";" : "") + (spec.br ? "border-radius:" + spec.br + ";" : "");
+          return "aspect-ratio:" + legadoAsp + ";border-radius:" + legadoRad + ";";
+        }
+        function estiloImg(spec) { return spec && spec.op ? ' style="object-position:' + spec.op + '"' : ""; }
+        html += '<div class="quadros"><p class="quadros-t">Como a foto fica nos quadros da página — confira o enquadramento, sem cortar a cabeça:</p>';
+        listaFotos.forEach(function (fu) {
+          var spc = it.quadrosSpec || {};
+          html += '<div class="quadros-linha">' +
+            '<figure><div class="quadro" style="' + estiloQ(spc.pc, aspD, radQ) + '"><img data-q src="' + fu + '" alt=""' + estiloImg(spc.pc) + '></div><figcaption>No computador</figcaption></figure>' +
+            '<figure><div class="quadro" style="' + estiloQ(spc.cel, aspM, radQ) + '"><img data-q src="' + fu + '" alt=""' + estiloImg(spc.cel) + '></div><figcaption>No celular</figcaption></figure>' +
+            '</div>';
+        });
+        html += '</div>';
       }
       if (tipo === "fixo") {
         html += '<p class="fixo-nota">' + (it.nota || "") + '</p>' +
@@ -387,6 +1038,34 @@ function montar() {
         aj.appendChild(anx);
         ta = document.createElement("textarea");
         ta.rows = 1; ta.placeholder = "Alguma observação sobre a foto? (opcional)";
+        ta.style.marginTop = ".6rem";
+        ta.value = salvo.nota || "";
+        ta.addEventListener("input", function () { salvo.nota = ta.value; gravar(); });
+        aj.appendChild(ta);
+      }
+      if (tipo === "visual") {
+        var mpV = miniPrevia();
+        var opsV = document.createElement("div");
+        opsV.className = "vis-ops";
+        var selV = (typeof salvo.visIdx === "number") ? salvo.visIdx : (it.atualIdx || 0);
+        function aplicaVis() { var o = it.opcoes[selV]; if (o) mpV.vars(o.vars || {}); }
+        (it.opcoes || []).forEach(function (o, oi) {
+          var bv = document.createElement("button");
+          bv.type = "button";
+          bv.className = "vis-op" + (oi === selV ? " sel" : "");
+          bv.textContent = o.rotulo;
+          bv.addEventListener("click", function () {
+            selV = oi; salvo.visIdx = oi; gravar();
+            opsV.querySelectorAll(".vis-op").forEach(function (x) { x.classList.remove("sel"); });
+            bv.classList.add("sel"); aplicaVis();
+          });
+          opsV.appendChild(bv);
+        });
+        aj.appendChild(opsV);
+        aj.appendChild(mpV.el);
+        aplicaVis();
+        ta = document.createElement("textarea");
+        ta.rows = 1; ta.placeholder = "Alguma observação? (opcional)";
         ta.style.marginTop = ".6rem";
         ta.value = salvo.nota || "";
         ta.addEventListener("input", function () { salvo.nota = ta.value; gravar(); });
@@ -458,7 +1137,6 @@ function marcados() { return Object.keys(estado).filter(function (k) { return es
 function progresso() {
   var m = marcados();
   document.getElementById("prog").textContent = m + " de " + total + " itens marcados";
-  document.getElementById("enviar").disabled = m < total;
 }
 
 function lerArquivo(f) {
@@ -470,6 +1148,24 @@ function lerArquivo(f) {
 }
 
 document.getElementById("enviar").addEventListener("click", function () {
+  if (marcados() < total) {
+    var alvoCh = null;
+    DADOS.secoes.forEach(function (s, si) {
+      s.itens.forEach(function (it, ii) {
+        if (!alvoCh && !((estado[si + "|" + ii] || {}).estado)) alvoCh = si + "|" + ii;
+      });
+    });
+    if (alvoCh) {
+      var elA = document.querySelector('.item[data-ch="' + alvoCh + '"]');
+      if (elA) {
+        elA.scrollIntoView({ behavior: "smooth", block: "center" });
+        elA.classList.add("faltando");
+        setTimeout(function () { elA.classList.remove("faltando"); }, 2600);
+      }
+    }
+    document.getElementById("prog").textContent = "Faltam " + (total - marcados()) + " itens — destaquei o primeiro sem marcação.";
+    return;
+  }
   // valida fotos antes do resumo
   var faltando = null;
   DADOS.secoes.forEach(function (s, si) {
@@ -517,7 +1213,11 @@ function enviarDeVerdade() {
     s.itens.forEach(function (it, ii) {
       var chave = si + "|" + ii;
       var e = estado[chave] || {};
-      var item = { secao: s.titulo, item: it.titulo, estado: e.estado || "", nota: e.nota || "" };
+      var item = { secao: s.titulo, item: it.titulo, estado: e.estado || "", nota: e.nota || "", visto: String(it.texto || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 300) };
+      if (e.estado === "ajustar" && it.tipo === "visual" && it.opcoes) {
+        var oiV = (typeof e.visIdx === "number") ? e.visIdx : (it.atualIdx || 0);
+        if (it.opcoes[oiV]) item.nota = ("Escolha: " + it.opcoes[oiV].rotulo + ". " + item.nota).trim();
+      }
       if (e.estado === "ajustar" && it.tipo === "cor" && e.corHex) item.nota = ("Nova cor: " + (e.corNome || "") + " " + e.corHex + ". " + item.nota).trim();
       if (e.estado === "ajustar" && it.tipo === "tipografia" && e.fonteNome) item.nota = ("Nova tipografia: " + e.fonteNome + ". " + item.nota).trim();
       if (e.estado === "ajustar" && it.tipo === "foto") {
@@ -572,6 +1272,12 @@ function enviarDeVerdade() {
 </script>
 <script>
 var CODIGO = "";
+var carregou = false;
+function falhou() {
+  if (carregou) return;
+  document.getElementById("app").innerHTML = '<div class="fim"><p class="rotulo">Prova de ajustes</p><h2>Não consegui carregar a prova agora.</h2><p class="sub" style="max-width:520px;margin:0 auto">Pode ser uma falha de conexão. Recarregue a página pra tentar de novo — se continuar, me chama no WhatsApp.</p></div>';
+  var b = document.getElementById("barra"); if (b) b.style.display = "none";
+}
 function encerrada() {
   document.getElementById("app").innerHTML = '<div class="fim"><p class="rotulo">Prova de ajustes</p><h2>Esta prova não está aberta.</h2><p class="sub" style="max-width:520px;margin:0 auto">O link pode ter expirado ou a prova já foi devolvida. Se você acha que é um engano, me chama no WhatsApp.</p></div>';
   var b = document.getElementById("barra"); if (b) b.style.display = "none";
@@ -583,20 +1289,23 @@ try {
 } catch (e) {}
 if (!CODIGO && typeof DADOS !== "undefined" && DADOS && DADOS.codigo) CODIGO = DADOS.codigo;
 if (typeof DADOS !== "undefined" && DADOS && DADOS.cliente && String(DADOS.cliente).charAt(0) !== "[") {
-  montar();
+  iniciar();
 } else if (CODIGO) {
   window.__provaCb = function (resp) {
     if (!resp || resp.erro || !resp.dados) { encerrada(); return; }
     DADOS = resp.dados;
+    if (resp.ultima) DADOS.ultima = resp.ultima;
+    carregou = true;
     CHAVE = "prova-" + DADOS.dominio;
     try { estado = JSON.parse(localStorage.getItem(CHAVE) || "{}"); } catch (e) { estado = {}; }
     total = 0;
     DADOS.secoes.forEach(function (s) { total += s.itens.length; });
-    montar();
+    iniciar();
   };
   var sc = document.createElement("script");
   sc.src = CANAL + "?prova=" + encodeURIComponent(CODIGO) + "&callback=__provaCb";
-  sc.onerror = function () { encerrada(); };
+  sc.onerror = function () { falhou(); };
+  setTimeout(function () { if (!carregou) falhou(); }, 12000);
   document.head.appendChild(sc);
 } else if (/\/prova/.test(location.pathname)) {
   encerrada();
