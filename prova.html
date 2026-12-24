@@ -448,7 +448,7 @@ function encerrada() {
   var b = document.getElementById("barra"); if (b) b.style.display = "none";
 }
 try {
-  var mp = location.pathname.match(/\/prova\/([^\/?#]+)/);
+  var mp = location.pathname.match(/\/(?:prova|ajustes)\/([^\/?#]+)/);
   if (mp) CODIGO = decodeURIComponent(mp[1]);
   else CODIGO = new URLSearchParams(location.search).get("p") || "";
 } catch (e) {}
