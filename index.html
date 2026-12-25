@@ -42,9 +42,9 @@
   .topo-in{max-width:1320px; margin:0 auto; padding:.9rem 2rem; display:flex; justify-content:space-between; align-items:center; gap:1rem}
   .marca{font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:1.05rem; text-decoration:none}
   .marca span{color:var(--destaque)}
-  nav a{margin-left:1.1rem; text-decoration:none; font-size:.95rem; color:var(--suave)}
-  section[id]{scroll-margin-top:104px}
-  #menu-btn{display:none; font:inherit; font-weight:600; font-size:.92rem; color:var(--tinta); background:transparent; border:1px solid var(--linha); border-radius:99px; padding:.45rem 1.05rem; cursor:pointer}
+  nav a{display:inline-block; margin-left:1.1rem; padding:.5rem 0; text-decoration:none; font-size:.95rem; color:var(--suave)}
+  section[id]{scroll-margin-top:117px}
+  #menu-btn{display:none; font:inherit; font-weight:600; font-size:.92rem; color:var(--tinta); background:transparent; border:1px solid var(--linha); border-radius:99px; padding:.65rem 1.05rem; cursor:pointer}
   #menu-movel{display:none}
   #menu-movel.aberto{display:flex; flex-direction:column; position:absolute; top:100%; left:0; right:0; z-index:11; box-shadow:0 18px 30px rgba(28,26,23,.12); background:rgba(246,242,234,.98); border-bottom:1px solid var(--linha); padding:.4rem 1.25rem .8rem}
   #menu-movel a{padding:.75rem 0; text-decoration:none; color:var(--tinta); font-weight:600; border-top:1px solid var(--linha)}
@@ -56,7 +56,7 @@
   .dm-topo strong{font-size:.98rem}
   .dm-acoes{display:flex; align-items:center; gap:1.1rem}
   #dm-abrir{font-size:.88rem; color:var(--suave)}
-  #dm-fechar{background:none; border:none; font-size:1.6rem; line-height:1; cursor:pointer; color:var(--tinta); padding:.1rem .3rem; outline:none; box-shadow:none; -webkit-tap-highlight-color:transparent}
+  #dm-fechar{background:none; border:none; font-size:1.6rem; line-height:1; cursor:pointer; color:var(--tinta); min-width:44px; min-height:44px; display:inline-flex; align-items:center; justify-content:center; padding:0; outline:none; box-shadow:none; -webkit-tap-highlight-color:transparent}
 #dm-fechar:focus{outline:none}
   #dm-frame{flex:1; width:100%; border:0; background:#fff}
   .dm-rodape{padding:.8rem 1.1rem; border-top:1px solid var(--linha); text-align:center}
@@ -123,7 +123,7 @@
   .modelo .num{font-size:.78rem; letter-spacing:.16em; color:var(--destaque); font-weight:700; text-transform:uppercase}
   .modelo p{font-size:.95rem; color:#4a463c; flex:1}
   .modelo .acoes{display:flex; flex-wrap:wrap; gap:.6rem; margin-top:.6rem}
-  .mini-btn{font-size:.88rem; font-weight:700; text-decoration:none; border:1.2px solid var(--tinta); border-radius:999px; padding:.45rem .95rem}
+  .mini-btn{display:inline-block; font-size:.88rem; font-weight:700; text-decoration:none; border:1.2px solid var(--tinta); border-radius:999px; padding:.65rem .95rem}
   .mini-btn:hover{background:var(--tinta); color:var(--papel)}
   .mini-btn.claro{border-color:var(--linha); color:var(--suave)}
   /* Passos */
@@ -162,7 +162,7 @@
   .form-caixa ul li::before{content:"— "; color:var(--destaque); font-weight:700}
   footer{border-top:1px solid var(--linha); padding:2.2rem 0 3rem; color:var(--suave); font-size:.92rem}
   footer strong{color:var(--tinta)}
-  @media (max-width:760px){ nav{display:none} #menu-btn{display:block} .hero{padding:.7rem 0 1.8rem} .hero h1{font-size:2.15rem}
+  @media (max-width:760px){ nav{display:none} #menu-btn{display:block} .marca{display:inline-block; padding:.55rem 0} .hero{padding:.7rem 0 1.8rem} .hero h1{font-size:2.15rem}
     .hero .rotulo{white-space:nowrap; font-size:min(.74rem,3.2vw); letter-spacing:.08em; margin-top:0; margin-bottom:.7rem} .wrap{padding:0 1.25rem} .topo-in{padding:.9rem 1.25rem} section{padding:2.6rem 0} }
 
 /* ===== Interativo: prévia, checklist e formulário ===== */
@@ -173,10 +173,10 @@
 .pv-controles input[type=text],.pv-controles input[type=number]{width:100%;padding:.7rem .8rem;border:1px solid var(--fio);border-radius:10px;background:#fff;font:inherit}
 .pv-modelos{display:flex;gap:.5rem;flex-wrap:wrap}
 .pv-modelos button,.cores button{cursor:pointer}
-.pv-modelos button{border:1px solid var(--fio);background:#fff;color:var(--tinta);border-radius:999px;padding:.5rem .95rem;font:inherit;font-size:.92rem;cursor:pointer}
+.pv-modelos button{border:1px solid var(--fio);background:#fff;color:var(--tinta);border-radius:999px;padding:.5rem .95rem;font:inherit;font-size:.92rem;cursor:pointer;min-height:44px}
 .pv-modelos button.ativo{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
 .cores{display:flex;gap:.55rem;flex-wrap:wrap}
-.cores button{width:38px;height:38px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--fio)}
+.cores button{width:44px;height:44px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--fio)}
 .cores button.ativo{box-shadow:0 0 0 2px var(--tinta)}
 .pv-moldura{border:1px solid var(--fio);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(28,26,23,.10)}
 .pv-topo{background:#efe9df;padding:.55rem .9rem;font-size:.8rem;color:var(--suave);display:flex;gap:.5rem;align-items:center}
@@ -314,7 +314,7 @@ section .intro{max-width:none}
   .pv-tela{transform-origin:top left}
 }
 @media (max-width:760px){
-  section[id]{scroll-margin-top:105px}
+  section[id]{scroll-margin-top:111px}
   .h2-q{display:block}
 }
 
@@ -330,6 +330,8 @@ section .intro{max-width:none}
 .res-linha dd .res-add{display:block}
 .res-valores{border-top:2px solid var(--linha);margin-top:.4rem;padding-top:.2rem}
 @media (max-width:560px){.res-linha{grid-template-columns:1fr;gap:.05rem;padding:.5rem 0}.res-linha dt{padding-top:0}}
+  h1,h2,h3{text-wrap:balance}
+  p{text-wrap:pretty}
 </style>
   <script>
 if('scrollRestoration' in history)history.scrollRestoration='manual';
