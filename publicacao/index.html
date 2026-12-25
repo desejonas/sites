@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="google-site-verification" content="ONBB94zezjpZT1j5QixcvgR2BgsdlDTk8Y5NJLG6SRk" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="format-detection" content="telephone=no">
+<title>Sites para Psicólogos</title>
+<meta name="description" content="Landing pages para psicólogos divulgarem a psicoterapia no Google: escolha um modelo, monte o seu pedido e receba o site pronto, com o clique no WhatsApp medido.">
+<meta name="theme-color" content="#f6f2ea">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:title" content="Sites para Psicólogos">
+<meta property="og:description" content="Landing pages para psicólogos divulgarem a psicoterapia no Google: escolha um modelo, monte o seu pedido e receba o site pronto, com o clique no WhatsApp medido.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sites.jonasaraujo.com/">
+<meta property="og:image" content="https://sites.jonasaraujo.com/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sites.jonasaraujo.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Quicksand:wght@600;700&family=Nunito+Sans:wght@400;700&family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@400;700&family=Sora:wght@600;700&family=Manrope:wght@400;700&family=Libre+Franklin:wght@600;700&family=Work+Sans:wght@400;700&family=Inter:wght@400;700&family=Archivo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --papel:#f6f2ea; --tinta:#171512; --suave:#6f6a5e; --linha:#ddd5c6;
+    --destaque:#c8502e; --amarelo:#f2b705; --verde:#20503c;
+    --fio:#ddd5c6; --cartao:#ffffff; --acento:#c8502e;
+    --raio:18px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html{scroll-behavior:smooth}
+  html,body{overflow-x:clip}
+  body{background:var(--papel); color:var(--tinta); font-family:"DM Sans",sans-serif; line-height:1.55; font-size:17px}
+  h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif; line-height:1.08; letter-spacing:-.01em}
+  a{color:inherit}
+  .faixa-modelo{background:var(--tinta); color:#f6f2ea; text-align:center; font-size:.82rem; padding:.55rem 1rem; letter-spacing:.04em}
+  .faixa-modelo strong{color:var(--amarelo)}
+  header.topo{position:sticky; top:0; background:rgba(246,242,234,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--linha); z-index:10}
+  .topo-in{max-width:1320px; margin:0 auto; padding:.9rem 2rem; display:flex; justify-content:space-between; align-items:center; gap:1rem}
+  .marca{font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:1.05rem; text-decoration:none}
+  .marca span{color:var(--destaque)}
+  nav a{display:inline-block; margin-left:1.1rem; padding:.5rem 0; text-decoration:none; font-size:.95rem; color:var(--suave)}
+  section[id]{scroll-margin-top:117px}
+  #menu-btn{display:none; font:inherit; font-weight:600; font-size:.92rem; color:var(--tinta); background:transparent; border:1px solid var(--linha); border-radius:99px; padding:.65rem 1.05rem; cursor:pointer}
+  #menu-movel{display:none}
+  #menu-movel.aberto{display:flex; flex-direction:column; position:absolute; top:100%; left:0; right:0; z-index:11; box-shadow:0 18px 30px rgba(28,26,23,.12); background:rgba(246,242,234,.98); border-bottom:1px solid var(--linha); padding:.4rem 1.25rem .8rem}
+  #menu-movel a{padding:.75rem 0; text-decoration:none; color:var(--tinta); font-weight:600; border-top:1px solid var(--linha)}
+  #menu-movel a:first-child{border-top:none}
+  #demo-modal{position:fixed; inset:0; z-index:60; background:rgba(20,18,15,.55); display:flex; align-items:center; justify-content:center; padding:1.2rem}
+  #demo-modal[hidden]{display:none}
+  .dm-caixa{background:#fff; width:min(1060px,100%); height:min(88vh,920px); display:flex; flex-direction:column; border-radius:18px; overflow:hidden; box-shadow:0 24px 60px rgba(0,0,0,.3)}
+  .dm-topo{display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:.75rem 1.1rem; border-bottom:1px solid var(--linha)}
+  .dm-topo strong{font-size:.98rem}
+  .dm-acoes{display:flex; align-items:center; gap:1.1rem}
+  #dm-abrir{font-size:.88rem; color:var(--suave)}
+  #dm-fechar{background:none; border:none; font-size:1.6rem; line-height:1; cursor:pointer; color:var(--tinta); min-width:44px; min-height:44px; display:inline-flex; align-items:center; justify-content:center; padding:0; outline:none; box-shadow:none; -webkit-tap-highlight-color:transparent}
+#dm-fechar:focus{outline:none}
+  #dm-frame{flex:1; width:100%; border:0; background:#fff}
+  .dm-rodape{padding:.8rem 1.1rem; border-top:1px solid var(--linha); text-align:center}
+#dm-quero{background:var(--tinta); color:var(--papel); border:1px solid var(--tinta); border-radius:999px; padding:.8rem 1.7rem; font:inherit; font-weight:700; cursor:pointer}
+  @media (max-width:760px){ #demo-modal{padding:.5rem} .dm-caixa{height:94dvh; border-radius:14px} }
+  nav a:hover{color:var(--tinta)}
+  .wrap{max-width:1320px; margin:0 auto; padding:0 2rem}
+  .hero{padding:2.4rem 0 2.6rem; max-width:none}
+  .rotulo{font-size:.74rem; letter-spacing:.13em; text-transform:uppercase; color:var(--suave); font-weight:700; margin-bottom:.8rem}
+  .hero h1{font-size:clamp(2.4rem,6vw,4.2rem); font-weight:800; text-wrap:balance}
+  .hero h1 em{font-style:normal; color:var(--destaque)}
+  .hero p{margin-top:1.3rem; font-size:1.15rem; color:#3c382f; max-width:640px}
+  .cta-linha{display:flex; flex-wrap:wrap; gap:.8rem; margin-top:2rem}
+  .btn{display:inline-block; padding:.9rem 1.6rem; border-radius:999px; text-decoration:none; font-weight:700; border:1.5px solid var(--tinta)}
+  .btn-cheio{background:var(--tinta); color:var(--papel)}
+  .btn-cheio:hover{background:var(--destaque); border-color:var(--destaque)}
+  .btn-vazio{background:transparent; color:var(--tinta)}
+  .btn-vazio:hover{border-color:var(--destaque); color:var(--destaque)}
+  #btn-avancar,#btn-enviar,#pv-cta{background:var(--tinta); color:var(--papel); font:inherit; cursor:pointer}
+  #btn-avancar:hover,#btn-enviar:hover,#pv-cta:hover{background:var(--destaque); border-color:var(--destaque)}
+  .hero .nota{margin-top:1rem; font-size:.9rem; color:var(--suave)}
+  section{padding:3.6rem 0; border-top:1px solid var(--linha)}
+  section h2{font-size:clamp(1.7rem,3.5vw,2.5rem); font-weight:800; margin-bottom:.7rem}
+  section .intro{color:#3c382f; max-width:680px; margin-bottom:2rem}
+  /* Modelos */
+  .grade-modelos{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.2rem}
+  .modelo{background:#fff; border:1px solid var(--linha); border-radius:var(--raio); overflow:hidden; display:flex; flex-direction:column}
+  .mock{height:176px; padding:14px; display:grid; grid-template-columns:1.15fr .85fr; gap:10px}
+.mock .txt{display:flex; flex-direction:column; gap:6px; align-items:flex-start}
+  .mock .barra{height:8px; border-radius:99px; opacity:.85}
+  .mock .curta{width:55%} .mock .media{width:78%} .mock .longa{width:94%}
+  .mock .foto{border-radius:10px; width:100%; aspect-ratio:4/4; align-self:start}
+  .mock .botao{height:20px; width:110px; border-radius:99px}
+  .m1{background:#f6f2ea} .m1 .barra{background:#171512} .m1 .foto{background:linear-gradient(135deg,#e9dfca,#cdbd97); border-radius:999px 999px 10px 10px} .m1 .botao{background:#c8502e}
+  .m2{background:#141311} .m2 .barra{background:#efe9db} .m2 .foto{background:linear-gradient(135deg,#3a382f,#211f1b)} .m2 .botao{background:#f2b705}
+  .m3{background:#eef3ee} .m3 .barra{background:#20503c} .m3 .foto{background:linear-gradient(135deg,#cfe0d2,#9fbfA9); border-radius:50%; aspect-ratio:1/1; align-self:start} .m3 .botao{background:#20503c}
+  .m4{background:#f2efe8} .m4 .barra{background:#1d2f52} .m4 .foto{background:linear-gradient(135deg,#d7dde8,#a9b6cc)} .m4 .botao{background:#1d2f52}
+.m2 .barra,.m2 .botao{border-radius:0}
+.m2 .foto{border-radius:0}
+.m4 .barra,.m4 .botao{border-radius:0}
+.m4 .foto{border-radius:0}
+.m5{background:#f6f1e7}
+.m5 .barra{background:#14342f}
+.m5 .foto{background:linear-gradient(135deg,#c2d6c4,#84ab90); border-radius:16px}
+.m5 .botao{background:#0f766e}
+.m6{background:#f7f6f2}
+.m6 .barra{background:#16181d}
+.m6 .foto{background:linear-gradient(135deg,#d9e2f4,#a7bde6)}
+.m6 .botao{background:#0047ab}
+.m6 .barra,.m6 .botao{border-radius:0}
+.m6 .foto{border-radius:0}
+.m7{background:#ffffff}
+.m7 .barra{background:#111111}
+.m7 .foto{background:linear-gradient(135deg,#e4e4e4,#c7c7c7); border-radius:999px 999px 10px 10px}
+.m7 .botao{background:#111111}
+.m8{background:#f5f5f5}
+.m8 .barra{background:#2b2f33}
+.m8 .foto{background:linear-gradient(135deg,#e3e3e3,#c8c8c8)}
+.m8 .botao{background:#3a3f45}
+.m8 .barra,.m8 .botao{border-radius:0}
+.m8 .foto{border-radius:0}
+  .modelo .corpo{padding:1.1rem 1.2rem 1.3rem; display:flex; flex-direction:column; gap:.5rem; flex:1}
+  .modelo h3{font-size:1.2rem}
+  .modelo .num{font-size:.78rem; letter-spacing:.16em; color:var(--destaque); font-weight:700; text-transform:uppercase}
+  .modelo p{font-size:.95rem; color:#4a463c; flex:1}
+  .modelo .acoes{display:flex; flex-wrap:wrap; gap:.6rem; margin-top:.6rem}
+  .mini-btn{display:inline-block; font-size:.88rem; font-weight:700; text-decoration:none; border:1.2px solid var(--tinta); border-radius:999px; padding:.65rem .95rem}
+  .mini-btn:hover{background:var(--tinta); color:var(--papel)}
+  .mini-btn.claro{border-color:var(--linha); color:var(--suave)}
+  /* Passos */
+  .passos{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:1.2rem; counter-reset:passo}
+  .passo{background:#fff; border:1px solid var(--linha); border-radius:var(--raio); padding:1.2rem}
+  .passo::before{counter-increment:passo; content:counter(passo,decimal-leading-zero); font-family:"Bricolage Grotesque",sans-serif; font-weight:800; color:var(--destaque); font-size:1.3rem; display:block; margin-bottom:.5rem}
+  .passo h3{font-size:1.05rem; margin-bottom:.35rem}
+  .passo p{font-size:.93rem; color:#4a463c}
+  /* Preços */
+  .grade-precos{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1.2rem; align-items:stretch}
+  .pacote{background:#fff; border:1px solid var(--linha); border-radius:var(--raio); padding:1.6rem; display:flex; flex-direction:column}
+  .pacote.recomendado{border:2px solid var(--tinta); position:relative}
+  .selo{position:absolute; top:-13px; left:1.4rem; background:var(--amarelo); color:var(--tinta); font-size:.75rem; font-weight:700; letter-spacing:.08em; padding:.25rem .7rem; border-radius:99px; text-transform:uppercase}
+  .pacote h3{font-size:1.25rem}
+  .preco{font-family:"Bricolage Grotesque",sans-serif; font-size:2.1rem; font-weight:800; margin:.7rem 0 .2rem}
+  .preco small{font-size:.9rem; font-weight:400; color:var(--suave); font-family:"DM Sans",sans-serif}
+  .pacote .cond{font-size:.88rem; color:var(--suave); margin-bottom:1rem}
+  .pacote ul{list-style:none; font-size:.95rem; color:#3c382f; display:flex; flex-direction:column; gap:.45rem; flex:1}
+  .pacote ul li::before{content:"— "; color:var(--destaque); font-weight:700}
+  .mensais{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.2rem; margin-top:1.2rem}
+  .mensal{background:var(--tinta); color:var(--papel); border-radius:var(--raio); padding:1.5rem; position:relative}
+  .mensal .cond-m{font-size:.85rem; color:#b9b2a2; margin-bottom:.9rem}
+  .mensal h3{color:#fff}
+  .mensal .preco{color:var(--amarelo)}
+  .mensal p,.mensal li{color:#d8d2c4; font-size:.95rem}
+  .mensal ul{list-style:none; margin-top:.6rem; display:flex; flex-direction:column; gap:.4rem}
+  .mensal ul li::before{content:"— "; color:var(--amarelo); font-weight:700}
+  .aviso-preco{margin-top:1.4rem; font-size:.92rem; color:var(--suave); max-width:none}
+  /* FAQ */
+  
+  
+  
+  /* Formulário */
+  .form-caixa{background:#fff; border:1px solid var(--linha); border-radius:var(--raio); padding:1.8rem}
+  .form-caixa ul{list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:.5rem 1.5rem; margin:1rem 0 1.6rem; font-size:.96rem; color:#3c382f}
+  .form-caixa ul li::before{content:"— "; color:var(--destaque); font-weight:700}
+  footer{border-top:1px solid var(--linha); padding:2.2rem 0 3rem; color:var(--suave); font-size:.92rem}
+  footer strong{color:var(--tinta)}
+  @media (max-width:760px){ nav{display:none} #menu-btn{display:block} .marca{display:inline-block; padding:.55rem 0} .hero{padding:.7rem 0 1.8rem} .hero h1{font-size:2.15rem}
+    .hero .rotulo{white-space:nowrap; font-size:min(.74rem,3.2vw); letter-spacing:.08em; margin-top:0; margin-bottom:.7rem} .wrap{padding:0 1.25rem} .topo-in{padding:.9rem 1.25rem} section{padding:2.6rem 0} }
+
+/* ===== Interativo: prévia, checklist e formulário ===== */
+.pv{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;align-items:start}
+@media(min-width:821px){.pv-moldura{position:sticky;top:84px}}
+@media(max-width:820px){.pv{grid-template-columns:1fr}}
+.pv-controles label{display:block;font-weight:600;font-size:.95rem;margin:.9rem 0 .35rem}
+.pv-controles input[type=text],.pv-controles input[type=number]{width:100%;padding:.7rem .8rem;border:1px solid var(--fio);border-radius:10px;background:#fff;font:inherit}
+.pv-modelos{display:flex;gap:.5rem;flex-wrap:wrap}
+.pv-modelos button,.cores button{cursor:pointer}
+.pv-modelos button{border:1px solid var(--fio);background:#fff;color:var(--tinta);border-radius:999px;padding:.5rem .95rem;font:inherit;font-size:.92rem;cursor:pointer;min-height:44px}
+.pv-modelos button.ativo{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+.cores{display:flex;gap:.55rem;flex-wrap:wrap}
+.cores button{width:44px;height:44px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--fio)}
+.cores button.ativo{box-shadow:0 0 0 2px var(--tinta)}
+.pv-moldura{border:1px solid var(--fio);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(28,26,23,.10)}
+.pv-topo{background:#efe9df;padding:.55rem .9rem;font-size:.8rem;color:var(--suave);display:flex;gap:.5rem;align-items:center}
+.pv-tela{padding:3.6em 2em 3em;transition:background .3s,color .3s; display:grid; grid-template-columns:1.15fr .85fr; column-gap:2.2em; row-gap:0; font-size:8px}
+.pv-tela>*{min-width:0; grid-column:1}
+.pv-tela .pv-foto{grid-column:2; grid-row:1/span 6}
+.pv-tela .pv-nome{font-weight:700}
+.pv-tela .pv-crp{font-size:.8rem;opacity:.75}
+.pv-tela h3{font-size:3.6em;margin:0;line-height:1.1}
+.pv-rotulo{font-size:.8em; letter-spacing:.18em; text-transform:uppercase; font-weight:700; margin:0 0 .9em}
+.pv-publicos{margin-top:.55em; font-size:1.05em}
+.pv-para{margin-top:.35em; font-size:1.05em}
+.pv-quem{margin-top:1.1em; font-size:1.05em}
+.pv-quem .crp{white-space:nowrap}
+.pv-preco{margin-top:1.4em}
+.pv-cedo{display:flex; flex-wrap:wrap; gap:.4em 1em; align-items:baseline; margin:0}
+.pv-valor{font-size:1.45em; line-height:1}
+.pv-suf{font-size:.66em; font-weight:600}
+.pv-dur{font-size:.95em}
+.pv-tela .pv-nome{margin-top:.7rem}
+.pv-tela .pv-btn{margin-top:1.4em}
+.pv-btn{display:inline-block;padding:.9em 1.55em;border-radius:999px;font-weight:700;text-decoration:none;font-size:1em}
+.t-editorial{background:#faf7f2;color:#1c1a17}.t-editorial h3{font-family:'Bricolage Grotesque',sans-serif}.t-editorial .pv-btn{background:#b4552d;color:#fff}
+.t-escuro{background:#101012;color:#ece9e2}.t-escuro h3{font-family:Georgia,serif}.t-escuro .pv-btn{background:#c9a35f;color:#141414;border-radius:4px}
+.t-claro{background:#fdf6ec;color:#3d3428}.t-claro h3{font-family:'Bricolage Grotesque',sans-serif}.t-claro .pv-btn{background:#7d9b76;color:#fff}
+.t-classico{background:#f7f5f0;color:#23252d}.t-classico h3{font-family:Georgia,serif}.t-classico .pv-btn{background:#31456b;color:#fff;border-radius:2px}
+.t-organico{background:#f6f1e7;color:#14342f}
+.t-organico .pv-btn{background:#0f766e;color:#fff;border-radius:99px}
+.t-urbano{background:#f7f6f2;color:#16181d}
+.t-urbano h3{letter-spacing:-.02em}
+.t-urbano .pv-btn{background:#0047ab;color:#fff;border-radius:0}
+.t-essencial{background:#ffffff;color:#111111}
+.t-essencial .pv-btn{background:#111111;color:#fff;border-radius:99px}
+.t-neutro{background:#f5f5f5;color:#2b2f33}
+.t-neutro .pv-btn{background:#3a3f45;color:#fff;border-radius:0}
+.pv-foto{display:flex;align-items:center;justify-content:center}
+.pv-foto svg{display:block;width:74%;height:auto}
+.pv-foto{height:100%; border-radius:14px; background:linear-gradient(135deg,#e9dfca,#cdbd97)}
+.t-escuro .pv-foto{background:linear-gradient(135deg,#3a382f,#211f1b)}
+.t-claro .pv-foto{background:linear-gradient(135deg,#cfe0d2,#9fbfa9)}
+.t-classico .pv-foto{background:linear-gradient(135deg,#d7dde8,#a9b6cc)}
+.t-organico .pv-foto{background:linear-gradient(135deg,#c2d6c4,#84ab90)}
+.t-urbano .pv-foto{background:linear-gradient(135deg,#d9e2f4,#a7bde6)}
+.t-essencial .pv-foto{background:linear-gradient(135deg,#e4e4e4,#c7c7c7)}
+.t-neutro .pv-foto{background:linear-gradient(135deg,#e3e3e3,#c8c8c8)}
+.pv-tela.ff-arco .pv-foto{border-radius:999px 999px 14px 14px}
+.pv-tela.ff-circular .pv-foto{border-radius:50%; aspect-ratio:1/1; height:100%; width:auto; justify-self:center; align-self:stretch; min-height:0}
+.pv-tela.ff-arredondada .pv-foto{border-radius:24px}
+.t-editorial .pv-rotulo{color:#b4552d}.t-escuro .pv-rotulo{color:#c9a35f}.t-claro .pv-rotulo{color:#7d9b76}.t-classico .pv-rotulo{color:#31456b}.t-organico .pv-rotulo{color:#0f766e}.t-urbano .pv-rotulo{color:#0047ab}.t-essencial .pv-rotulo{color:#111111}.t-neutro .pv-rotulo{color:#3a3f45}
+.t-editorial .pv-suf,.t-editorial .pv-dur{color:#5c564d}.t-escuro .pv-suf,.t-escuro .pv-dur{color:#a49e92}.t-claro .pv-suf,.t-claro .pv-dur{color:#7a6c58}.t-classico .pv-suf,.t-classico .pv-dur{color:#5d6068}.t-organico .pv-suf,.t-organico .pv-dur{color:#5f7268}.t-urbano .pv-suf,.t-urbano .pv-dur{color:#5a5e66}.t-essencial .pv-suf,.t-essencial .pv-dur{color:#6d6d6d}.t-neutro .pv-suf,.t-neutro .pv-dur{color:#6e747a}
+.t-editorial .pv-quem,.t-editorial .pv-publicos,.t-editorial .pv-para{color:#44403a}.t-editorial .pv-para strong{color:#1c1a17}.t-escuro .pv-quem,.t-escuro .pv-publicos,.t-escuro .pv-para{color:#c9c4b8}.t-escuro .pv-para strong{color:#ece9e2}.t-claro .pv-quem,.t-claro .pv-publicos,.t-claro .pv-para{color:#57493a}.t-claro .pv-para strong{color:#3d3428}.t-classico .pv-quem,.t-classico .pv-publicos,.t-classico .pv-para{color:#3f434c}.t-classico .pv-para strong{color:#23252d}.t-organico .pv-quem,.t-organico .pv-publicos,.t-organico .pv-para{color:#3d554c}.t-organico .pv-para strong{color:#14342f}.t-urbano .pv-quem,.t-urbano .pv-publicos,.t-urbano .pv-para{color:#3f434b}.t-urbano .pv-para strong{color:#16181d}.t-essencial .pv-quem,.t-essencial .pv-publicos,.t-essencial .pv-para{color:#4a4a4a}.t-essencial .pv-para strong{color:#111111}.t-neutro .pv-quem,.t-neutro .pv-publicos,.t-neutro .pv-para{color:#454b51}.t-neutro .pv-para strong{color:#2b2f33}
+.tp-editorial h3{font-weight:800}.tp-escuro h3{font-weight:600}.tp-claro h3{font-weight:700}.tp-classico h3{font-weight:700}.tp-organico h3{font-weight:800}.tp-urbano h3{font-weight:800}.tp-essencial h3{font-weight:800}.tp-neutro h3{font-weight:800}
+.tp-editorial .pv-valor{font-family:'Bricolage Grotesque',sans-serif;font-weight:800}.tp-escuro .pv-valor{font-family:'Fraunces',serif;font-weight:700}.tp-claro .pv-valor{font-family:'Quicksand',sans-serif;font-weight:700}.tp-classico .pv-valor{font-family:'Playfair Display',serif;font-weight:700}.tp-organico .pv-valor{font-family:'Sora',sans-serif;font-weight:800}.tp-urbano .pv-valor{font-family:'Libre Franklin',sans-serif;font-weight:800}.tp-essencial .pv-valor{font-family:'Inter',sans-serif;font-weight:800}.tp-neutro .pv-valor{font-family:'Archivo',sans-serif;font-weight:800}
+.pv-tela.ff-retangular .pv-foto{border-radius:0}
+.pv-tela.fc-retos .pv-btn{border-radius:0}
+.pv-tela.fc-arredondados .pv-btn{border-radius:99px}
+.tp-editorial{font-family:'DM Sans',sans-serif} .tp-editorial h3{font-family:'Bricolage Grotesque',sans-serif}
+.tp-escuro{font-family:'Inter',sans-serif} .tp-escuro h3{font-family:'Fraunces',serif}
+.tp-claro{font-family:'Nunito Sans',sans-serif} .tp-claro h3{font-family:'Quicksand',sans-serif}
+.tp-classico{font-family:'Source Sans 3',sans-serif} .tp-classico h3{font-family:'Playfair Display',serif}
+.tp-organico{font-family:'Manrope',sans-serif} .tp-organico h3{font-family:'Sora',sans-serif}
+.tp-urbano{font-family:'Work Sans',sans-serif} .tp-urbano h3{font-family:'Libre Franklin',sans-serif}
+.tp-essencial{font-family:'Inter',sans-serif} .tp-essencial h3{font-family:'Inter',sans-serif}
+.tp-neutro{font-family:'Archivo',sans-serif} .tp-neutro h3{font-family:'Archivo',sans-serif}
+.dores{display:grid;gap:.6rem;margin-top:1rem}
+.dores label{display:flex;gap:.7rem;align-items:flex-start;background:var(--cartao);border:1px solid var(--fio);border-radius:12px;padding:.9rem 1rem;cursor:pointer}
+.dores label:has(:checked){border-color:var(--destaque);background:rgba(200,80,46,.06)}
+.dores input{appearance:none;-webkit-appearance:none;width:26px;height:26px;flex:none;margin-top:.1rem;border:2px solid #d5c9ae;border-radius:8px;background:#fff;cursor:pointer;transition:background .18s ease,border-color .18s ease,box-shadow .18s ease;background-repeat:no-repeat;background-position:center;background-size:15px}
+.dores input:checked{background-color:var(--destaque);border-color:var(--destaque);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4.5 12.5 L10 18 L19.5 6.5' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.dores input:focus-visible{outline:2px solid var(--destaque);outline-offset:2px}
+.checks input{appearance:none;-webkit-appearance:none;width:20px;height:20px;flex:none;margin:0;border:2px solid #d5c9ae;border-radius:6px;background:#fff;cursor:pointer;transition:background .18s ease,border-color .18s ease;background-repeat:no-repeat;background-position:center;background-size:12px}
+.checks input:checked{background-color:var(--destaque);border-color:var(--destaque);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4.5 12.5 L10 18 L19.5 6.5' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.checks input:focus-visible{outline:2px solid var(--destaque);outline-offset:2px}
+#dores-retorno{margin-top:1rem;font-weight:600}
+/* formulário em etapas */
+.etapas-barra{height:8px;background:#eee5d6;border-radius:99px;overflow:hidden;margin:1rem 0 1.4rem}
+.etapas-barra i{display:block;height:100%;width:25%;background:var(--acento);transition:width .3s}
+.etapa{display:none}.etapa.ativa{display:block}
+.etapa h3{font-size:1.25rem;margin-bottom:.8rem}
+.campo{margin-bottom:1rem}
+.campo label{display:block;font-weight:600;font-size:.95rem;margin-bottom:.35rem}
+.dica-campo{font-size:.85rem;color:var(--suave);margin-top:.4rem;line-height:1.45}
+.campo input,.campo select,.campo textarea{width:100%;padding:.7rem .8rem;border:1px solid var(--fio);border-radius:10px;background:#fff;font:inherit}
+.campo textarea{min-height:96px;resize:vertical}
+.checks{display:flex;flex-wrap:wrap;gap:.5rem}
+.checks label{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--fio);border-radius:999px;padding:.5rem .85rem;font-weight:500;font-size:.95rem;margin:0;cursor:pointer;background:#fff}
+.checks input{width:auto;margin:0}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:1rem}@media(max-width:640px){.duas{grid-template-columns:1fr}}
+.opcoes{display:grid;gap:.55rem}
+.opcoes label{display:flex;gap:.65rem;align-items:flex-start;border:1px solid var(--fio);border-radius:12px;padding:.8rem .95rem;cursor:pointer;background:#fff}
+.opcoes input{width:auto;padding:0;border:none;flex:none;margin-top:.15rem}
+.opcoes label:has(:checked){border-color:var(--destaque);background:rgba(200,80,46,.06)}
+.opcoes input{margin-top:.2rem}
+.form-nav{display:flex;justify-content:space-between;gap:1rem;margin-top:1.4rem}
+.btn-sec{background:#fff;border:1px solid var(--fio);color:var(--tinta);padding:.85rem 1.6rem;border-radius:999px;font:inherit;font-weight:600;cursor:pointer}
+#form-ok{display:none;background:#eef4ea;border:1px solid #b9cfae;border-radius:14px;padding:1.2rem 1.3rem}
+#form-erro{display:none;background:#f9ecec;border:1px solid #e0b4b4;border-radius:14px;padding:1.2rem 1.3rem;margin-top:1rem}
+.obrig{color:var(--acento)}
+
+/* ===== Fluxo guiado: cartoes clicaveis que montam o briefing ===== */
+.modelo,.pacote,.mensal{transition:box-shadow .25s}
+.pacote[data-pacote],.pacote[data-adicional],.mensal[data-adicional]{cursor:pointer}
+.selecionado{box-shadow:0 0 0 2px var(--papel),0 0 0 5px var(--destaque)}
+.escolhido{display:none;background:var(--destaque);color:#fff;font-size:.75rem;font-weight:700;letter-spacing:.06em;padding:.25rem .7rem;border-radius:99px;text-transform:uppercase}
+.selecionado .escolhido{display:inline-block}
+.dica-clique{margin-top:1rem;font-size:.85rem;color:var(--suave)}
+#resumo-escolhas{background:#faf6ec;border:1px dashed var(--linha);border-radius:12px;padding:1rem 1.2rem;margin-bottom:1.4rem;font-size:.97rem}
+#resumo-escolhas strong{color:var(--destaque)}
+
+  .revelar{opacity:0; transform:translateY(16px); transition:opacity 1.15s cubic-bezier(.25,.6,.25,1),transform 1.15s cubic-bezier(.25,.6,.25,1)}
+  .revelar.visivel{opacity:1; transform:none}
+  .revelar.a1{transition-delay:140ms} .revelar.a2{transition-delay:280ms} .revelar.a3{transition-delay:420ms}
+  @media (prefers-reduced-motion: reduce){.revelar{opacity:1; transform:none; transition:none}}
+  .faq-item{border-bottom:1px solid var(--linha); padding:1rem 0}
+  .faq-q{all:unset; box-sizing:border-box; cursor:pointer; display:flex; justify-content:space-between; align-items:baseline; gap:1rem; width:100%; font-weight:700; font-family:"Bricolage Grotesque",sans-serif; font-size:1.05rem; color:var(--tinta); transition:color .25s}
+  .faq-q{padding:1.05rem 1rem; border-radius:14px; transition:background .3s, color .25s}
+  .faq-item:hover .faq-q, .faq-item.aberto .faq-q{background:var(--destaque); color:var(--papel)}
+  .faq-item:hover .faq-icone, .faq-item.aberto .faq-icone{color:var(--papel)}
+  .faq-a-in{padding:0 1rem}
+  .faq-icone{color:var(--destaque); font-weight:400; transition:transform .35s}
+  .faq-item.aberto .faq-icone{transform:rotate(45deg)}
+  .faq-a{display:grid; grid-template-rows:0fr; transition:grid-template-rows .6s cubic-bezier(.25,.6,.25,1)}
+  .faq-item.aberto .faq-a{grid-template-rows:1fr}
+  .faq-a-in{overflow:hidden; min-height:0}
+  .faq-a p{margin-top:.6rem; color:#3c382f}
+  .faq-a .f-maior{font-size:1.08rem; font-weight:600; color:var(--tinta); line-height:1.45}
+  .faq-a .f-menor{display:block; margin-top:.35rem; color:var(--suave); font-size:.97rem; font-weight:400}
+/* Aberturas largas e alinhadas a esquerda (centralizacao revertida pelo Jonas, 2026-12-23); rotulo do hero numa linha so */
+.hero>p:not(.rotulo):not(.nota){max-width:none}
+section .intro{max-width:none}
+@media (min-width:761px){ .hero .rotulo{white-space:nowrap; font-size:min(1rem,2.8vw); letter-spacing:.06em; margin-top:0; margin-bottom:2.4rem} }
+@media (max-width:820px){
+  .pv{display:flex; flex-direction:column; align-items:stretch}
+  .pv-moldura{order:-1; position:sticky; top:92px; z-index:9}
+  .pv-tela{transform-origin:top left}
+}
+@media (max-width:760px){
+  section[id]{scroll-margin-top:111px}
+  .h2-q{display:block}
+}
+
+.atalhos{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.45rem}
+.atalho{border:1px solid var(--fio);background:#fff;border-radius:999px;padding:.32rem .7rem;font:inherit;font-size:.85rem;cursor:pointer;color:var(--suave)}
+.atalho:hover{border-color:var(--destaque);color:var(--destaque)}
+
+.res-lista{margin:.8rem 0 0}
+.res-linha{display:grid;grid-template-columns:128px 1fr;gap:.35rem 1rem;padding:.42rem 0;border-top:1px dashed var(--fio)}
+.res-linha:first-child{border-top:none}
+.res-linha dt{font-size:.8rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--suave);padding-top:.18rem}
+.res-linha dd{margin:0;font-weight:600;color:var(--tinta)}
+.res-linha dd .res-add{display:block}
+.res-valores{border-top:2px solid var(--linha);margin-top:.4rem;padding-top:.2rem}
+@media (max-width:560px){.res-linha{grid-template-columns:1fr;gap:.05rem;padding:.5rem 0}.res-linha dt{padding-top:0}}
+  h1,h2,h3{text-wrap:balance}
+  p{text-wrap:pretty}
+</style>
+  <script>
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+(function(){
+  var recarregou=false;
+  try{ var n=performance.getEntriesByType('navigation')[0]; if(n) recarregou=(n.type==='reload'); }catch(e){}
+  if(!recarregou && window.performance && performance.navigation) recarregou=(performance.navigation.type===1);
+  if(!recarregou && location.hash) return;
+  function topo(){ window.scrollTo(0,0); }
+  topo();
+  window.addEventListener('pageshow',function(){ topo(); setTimeout(topo,50); setTimeout(topo,250); });
+  window.addEventListener('load',function(){ topo(); setTimeout(topo,50); setTimeout(topo,250); setTimeout(topo,500); });
+  window.addEventListener('beforeunload',topo);
+})();
+</script>
+</head>
+<body>
+
+<header class="topo">
+  <div class="topo-in">
+    <a class="marca" href="#">Sites para <span>Psicólogos</span></a>
+    <button id="menu-btn" aria-expanded="false" aria-controls="menu-movel">Menu</button>
+    <nav>
+      <a href="#modelos">Modelos</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#precos">Pacotes</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="#briefing">Quero o meu site</a>
+    </nav>
+  </div>
+  <div id="menu-movel">
+    <a href="#modelos">Modelos</a>
+    <a href="#como-funciona">Como funciona</a>
+    <a href="#precos">Pacotes</a>
+    <a href="#duvidas">Dúvidas</a>
+    <a href="#briefing">Quero o meu site</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <p class="rotulo">Criação de sites &amp; Google Ads para psis</p>
+    <h1>Um site feito para quem procura terapia <em>encontrar você</em>.</h1>
+    <p>Landing pages construídas a partir de modelos testados, prontas para o Google Ads e para o WhatsApp — dentro das regras de publicidade do Conselho Federal de Psicologia, por quem também é psicólogo. Pra você não depender só de indicação — nem de postar todo dia.</p>
+    <div class="cta-linha">
+      <a class="btn btn-cheio" href="#modelos">Escolher um modelo</a>
+      <a class="btn btn-vazio" href="#precos">Ver pacotes</a>
+    </div>
+    <p class="nota">Sem mensalidade de hospedagem. Sem promessa de resultado. Com o clique no WhatsApp medido desde o primeiro dia.</p>
+  </div>
+
+  <section id="modelos">
+    <h2 class="revelar">Oito modelos. <span class="h2-q">Uma só estratégia.</span></h2>
+    <p class="intro revelar a1">Você escolhe o desenho. A estrutura que converte não muda: abertura com nome e CRP, valor da sessão cedo, para quem é o atendimento, sobre você, perguntas frequentes e WhatsApp sempre à mão. Clique no cartão do modelo para escolhê-lo — a página desce sozinha para a etapa seguinte, e cada escolha sua já vai montando o seu pedido. As demonstrações, com dados fictícios, abrem pelos botões de cada cartão. E site de cliente não vira vitrine: a página de cada cliente é só dele.</p>
+    <div class="grade-modelos">
+
+      <article class="modelo revelar a1">
+        <div class="mock m1"><div class="txt"><div class="barra curta"></div><div class="barra longa"></div><div class="barra media"></div><div class="barra curta"></div><div class="botao"></div></div><div class="foto"></div></div>
+        <div class="corpo">
+          <p class="num">Modelo 1</p>
+          <h3>Editorial</h3>
+          <p><span class="escolhido">✓ Escolhido</span></p>
+          <p>Claro, com respiro e tipografia forte. Abertura ampla, cartões suaves e leitura calma: o desenho mais próximo de uma página editorial.</p>
+          <div class="acoes">
+            <a class="mini-btn ver-demo" href="demo-editorial" target="_blank" rel="noopener" data-modelo="1" data-titulo="Modelo 1 — Editorial">Ver demonstração</a>
+            <a class="mini-btn claro quero-este" data-modelo="1" href="#precos">Quero este</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="modelo revelar a2">
+        <div class="mock m2"><div class="txt"><div class="barra curta"></div><div class="barra longa"></div><div class="barra media"></div><div class="barra curta"></div><div class="botao"></div></div><div class="foto"></div></div>
+        <div class="corpo">
+          <p class="num">Modelo 2</p>
+          <h3>Escuro e contido</h3>
+          <p><span class="escolhido">✓ Escolhido</span></p>
+          <p>Fundo escuro, foto em destaque e texto enxuto. Um clima mais introspectivo, para uma presença discreta e concentrada.</p>
+          <div class="acoes">
+            <a class="mini-btn ver-demo" href="demo-escuro" target="_blank" rel="noopener" data-modelo="2" data-titulo="Modelo 2 — Escuro e contido">Ver demonstração</a>
+            <a class="mini-btn claro quero-este" data-modelo="2" href="#precos">Quero este</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="modelo revelar a3">
+        <div class="mock m3"><div class="txt"><div class="barra curta"></div><div class="barra longa"></div><div class="barra media"></div><div class="barra curta"></div><div class="botao"></div></div><div class="foto"></div></div>
+        <div class="corpo">
+          <p class="num">Modelo 3</p>
+          <h3>Claro e acolhedor</h3>
+          <p><span class="escolhido">✓ Escolhido</span></p>
+          <p>Foto lateral, cor suave trocável e blocos próximos. Leveza sem perder a seriedade que a clínica pede.</p>
+          <div class="acoes">
+            <a class="mini-btn ver-demo" href="demo-claro" target="_blank" rel="noopener" data-modelo="3" data-titulo="Modelo 3 — Claro e acolhedor">Ver demonstração</a>
+            <a class="mini-btn claro quero-este" data-modelo="3" href="#precos">Quero este</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="modelo revelar a1">
+        <div class="mock m4"><div class="txt"><div class="barra curta"></div><div class="barra longa"></div><div class="barra media"></div><div class="barra curta"></div><div class="botao"></div></div><div class="foto"></div></div>
+        <div class="corpo">
+          <p class="num">Modelo 4</p>
+          <h3>Clássico e sóbrio</h3>
+          <p><span class="escolhido">✓ Escolhido</span></p>
+          <p>Tipografia serifada e composição formal. Para quem atende um público que espera tradição e quer transmitir solidez logo na abertura.</p>
+          <div class="acoes">
+            <a class="mini-btn ver-demo" href="demo-classico" target="_blank" rel="noopener" data-modelo="4" data-titulo="Modelo 4 — Clássico e sóbrio">Ver demonstração</a>
+            <a class="mini-btn claro quero-este" data-modelo="4" href="#precos">Quero este</a>
+          </div>
+        </div>
+      </article>
+      <article class="modelo revelar a1">
+        <div class="mock m5"><div class="txt"><div class="barra curta"></div><div class="barra longa"></div><div class="barra media"></div><div class="barra curta"></div><div class="botao"></div></div><div class="foto"></div></div>
+        <div class="corpo">
+          <p class="num">Modelo 5</p>
+          <h3>Orgânico e fluido</h3>
+          <p><span class="escolhido">✓ Escolhido</span></p>
+          <p>Cores da natureza — verde-petróleo e areia — e formas bem arredondadas. Para uma presença acolhedora e contemporânea.</p>
+          <div class="acoes">
+            <a class="mini-btn ver-demo" href="demo-organico" target="_blank" rel="noopener" data-modelo="5" data-titulo="Modelo 5 — Orgânico e fluido">Ver demonstração</a>
+            <a class="mini-btn claro quero-este" data-modelo="5" href="#precos">Quero este</a>
+          </div>
+        </div>
+      </article>
+      <article class="modelo revelar a2">
+        <div class="mock m6"><div class="txt"><div class="barra curta"></div><div class="barra longa"></div><div class="barra media"></div><div class="barra curta"></div><div class="botao"></div></div><div class="foto"></div></div>
+        <div class="corpo">
+          <p class="num">Modelo 6</p>
+          <h3>Urbano e direto</h3>
+          <p><span class="escolhido">✓ Escolhido</span></p>
+          <p>Off-white e azul cobalto, arestas retas e texto enxuto. Para quem prefere uma presença direta, sem rodeio.</p>
+          <div class="acoes">
+            <a class="mini-btn ver-demo" href="demo-urbano" target="_blank" rel="noopener" data-modelo="6" data-titulo="Modelo 6 — Urbano e direto">Ver demonstração</a>
+            <a class="mini-btn claro quero-este" data-modelo="6" href="#precos">Quero este</a>
+          </div>
+        </div>
+      </article>
+      <article class="modelo revelar a3">
+        <div class="mock m7"><div class="txt"><div class="barra curta"></div><div class="barra longa"></div><div class="barra media"></div><div class="barra curta"></div><div class="botao"></div></div><div class="foto"></div></div>
+        <div class="corpo">
+          <p class="num">Modelo 7</p>
+          <h3>Essencial</h3>
+          <p><span class="escolhido">✓ Escolhido</span></p>
+          <p>Preto e branco, uma fonte só e muito respiro. O minimalismo levado a sério: nada além do necessário.</p>
+          <div class="acoes">
+            <a class="mini-btn ver-demo" href="demo-essencial" target="_blank" rel="noopener" data-modelo="7" data-titulo="Modelo 7 — Essencial">Ver demonstração</a>
+            <a class="mini-btn claro quero-este" data-modelo="7" href="#precos">Quero este</a>
+          </div>
+        </div>
+      </article>
+      <article class="modelo revelar a1">
+        <div class="mock m8"><div class="txt"><div class="barra curta"></div><div class="barra longa"></div><div class="barra media"></div><div class="barra curta"></div><div class="botao"></div></div><div class="foto"></div></div>
+        <div class="corpo">
+          <p class="num">Modelo 8</p>
+          <h3>Neutro</h3>
+          <p><span class="escolhido">✓ Escolhido</span></p>
+          <p>Cinza e branco, arestas retas e nenhum acento de cor. Discrição completa, em tons de cinza.</p>
+          <div class="acoes">
+            <a class="mini-btn ver-demo" href="demo-neutro" target="_blank" rel="noopener" data-modelo="8" data-titulo="Modelo 8 — Neutro">Ver demonstração</a>
+            <a class="mini-btn claro quero-este" data-modelo="8" href="#precos">Quero este</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+
+  <section id="monte">
+    <h2 class="revelar">Veja o seu site nascer</h2>
+    <p class="intro revelar a1">Escreva o seu nome, diga se é psicóloga ou psicólogo, escolha modelo, cantos, forma da foto, tipografia e cores — a prévia ao lado muda na hora. É uma amostra simplificada: a página de verdade leva a sua foto, os seus textos e o seu valor.</p>
+    <div class="pv">
+      <div class="pv-controles">
+        <label>Você é</label>
+        <div class="pv-modelos" id="pv-genero">
+          <button type="button" data-g="Psicóloga" class="ativo">Psicóloga</button>
+          <button type="button" data-g="Psicólogo">Psicólogo</button>
+        </div>
+        <label for="pv-in-nome">Seu nome</label>
+        <input type="text" id="pv-in-nome" placeholder="Ex.: Marina Duarte" autocomplete="off">
+        <label>Modelo</label>
+        <div class="pv-modelos" id="pv-modelos">
+          <button type="button" data-m="t-editorial" class="ativo">1 · Editorial</button>
+          <button type="button" data-m="t-escuro">2 · Escuro e contido</button>
+          <button type="button" data-m="t-claro">3 · Claro e acolhedor</button>
+          <button type="button" data-m="t-classico">4 · Clássico e sóbrio</button>
+          <button type="button" data-m="t-organico">5 · Orgânico e fluido</button>
+          <button type="button" data-m="t-urbano">6 · Urbano e direto</button>
+          <button type="button" data-m="t-essencial">7 · Essencial</button>
+          <button type="button" data-m="t-neutro">8 · Neutro</button>
+        </div>
+        <label>Cor de destaque</label>
+        <div class="cores" id="pv-cores">
+          <button type="button" data-cor="#b4552d" style="background:#b4552d" class="ativo" aria-label="Terracota"></button>
+          <button type="button" data-cor="#31456b" style="background:#31456b" aria-label="Azul-marinho"></button>
+          <button type="button" data-cor="#7d9b76" style="background:#7d9b76" aria-label="Verde"></button>
+          <button type="button" data-cor="#c9a35f" style="background:#c9a35f" aria-label="Dourado"></button>
+          <button type="button" data-cor="#0f766e" style="background:#0f766e" aria-label="Petróleo"></button>
+          <button type="button" data-cor="#0047ab" style="background:#0047ab" aria-label="Cobalto"></button>
+          <button type="button" data-cor="#111111" style="background:#111111" aria-label="Preto"></button>
+          <button type="button" data-cor="#3a3f45" style="background:#3a3f45" aria-label="Grafite"></button>
+        </div>
+        <label>Cantos</label>
+        <div class="pv-modelos" id="pv-cantos">
+          <button type="button" data-c="arredondados" class="ativo">Arredondados</button>
+          <button type="button" data-c="retos">Retos</button>
+        </div>
+        <label>Foto inicial</label>
+        <div class="pv-modelos" id="pv-fotos">
+          <button type="button" data-f="arco" class="ativo">Arco</button>
+          <button type="button" data-f="circular">Circular</button>
+          <button type="button" data-f="arredondada">Arredondada</button>
+          <button type="button" data-f="retangular">Retangular</button>
+        </div>
+        <label>Tipografia</label>
+        <div class="pv-modelos" id="pv-tipos">
+          <button type="button" data-t="tp-editorial" class="ativo" style="font-family:'Bricolage Grotesque',sans-serif">Bricolage Grotesque</button>
+          <button type="button" data-t="tp-escuro" style="font-family:'Fraunces',serif">Fraunces</button>
+          <button type="button" data-t="tp-claro" style="font-family:'Quicksand',sans-serif">Quicksand</button>
+          <button type="button" data-t="tp-classico" style="font-family:'Playfair Display',serif">Playfair Display</button>
+          <button type="button" data-t="tp-organico" style="font-family:'Sora',sans-serif">Sora</button>
+          <button type="button" data-t="tp-urbano" style="font-family:'Libre Franklin',sans-serif">Libre Franklin</button>
+          <button type="button" data-t="tp-essencial" style="font-family:'Inter',sans-serif">Inter</button>
+          <button type="button" data-t="tp-neutro" style="font-family:'Archivo',sans-serif">Archivo</button>
+        </div>
+        <label>Cor de fundo</label>
+        <div class="cores" id="pv-fundos">
+          <button type="button" data-fundo="#faf7f2" data-tinta="" style="background:#faf7f2" class="ativo" aria-label="Fundo do Editorial"></button>
+          <button type="button" data-fundo="#101012" data-tinta="#ece9e2" style="background:#101012" aria-label="Fundo do Escuro e contido"></button>
+          <button type="button" data-fundo="#fdf6ec" data-tinta="" style="background:#fdf6ec" aria-label="Fundo do Claro e acolhedor"></button>
+          <button type="button" data-fundo="#f7f5f0" data-tinta="" style="background:#f7f5f0" aria-label="Fundo do Clássico e sóbrio"></button>
+          <button type="button" data-fundo="#f6f1e7" data-tinta="" style="background:#f6f1e7" aria-label="Fundo do Orgânico e fluido"></button>
+          <button type="button" data-fundo="#f7f6f2" data-tinta="" style="background:#f7f6f2" aria-label="Fundo do Urbano e direto"></button>
+          <button type="button" data-fundo="#ffffff" data-tinta="" style="background:#ffffff" aria-label="Fundo do Essencial"></button>
+          <button type="button" data-fundo="#f5f5f5" data-tinta="" style="background:#f5f5f5" aria-label="Fundo do Neutro"></button>
+        </div>
+        <label for="pv-in-valor">Valor da sua sessão (R$)</label>
+        <input type="number" id="pv-in-valor" min="0" step="10" placeholder="Ex.: 200">
+        <p style="margin-top:1.1rem"><a class="btn" href="#reconhece" id="pv-cta">Quero um site assim</a></p>
+      </div>
+      <div class="pv-moldura" aria-live="polite">
+        <div class="pv-topo"><span>● ● ●</span><span id="pv-url">seusite.com.br</span></div>
+        <div class="pv-tela t-editorial ff-arco fc-arredondados tp-editorial" id="pv-tela">
+          <div class="pv-rotulo" id="pv-rotulo">Psicoterapia em Recife · On-line e presencial</div>
+          <h3 id="pv-promessa">Psicoterapia para quem sente que a vida ficou estreita demais.</h3>
+          <div class="pv-foto" aria-hidden="true"><svg viewBox="0 0 200 220" style="stroke:var(--tinta);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round" aria-hidden="true"><path d="M45 205 V105 A55 55 0 0 1 155 105 V205 Z" style="fill:var(--destaque);opacity:.16" stroke="none"/><path d="M52 205 C52 168 74 148 100 148 C126 148 148 168 148 205"/><path d="M84 155 L100 178 L116 155"/><path d="M90 126 V145 M110 126 V145"/><ellipse cx="100" cy="102" rx="27" ry="34" style="fill:var(--papel)"/><path id="pv-cabelo-m" d="M74 97 C76 72 90 61 100 61 C112 61 125 74 126 97 C116 84 108 79 100 79 C92 79 82 85 74 97 Z" style="fill:var(--tinta);display:none" stroke="none"/><path id="pv-cabelo-f" d="M70 160 L71 100 C72 70 86 54 100 54 C114 54 128 70 129 100 L130 160 L121 160 L120 108 C119 92 110 84 100 84 C90 84 81 92 80 108 L79 160 Z" style="fill:var(--tinta)" stroke="none"/></svg></div>
+          <div class="pv-quem"><span class="pv-nome" id="pv-nome">Seu nome aqui</span> · <span id="pv-prof">Psicóloga clínica</span> <span class="crp">· CRP 00/00000</span></div>
+          <p class="pv-publicos" id="pv-publicos">Psicoterapia com orientação psicanalítica.</p><p class="pv-para" id="pv-para">Para: <strong>adultos</strong>.</p>
+          <div class="pv-preco"><p class="pv-cedo"><span class="pv-valor"><span id="pv-valor">R$ 220</span><span class="pv-suf"> / sessão</span></span><span class="pv-dur" id="pv-dur">Sessões de 50 minutos</span></p><span class="pv-btn" id="pv-btn">Fale comigo</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reconhece">
+    <h2 class="revelar">Você se reconhece?</h2>
+    <p class="intro revelar a1">Marque o que já aconteceu com você. Sem cadastro, sem compromisso — é só para você enxergar onde a sua clínica está perdendo paciente.</p>
+    <div class="dores" id="dores">
+      <label><input type="checkbox" value="1"><span>Quem procura psicólogo na sua cidade encontra os seus colegas no Google — você, não.</span></label>
+      <label><input type="checkbox" value="1"><span>Sua agenda depende quase só de indicação, e indicação não tem ritmo.</span></label>
+      <label><input type="checkbox" value="1"><span>Você posta no Instagram, mas quem vê o conteúdo raramente vira paciente.</span></label>
+      <label><input type="checkbox" value="1"><span>Quando alguém pergunta o valor ou como funciona, você não tem um link completo para mandar.</span></label>
+    </div>
+    <p id="dores-retorno">Marque pelo menos uma opção.</p>
+    <p style="margin-top:1.2rem"><a class="btn" href="#precos">Ver pacotes e valores</a></p>
+  </section>
+
+
+  <section id="como-funciona">
+    <h2 class="revelar">Como funciona</h2>
+    <p class="intro revelar a1">Do pedido ao ar, sem reunião infinita e sem você precisar entender de tecnologia.</p>
+    <div class="passos">
+      <div class="passo revelar a1"><h3>Escolha e pedido</h3><p>Você escolhe o modelo e o pacote clicando nos cartões da página — as escolhas já montam o pedido — e completa textos, foto, valor da sessão e dados do atendimento nas etapas finais.</p></div>
+      <div class="passo revelar a2"><h3>Construção</h3><p>Eu monto a sua página a partir do modelo, com a sua identidade: cores, foto e textos nos lugares certos.</p></div>
+      <div class="passo revelar a3"><h3>Uma rodada de ajustes</h3><p>Você revisa a página pronta e pede os ajustes em uma única rodada, dentro do modelo escolhido.</p></div>
+      <div class="passo revelar a1"><h3>Publicação</h3><p>O site vai ao ar no seu domínio, com hospedagem sem custo mensal e o clique no WhatsApp medido.</p></div>
+      <div class="passo revelar a2"><h3>Campanha, se quiser</h3><p>Com o pacote de Ads, a campanha de busca é montada na sua conta do Google, pronta para você ativar quando decidir.</p></div>
+    </div>
+  </section>
+
+  <section id="precos">
+    <h2 class="revelar">Pacotes</h2>
+    <p class="intro revelar a1">Preço fechado, por pacote — não por hora. Você sabe quanto custa antes de começar. Clique num pacote para escolhê-lo: a escolha fica marcada, o total aqui da seção se atualiza na hora e tudo já vai pro pedido.</p>
+    <div class="grade-precos">
+
+      <article class="pacote revelar a1" data-pacote="Só a página — R$ 1.490">
+        <h3>Só a página</h3>
+        <p><span class="escolhido">✓ Escolhido</span></p>
+        <p class="preco">R$ 1.490</p>
+        <p class="cond">50% para começar · 50% na aprovação da prévia</p>
+        <ul>
+          <li>Landing page em 1 dos 8 modelos</li>
+          <li>Seus textos, foto e cores aplicados</li>
+          <li>Publicação no seu domínio</li>
+          <li>Hospedagem sem mensalidade</li>
+          <li>1 rodada de ajustes</li>
+          <li>Resumo de entrega com os acessos</li>
+        </ul>
+        <p class="dica-clique">Clique no cartão para escolher este pacote.</p>
+      </article>
+
+      <article class="pacote recomendado revelar a2" data-pacote="Página + Google Ads — R$ 2.390">
+        <span class="selo">Recomendado</span>
+        <h3>Página + Google Ads</h3>
+        <p><span class="escolhido">✓ Escolhido</span></p>
+        <p class="preco">R$ 2.390</p>
+        <p class="cond">50% para começar · 50% na aprovação da prévia</p>
+        <ul>
+          <li>Tudo do pacote Só a página</li>
+          <li>Clique no WhatsApp medido como conversão</li>
+          <li>Campanha de busca montada na sua conta do Google Ads</li>
+          <li>Anúncio dentro das regras do CFP e do Google para saúde</li>
+          <li>Campanha entregue pausada: você ativa quando quiser</li>
+        </ul>
+        <p class="dica-clique">Clique no cartão para escolher este pacote.</p>
+      </article>
+
+    </div>
+
+
+    <div class="grade-precos" style="margin-top:1.2rem">
+      <article class="pacote revelar a1" data-adicional="Ensaio fotográfico profissional — R$ 600">
+        <h3>Adicional · Ensaio fotográfico profissional</h3>
+        <p><span class="escolhido">✓ Adicionado</span></p>
+        <p class="preco">R$ 600</p>
+        <p class="cond">Combina com qualquer pacote · clique no cartão para adicionar</p>
+        <ul>
+          <li>Além de psicólogo, também sou fotógrafo: o ensaio é feito por mim</li>
+          <li>Só para quem mora em Recife: o ensaio é presencial, comigo, no estúdio</li>
+          <li>Sessão em estúdio de 1 a 2 horas, com até 3 looks</li>
+          <li>20 fotos tratadas, escolhidas com você</li>
+          <li>Retratos pensados pros espaços do site: abertura, sobre e consultório</li>
+          <li>As fotos também servem pro seu perfil profissional e pras redes</li>
+        </ul>
+      </article>
+    </div>
+    <div class="mensais">
+      <article class="mensal revelar a2" data-adicional="Acompanhamento do site — R$ 190/mês">
+        <h3>Acompanhamento do site</h3>
+        <p><span class="escolhido">✓ Adicionado</span></p>
+        <p class="preco">R$ 190<small> /mês</small></p>
+        <p class="cond-m">Clique no cartão para adicionar</p>
+        <ul>
+          <li>Pequenos ajustes de texto, foto e preço</li>
+          <li>Conferência de links, WhatsApp e medição</li>
+          <li>1 rodada de ajustes por mês</li>
+<li>Só o site — a gestão da campanha está no plano de R$ 690</li>
+        </ul>
+      </article>
+      <article class="mensal revelar a3" data-adicional="Site + gestão do Ads — R$ 690/mês">
+        <span class="selo">Recomendado</span>
+        <h3>Site + gestão do Ads</h3>
+        <p><span class="escolhido">✓ Adicionado</span></p>
+        <p class="preco">R$ 690<small> /mês</small></p>
+        <p class="cond-m">Clique no cartão para adicionar</p>
+        <ul>
+          <li>Tudo do acompanhamento do site</li>
+          <li>Otimização contínua da campanha de busca</li>
+          <li>Relatório mensal simples: cliques, conversões e custo</li>
+          <li>Preço de entrada para os primeiros clientes</li>
+        </ul>
+      </article>
+    </div>
+
+    <p id="total-vivo" style="display:none; margin-top:1.4rem; font-weight:600"></p>
+    <p class="aviso-preco">Não estão incluídos: o domínio (cerca de R$ 40/ano no .com.br ou US$ 11/ano no .com, pago por você ao registrador) e a verba dos anúncios, paga por você diretamente ao Google, na sua conta. Nenhum valor aqui compra promessa de pacientes: anúncio em saúde não permite prometer resultado, e a campanha trabalha com intenção de busca, sem remarketing.</p>
+      </section>
+
+  <section id="duvidas">
+    <h2 class="revelar">Dúvidas frequentes</h2>
+    <div class="faq-item revelar"><button class="faq-q" aria-expanded="false">Quanto eu gasto com o Google, além do pacote?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p><span class="f-maior">A verba do anúncio é separada do pacote, e quem define o valor é você.</span><span class="f-menor">Você paga direto ao Google, da sua conta, e a campanha só gasta depois que você ativar. O Google cobra por clique de quem está procurando terapia; um ponto de partida comum fica entre R$ 300 e R$ 1.000 por mês. Abaixo de R$ 300, o mês não gera cliques suficientes pra campanha mostrar resultado — é o mínimo pra ter dado de verdade; em capitais onde o clique é mais caro, o ponto de partida sobe pra R$ 500 ou R$ 600. Antes de ativar, conversamos sobre o valor com calma.</span></p></div></div></div>
+    <div class="faq-item revelar"><button class="faq-q" aria-expanded="false">O site é meu?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p><span class="f-maior">Sim. O domínio é seu, a conta do Google Ads é sua e os acessos ficam com você.</span><span class="f-menor">O resumo de entrega diz onde cada coisa mora.</span></p></div></div></div>
+    <div class="faq-item revelar"><button class="faq-q" aria-expanded="false">Em quanto tempo fica pronto?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p><span class="f-maior">Com o pedido completo, o prazo típico é de 7 a 10 dias úteis até a publicação, incluindo a sua rodada de ajustes.</span></p></div></div></div>
+    <div class="faq-item revelar"><button class="faq-q" aria-expanded="false">Posso divulgar minha terapia no Google Ads?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p><span class="f-maior">Pode, com cuidados: nome completo e CRP visíveis, nada de promessa de resultado e nada de depoimento de paciente, como pede o CFP.</span><span class="f-menor">No Google, saúde não permite anúncio personalizado nem remarketing — por isso a campanha é construída sobre a intenção de quem está buscando agora.</span></p></div></div></div>
+    <div class="faq-item revelar"><button class="faq-q" aria-expanded="false">Quem cuida da campanha depois que ela está montada?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p><span class="f-maior">No pacote Página + Google Ads, eu entrego a campanha montada e pausada — a gestão contínua não está incluída.</span><span class="f-menor">Você pode tocar sozinha, chamar outro profissional (você recebe a Ficha para a Campanha, com a estrutura toda documentada) ou entrar no plano Site + gestão do Ads, em que os dados são acompanhados e os ajustes propostos todo mês. O plano de R$ 190/mês cuida só do site, não da campanha.</span></p></div></div></div>
+    <div class="faq-item revelar"><button class="faq-q" aria-expanded="false">E se eu quiser mudar algo depois?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p><span class="f-maior">Ajustes dentro do modelo podem ser pedidos avulsos ou pelo plano de acompanhamento mensal.</span><span class="f-menor">Mudança de estrutura é um novo escopo, orçado antes — nunca cobrado de surpresa.</span></p></div></div></div>
+    <div class="faq-item revelar"><button class="faq-q" aria-expanded="false">Eu já tenho Instagram. Preciso de um site?<span class="faq-icone" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-in"><p><span class="f-maior">Para anunciar no Google, sim: quem busca “psicólogo on-line” ou “terapia” na sua cidade precisa cair numa página feita para essa busca, com caminho direto para o WhatsApp.</span><span class="f-menor">O Instagram continua sendo sua vitrine; a landing page é a página de chegada do anúncio.</span></p></div></div></div>
+        </section>
+
+  <section id="briefing">
+    <h2 class="revelar">Quero o meu site</h2>
+    <p class="intro revelar a1">Você já começou: o modelo, o pacote e os adicionais que você escolheu nos cartões já estão marcados no quadro abaixo. O que falta são só estas perguntas, em 4 etapas curtas — nada do que você já escolheu se repete. Ao enviar, suas respostas chegam direto pra mim, e é com ele que eu monto o seu site.</p>
+    <div class="form-caixa">
+      <div id="resumo-escolhas">
+        <p><strong>Suas escolhas até aqui</strong> — elas já fazem parte do pedido:</p>
+        <dl class="res-lista">
+          <div class="res-linha"><dt>Modelo</dt><dd id="res-modelo">a escolher</dd></div>
+          <div class="res-linha"><dt>Pacote</dt><dd id="res-pacote">a escolher</dd></div>
+          <div class="res-linha"><dt>Adicionais</dt><dd id="res-adicionais">nenhum</dd></div>
+        </dl>
+        <dl class="res-lista res-valores" id="res-total" style="display:none">
+          <div class="res-linha"><dt>Projeto</dt><dd id="res-projeto"></dd></div>
+          <div class="res-linha"><dt>Entrada de 50%</dt><dd id="res-entrada"></dd></div>
+          <div class="res-linha" id="res-mensal-linha" style="display:none"><dt>Mensalidade</dt><dd id="res-mensalidade"></dd></div>
+        </dl>
+        <p style="font-size:.88rem; color:var(--suave); margin-top:.7rem">Faltou escolher alguma coisa? É só voltar às seções de modelos e pacotes e clicar nos cartões — este quadro se atualiza na hora.</p>
+      </div>
+      <div class="etapas-barra"><i id="barra"></i></div>
+      <form id="briefing-form" novalidate>
+        <div style="display:none" aria-hidden="true">
+          <div class="campo"><label>Qual modelo você escolheu? <span class="obrig">*</span></label>
+            <div class="opcoes" id="f-modelos">
+              <label><input type="radio" name="modelo" value="1 — Editorial" required><span><strong>Modelo 1 · Editorial</strong></span></label>
+              <label><input type="radio" name="modelo" value="2 — Escuro e contido"><span><strong>Modelo 2 · Escuro e contido</strong></span></label>
+              <label><input type="radio" name="modelo" value="3 — Claro e acolhedor"><span><strong>Modelo 3 · Claro e acolhedor</strong></span></label>
+              <label><input type="radio" name="modelo" value="4 — Clássico e sóbrio"><span><strong>Modelo 4 · Clássico e sóbrio</strong></span></label>
+              <label><input type="radio" name="modelo" value="5 — Orgânico e fluido"><span><strong>Modelo 5 · Orgânico e fluido</strong></span></label>
+              <label><input type="radio" name="modelo" value="6 — Urbano e direto"><span><strong>Modelo 6 · Urbano e direto</strong></span></label>
+              <label><input type="radio" name="modelo" value="7 — Essencial"><span><strong>Modelo 7 · Essencial</strong></span></label>
+              <label><input type="radio" name="modelo" value="8 — Neutro"><span><strong>Modelo 8 · Neutro</strong></span></label>
+              <label><input type="radio" name="modelo" value="Ainda não sei — quero ajuda para escolher"><span>Ainda não sei — quero ajuda para escolher</span></label>
+            </div></div>
+          <div class="campo"><label>Qual pacote? <span class="obrig">*</span></label>
+            <div class="opcoes">
+              <label><input type="radio" name="pacote" value="Só a página — R$ 1.490" required><span><strong>Só a página</strong> — R$ 1.490</span></label>
+              <label><input type="radio" name="pacote" value="Página + Google Ads — R$ 2.390"><span><strong>Página + Google Ads</strong> — R$ 2.390 (o mais escolhido)</span></label>
+              <label><input type="radio" name="pacote" value="Ainda não sei"><span>Ainda não sei — quero conversar antes</span></label>
+            </div></div>
+          <div class="campo"><label>Adicionais (opcional)</label>
+            <div class="opcoes">
+              <label><input type="checkbox" name="adicionais" value="Ensaio fotográfico profissional — R$ 600"><span><strong>Ensaio fotográfico profissional</strong> — R$ 600 (fotos suas, feitas por mim, já pensadas pro site — só para quem mora em Recife, pois o ensaio é presencial)</span></label>
+              <label><input type="checkbox" name="adicionais" value="Acompanhamento do site — R$ 190/mês"><span><strong>Acompanhamento do site</strong> — R$ 190/mês</span></label>
+              <label><input type="checkbox" name="adicionais" value="Site + gestão do Ads — R$ 690/mês"><span><strong>Site + gestão do Ads</strong> — R$ 690/mês</span></label>
+            </div></div>
+        </div>
+        <div class="etapa ativa" data-etapa="1">
+          <h3>Etapa 1 de 4 — Você</h3>
+          <div class="duas">
+            <div class="campo"><label for="f-nome">Nome completo (como sai no CRP) <span class="obrig">*</span></label><input id="f-nome" name="nome" type="text" required autocomplete="name"></div>
+            <div class="campo"><label for="f-crp">CRP <span class="obrig">*</span></label><input id="f-crp" name="crp" type="text" placeholder="Ex.: 02/12345" required></div>
+          </div>
+          <div class="campo"><label for="f-nome-prof">Nome profissional (como vai no seu site)</label><input id="f-nome-prof" name="nome_profissional" type="text" placeholder="Se for diferente do nome completo, escreva aqui"></div>
+          <div class="duas">
+            <div class="campo"><label for="f-whats">WhatsApp (com DDD) <span class="obrig">*</span></label><input id="f-whats" name="whatsapp" type="tel" placeholder="Ex.: 81 99999-9999" required autocomplete="tel"></div>
+            <div class="campo"><label for="f-email">E-mail <span class="obrig">*</span></label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
+          </div>
+          <div class="campo"><label for="f-foto">Link da sua foto profissional (Drive, Instagram ou outro)</label><input id="f-foto" name="foto" type="url" placeholder="https://"></div>
+        </div>
+        <div class="etapa" data-etapa="2">
+          <h3>Etapa 2 de 4 — Sua clínica</h3>
+          <div class="campo"><label for="f-abordagem">Sua abordagem <span class="obrig">*</span></label><input id="f-abordagem" name="abordagem" required type="text" placeholder="Ex.: Psicoterapia com orientação psicanalítica"><div class="atalhos"><button type="button" class="atalho" data-alvo="f-abordagem" data-valor="Psicoterapia com orientação psicanalítica">Psicoterapia com orientação psicanalítica</button><button type="button" class="atalho" data-alvo="f-abordagem" data-valor="Psicoterapia cognitivo-comportamental">Psicoterapia cognitivo-comportamental</button><button type="button" class="atalho" data-alvo="f-abordagem" data-valor="Gestalt-terapia">Gestalt-terapia</button><button type="button" class="atalho" data-alvo="f-abordagem" data-valor="Psicoterapia humanista">Psicoterapia humanista</button><button type="button" class="atalho" data-alvo="f-abordagem" data-valor="Psicoterapia fenomenológica">Psicoterapia fenomenológica</button></div></div>
+          <div class="campo"><label>Para quem é? (marque os públicos) <span class="obrig">*</span></label><div class="checks"><label><input type="checkbox" name="publicos" value="crianças"> Crianças</label><label><input type="checkbox" name="publicos" value="adolescentes"> Adolescentes</label><label><input type="checkbox" name="publicos" value="jovens"> Jovens</label><label><input type="checkbox" name="publicos" value="adultos"> Adultos</label><label><input type="checkbox" name="publicos" value="casais"> Casais</label><label><input type="checkbox" name="publicos" value="público LGBT"> Público LGBT</label></div><input id="f-publicos-outro" name="publicos_outro" type="text" placeholder="Outro público — escreva o seu (opcional)" style="margin-top:.55rem"></div>
+          <div class="campo"><label>Como você atende? <span class="obrig">*</span></label>
+            <div class="opcoes">
+              <label><input type="radio" name="modalidade" value="On-line" required><span>On-line</span></label>
+              <label><input type="radio" name="modalidade" value="Presencial"><span>Presencial</span></label>
+              <label><input type="radio" name="modalidade" value="Presencial e on-line"><span>Presencial e on-line</span></label>
+            </div></div>
+          <div class="duas">
+            <div class="campo"><label for="f-cidade">Cidade e bairro do consultório (se presencial) <span class="obrig">*</span></label><input id="f-cidade" name="cidade" type="text"></div>
+            <div class="campo"><label for="f-duracao">Duração da sessão <span class="obrig">*</span></label><input id="f-duracao" name="duracao" required type="text" placeholder="Ex.: 50 minutos"><div class="atalhos"><button type="button" class="atalho" data-alvo="f-duracao" data-valor="40 minutos">40 minutos</button><button type="button" class="atalho" data-alvo="f-duracao" data-valor="45 minutos">45 minutos</button><button type="button" class="atalho" data-alvo="f-duracao" data-valor="50 minutos">50 minutos</button><button type="button" class="atalho" data-alvo="f-duracao" data-valor="1 hora">1 hora</button></div></div>
+          </div>
+          <div class="campo"><label for="f-valor">Valor da sessão (R$) <span class="obrig">*</span></label><input id="f-valor" name="valor" required type="text" placeholder="Ex.: 200"></div>
+          <div class="campo"><label for="f-pacotes">Você oferece pacotes de sessões? (opcional)</label><textarea id="f-pacotes" name="pacotes" rows="2" placeholder="Ex.: pacote de 4 sessões por R$ 700, plano mensal... Se não oferece, deixe em branco."></textarea></div>
+        </div>
+        <div class="etapa" data-etapa="3">
+          <h3>Etapa 3 de 4 — Textos e últimos detalhes</h3>
+          <div class="campo"><label for="f-sobre">Sobre você (formação, abordagem, trajetória) — pode ser rascunho</label><textarea id="f-sobre" name="sobre"></textarea></div>
+          <div class="campo"><label for="f-atend">Sobre o atendimento (como é a terapia com você, para quem é)</label><textarea id="f-atend" name="sobre_atendimento"></textarea></div>
+          <p class="dica-campo">Quais perguntas você mais ouve de quem te procura? Se quiser, liste as principais no campo "Algo mais?", aqui embaixo — as respostas eu redijo.</p>
+          <div class="campo"><label for="f-dominio">Você já tem domínio? <span class="obrig">*</span></label>
+            <select id="f-dominio" name="dominio"><option value="">Selecione</option><option>Sim, já tenho</option><option>Não, preciso registrar</option><option>Não sei o que é isso</option></select></div>
+          <div class="campo" id="campo-dominio-atual" style="display:none"><label for="f-dominio-atual">Qual é o seu domínio? <span class="obrig">*</span></label><input id="f-dominio-atual" name="dominio_atual" type="text" placeholder="Ex.: marialima.com.br"><p class="dica-campo">Ele continua na sua conta, no seu nome. Quem faz a ligação técnica (o DNS) para ele abrir o seu site sou eu: eu te guio passo a passo ou, se você preferir, você me passa o acesso e eu configuro tudo.</p></div>
+          <div class="campo" id="campo-dominio-ajuda" style="display:none"><p class="dica-campo">Domínio é o seu endereço na internet: o nome que as pessoas digitam para chegar ao seu site — por exemplo, marialima.com.br. Ele fica registrado no seu nome e custa cerca de R$ 40 por ano. Você não precisa entender a parte técnica: escolha abaixo os nomes que você gostaria de ter, que eu verifico quais estão livres, registro o primeiro disponível no seu nome e cuido de todo o resto.</p></div>
+          <div class="campo" id="campo-dominio-opcoes" style="display:none"><label>Que endereço você gostaria de ter? Escreva até 3 opções, na ordem da sua preferência — pode ser .com.br ou .com</label>
+            <input id="f-dom-op1" name="dominio_opcao1" type="text" placeholder="1ª opção — Ex.: marialima.com.br" style="margin-bottom:.5rem">
+            <input id="f-dom-op2" name="dominio_opcao2" type="text" placeholder="2ª opção — Ex.: marialima.com" style="margin-bottom:.5rem">
+            <input id="f-dom-op3" name="dominio_opcao3" type="text" placeholder="3ª opção — Ex.: espacolima.com.br">
+            <p class="dica-campo">Eu verifico quais estão livres e registro o primeiro disponível no seu nome. A parte técnica é toda comigo — você só paga o registro, cerca de R$ 40 por ano.</p></div>
+          <div class="campo" id="campo-verba" style="display:none"><label for="f-verba">Quanto você pretende investir por mês no Google? (R$)</label><input id="f-verba" name="verba" type="text" placeholder="Ex.: 300"><p class="dica-campo">Abaixo de R$ 300 por mês, a campanha recebe cliques de menos pra gerar conversas. A faixa comum de quem começa é de R$ 300 a R$ 1.000.</p></div>
+          <div class="campo"><label for="f-obs">Algo mais que eu deva saber?</label><textarea id="f-obs" name="observacoes"></textarea></div>
+        </div>
+        <!-- ETAPA 4 (v20): as opções do visual, dentro do cardápio que
+             o Jonas libera para o modelo escolhido. Os grupos são
+             montados pelo script da v20 no fim da página, a partir do
+             cardápio publicado (com padrões embutidos se a leitura
+             falhar). Sem JavaScript ou sem leitura, a etapa mostra o
+             aviso e o envio segue normal, sem escolhas. -->
+        <div class="etapa" data-etapa="4">
+          <h3>Etapa 4 de 4 — O visual do seu site</h3>
+          <p class="dica-campo" style="margin-bottom:1rem">Última etapa: dentro do modelo que você escolheu, estes detalhes são seus. O que você não mexer fica do jeito que o modelo já traz — foi desenhado assim.</p>
+          <p class="dica-campo" id="opc-modelo-rotulo" style="margin-bottom:1rem"></p>
+          <div id="opc-grupos"></div>
+          <p class="dica-campo" id="opc-aviso" style="display:none">As opções do visual não carregaram agora — sem problema: envie assim mesmo, que eu monto o seu site com o visual padrão do modelo e a gente ajusta os detalhes juntos depois.</p>
+        </div>
+        <div class="form-nav">
+          <button type="button" class="btn-sec" id="btn-voltar" style="visibility:hidden">← Voltar</button>
+          <button type="button" class="btn" id="btn-avancar">Continuar →</button>
+          <button type="submit" class="btn" id="btn-enviar" style="display:none">Enviar o pedido</button>
+        </div>
+      </form>
+      <div id="form-ok"><strong>Pedido recebido.</strong> Obrigado! Eu leio tudo com calma e respondo pelo WhatsApp ou e-mail que você informou, com os próximos passos: primeiro o contrato para você assinar, depois a entrada de 50%.</div>
+      <div id="form-erro"><strong>Não consegui enviar agora.</strong> Tente de novo em instantes — ou me chame direto no WhatsApp pelo botão do meu site, <a href="https://jonasaraujo.com/links" target="_blank" rel="noopener">jonasaraujo.com/links</a>.</div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Sites para Psicólogos</strong> · Jonas Araújo</p>
+    <p style="margin-top:.4rem">Criação de sites para psicólogos — modelos prontos, pedido guiado e o clique no WhatsApp medido.</p>
+  </div>
+</footer>
+
+
+<script>
+// Prévia interativa
+(function(){
+  var tela=document.getElementById('pv-tela'), nomeIn=document.getElementById('pv-in-nome'),
+      valorIn=document.getElementById('pv-in-valor'), pvNome=document.getElementById('pv-nome'),
+      pvValor=document.getElementById('pv-valor'), pvUrl=document.getElementById('pv-url'),
+      pvBtn=document.getElementById('pv-btn');
+  var pvProf=document.getElementById('pv-prof'), pvGenero='Psicóloga', pvGeneroManual=false;
+  var moldura=document.querySelector('.pv-moldura'), pvTopo=document.querySelector('.pv-topo');
+  var promessas={'t-editorial':'Psicoterapia para quem sente que a vida ficou estreita demais.',
+    't-escuro':'O que não é dito também ocupa espaço.',
+    't-claro':'Um espaço para cuidar do que você sente, no seu tempo.',
+    't-classico':'Um espaço de escuta para compreender a própria história.',
+    't-organico':'Escuta para acompanhar o que em você está mudando.',
+    't-urbano':'Entender o que você sente. Decidir o que fazer com isso.',
+    't-essencial':'Um espaço simples e reservado para você se escutar.',
+    't-neutro':'Escuta clínica, com calma e sem atalhos.'};
+  var rotulos={'t-editorial':'Psicoterapia em Recife · On-line e presencial','t-escuro':'Psicoterapia em São Paulo · On-line e presencial','t-claro':'Psicoterapia em Curitiba · On-line e presencial','t-classico':'Psicoterapia em Belo Horizonte · On-line e presencial','t-organico':'Psicoterapia no Rio · On-line e presencial','t-urbano':'Psicoterapia em Porto Alegre · On-line e presencial','t-essencial':'Psicoterapia em Brasília · On-line e presencial','t-neutro':'Psicoterapia em Florianópolis · On-line e presencial'};
+  var abordagens={'t-editorial':'Psicoterapia com orientação psicanalítica.','t-escuro':'Atendimento psicanalítico.','t-claro':'Psicoterapia com escuta fenomenológica.','t-classico':'Psicoterapia com orientação psicanalítica.','t-organico':'Gestalt-terapia e escuta do corpo.','t-urbano':'Psicoterapia cognitivo-comportamental.','t-essencial':'Psicoterapia de orientação humanista.','t-neutro':'Escuta clínica de orientação psicanalítica.'};
+  var publicos={'t-editorial':'adultos','t-escuro':'adultos e adolescentes','t-claro':'adultos e jovens','t-classico':'adultos e casais','t-organico':'adultos','t-urbano':'adultos','t-essencial':'adultos','t-neutro':'adultos'};
+  var botoes={'t-editorial':'Fale comigo','t-escuro':'Conversar pelo WhatsApp','t-claro':'Fale comigo','t-classico':'Conversar pelo WhatsApp','t-organico':'Fale comigo','t-urbano':'Fale comigo','t-essencial':'Fale comigo','t-neutro':'Fale comigo'};
+  var duracoes={'t-editorial':'Sessões de 50 minutos','t-escuro':'Sessões de 50 minutos','t-claro':'Sessões de 45 minutos','t-classico':'Sessões de 50 minutos','t-organico':'Sessões de 50 minutos','t-urbano':'Sessões de 45 minutos','t-essencial':'Sessões de 50 minutos','t-neutro':'Sessões de 50 minutos'};
+  var precos={'t-editorial':'220','t-escuro':'280','t-claro':'180','t-classico':'250','t-organico':'240','t-urbano':'210','t-essencial':'230','t-neutro':'200'};
+  var pvRotulo=document.getElementById('pv-rotulo'), pvPublicos=document.getElementById('pv-publicos'), pvDur=document.getElementById('pv-dur'), pvPara=document.getElementById('pv-para');
+  var acentos={'t-editorial':['#b4552d','#fff'],'t-escuro':['#c9a35f','#141414'],'t-claro':['#7d9b76','#fff'],'t-classico':['#31456b','#fff'],'t-organico':['#0f766e','#fff'],'t-urbano':['#0047ab','#fff'],'t-essencial':['#111111','#fff'],'t-neutro':['#3a3f45','#fff']};
+  var pvEstado={tema:'t-editorial',foto:'ff-arco',cantos:'fc-arredondados',tipo:'tp-editorial'};
+  var padroes={'t-editorial':['ff-arco','fc-arredondados','tp-editorial'],'t-escuro':['ff-retangular','fc-retos','tp-escuro'],'t-claro':['ff-circular','fc-arredondados','tp-claro'],'t-classico':['ff-retangular','fc-retos','tp-classico'],'t-organico':['ff-arredondada','fc-arredondados','tp-organico'],'t-urbano':['ff-retangular','fc-retos','tp-urbano'],'t-essencial':['ff-arco','fc-arredondados','tp-essencial'],'t-neutro':['ff-retangular','fc-retos','tp-neutro']};
+  var fundosPadrao={'t-editorial':'#faf7f2','t-escuro':'#101012','t-claro':'#fdf6ec','t-classico':'#f7f5f0','t-organico':'#f6f1e7','t-urbano':'#f7f6f2','t-essencial':'#ffffff','t-neutro':'#f5f5f5'};
+  function aplicaTela(){ tela.className='pv-tela '+pvEstado.tema+' '+pvEstado.foto+' '+pvEstado.cantos+' '+pvEstado.tipo; ajustaMoldura(); }
+  function ajustaMoldura(){
+    if(!moldura) return;
+    if(window.innerWidth>820){ tela.style.transform=''; tela.style.width=''; moldura.style.height=''; tela.style.fontSize=(moldura.clientWidth*0.01274).toFixed(2)+'px'; return; }
+    var barra=pvTopo?pvTopo.offsetHeight:0;
+    var disp=Math.max(280, moldura.clientWidth-2);
+    var s=disp/620;
+    tela.style.width='620px';
+    tela.style.fontSize=(620*0.01274).toFixed(2)+'px';
+    tela.style.transform='scale('+s+')';
+    moldura.style.height=(barra+tela.offsetHeight*s)+'px';
+  }
+  window.addEventListener('resize',ajustaMoldura);
+  ajustaMoldura(); setTimeout(ajustaMoldura,400);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ ajustaMoldura(); });
+  function aplicaGenero(g){ pvGenero=g; tela.dataset.genero=g; if(pvProf) pvProf.textContent=g+(g==='Psicóloga'?' clínica':' clínico');
+    document.querySelectorAll('#pv-genero button').forEach(function(x){ x.classList.toggle('ativo', x.dataset.g===g); });
+    var cf=document.getElementById('pv-cabelo-f'), cm=document.getElementById('pv-cabelo-m'); if(cf&&cm){ var f=(g==='Psicóloga'); cf.style.display=f?'':'none'; cm.style.display=f?'none':''; } }
+  document.getElementById('pv-genero').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return; pvGeneroManual=true; aplicaGenero(b.dataset.g); });
+  function chutaGenero(nome){
+    if(pvGeneroManual || !nome) return;
+    var p=nome.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').split(/\s+/)[0];
+    if(!p) return;
+    if(/(o|os|as|us|or|ton)$/.test(p)) return aplicaGenero('Psicólogo');
+    if(/a$/.test(p) && ['luca','noa','ezra','joshua','mustafa'].indexOf(p)<0) return aplicaGenero('Psicóloga');
+    if(/(ane|ene|ine|one|ice|ise|ete)$/.test(p)) return aplicaGenero('Psicóloga');
+  }
+  function marca(grupo,attr,valor){ document.querySelectorAll(grupo+' button').forEach(function(x){ x.classList.toggle('ativo', x.dataset[attr]===valor); }); }
+  document.getElementById('pv-modelos').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    this.querySelectorAll('button').forEach(function(x){x.classList.remove('ativo')});
+    b.classList.add('ativo');
+    pvEstado.tema=b.dataset.m;
+    var p=padroes[b.dataset.m];
+    if(p){ pvEstado.foto=p[0]; pvEstado.cantos=p[1]; pvEstado.tipo=p[2];
+      marca('#pv-fotos','f',p[0].slice(3)); marca('#pv-cantos','c',p[1]==='fc-retos'?'retos':'arredondados'); marca('#pv-tipos','t',p[2]); }
+    tela.style.background=''; tela.style.color='';
+    marca('#pv-fundos','fundo',fundosPadrao[b.dataset.m]);
+    aplicaTela();
+    document.getElementById('pv-promessa').textContent=promessas[b.dataset.m];
+    if(rotulos[b.dataset.m]){ pvRotulo.textContent=rotulos[b.dataset.m]; pvRotulo.style.color=''; }
+    if(abordagens[b.dataset.m]) pvPublicos.textContent=abordagens[b.dataset.m];
+    if(publicos[b.dataset.m]) pvPara.innerHTML='Para: <strong>'+publicos[b.dataset.m]+'</strong>.';
+    if(botoes[b.dataset.m]) pvBtn.textContent=botoes[b.dataset.m];
+    if(duracoes[b.dataset.m]) pvDur.textContent=duracoes[b.dataset.m];
+    if(!valorIn.value && precos[b.dataset.m]) pvValor.textContent='R$ '+precos[b.dataset.m];
+    var ac=acentos[b.dataset.m];
+    if(ac){ pvBtn.style.background=ac[0]; pvBtn.style.color=ac[1];
+      document.querySelectorAll('#pv-cores button').forEach(function(x){x.classList.remove('ativo')}); }
+  });
+  function grupoPv(id, fn){ document.getElementById(id).addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; this.querySelectorAll('button').forEach(function(x){x.classList.remove('ativo')}); b.classList.add('ativo'); fn(b); }); }
+  grupoPv('pv-cantos',function(b){ pvEstado.cantos=b.dataset.c==='retos'?'fc-retos':'fc-arredondados'; aplicaTela(); });
+  grupoPv('pv-fotos',function(b){ pvEstado.foto='ff-'+b.dataset.f; aplicaTela(); });
+  grupoPv('pv-tipos',function(b){ pvEstado.tipo=b.dataset.t; aplicaTela(); });
+  grupoPv('pv-fundos',function(b){ tela.style.background=b.dataset.fundo; tela.style.color=b.dataset.tinta||''; });
+  document.getElementById('pv-cores').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    this.querySelectorAll('button').forEach(function(x){x.classList.remove('ativo')});
+    b.classList.add('ativo'); pvBtn.style.background=b.dataset.cor; pvRotulo.style.color=b.dataset.cor;
+    if(b.dataset.cor==='#c9a35f'){pvBtn.style.color='#141414'}else{pvBtn.style.color='#fff'}
+  });
+  nomeIn.addEventListener('input',function(){
+    var v=this.value.trim(); pvNome.textContent=v||'Seu nome aqui'; chutaGenero(v); ajustaMoldura(); var fn=document.getElementById('f-nome'); if(fn) fn.value=v;
+    pvUrl.textContent=v? v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'')+'.com.br' : 'seusite.com.br';
+  });
+  valorIn.addEventListener('input',function(){ pvValor.textContent='R$ '+(this.value||precos[pvEstado.tema]||'200'); var fv=document.getElementById('f-valor'); if(fv) fv.value=this.value; });
+  document.getElementById('pv-cta').addEventListener('click',function(){
+    var mapa={'t-editorial':0,'t-escuro':1,'t-claro':2,'t-classico':3,'t-organico':4,'t-urbano':5,'t-essencial':6,'t-neutro':7};
+    var atual=tela.className.replace('pv-tela ','').trim();
+    var radios=document.querySelectorAll('#f-modelos input[name=modelo]');
+    if(radios[mapa[atual]]) radios[mapa[atual]].checked=true;
+    var n=nomeIn.value.trim(); if(n) document.getElementById('f-nome').value=n;
+    var v=valorIn.value; if(v) document.getElementById('f-valor').value=v;
+  });
+})();
+// Checklist de reconhecimento
+(function(){
+  var caixa=document.getElementById('dores'), ret=document.getElementById('dores-retorno');
+  caixa.addEventListener('change',function(){
+    var n=caixa.querySelectorAll('input:checked').length;
+    if(n===0) ret.textContent='Marque pelo menos uma opção.';
+    else if(n===1) ret.textContent='Um ponto só já basta para uma página bem feita fazer diferença: é nela que quem procura terapia encontra você.';
+    else ret.textContent='Você marcou '+n+' — é exatamente esse o cenário que uma página feita para o Google resolve: ser encontrado por quem já está procurando.';
+  });
+})();
+// Formulário em etapas
+(function(){
+  var form=document.getElementById('briefing-form'), etapas=form.querySelectorAll('.etapa'),
+      barra=document.getElementById('barra'), voltar=document.getElementById('btn-voltar'),
+      avancar=document.getElementById('btn-avancar'), enviar=document.getElementById('btn-enviar'), atual=0;
+  function mostra(i){
+    atual=i;
+    etapas.forEach(function(e,j){e.classList.toggle('ativa', j===i)});
+    barra.style.width=((i+1)/etapas.length*100)+'%';
+    voltar.style.visibility=i===0?'hidden':'visible';
+    avancar.style.display=i===etapas.length-1?'none':'inline-block';
+    enviar.style.display=i===etapas.length-1?'inline-block':'none';
+    var caixa=document.querySelector('.form-caixa'), topoH=document.querySelector('header.topo').offsetHeight;
+    window.scrollTo({top:caixa.getBoundingClientRect().top+window.scrollY-(topoH+24), behavior:'smooth'});
+  }
+  function valida(){
+    var campos=etapas[atual].querySelectorAll('[required]');
+    for(var i=0;i<campos.length;i++){
+      if(campos[i].type==='radio'){
+        if(!form.querySelector('input[name="'+campos[i].name+'"]:checked')){alert('Escolha uma opção para continuar.');return false;}
+      } else if(!campos[i].value.trim()){alert('Preencha o campo "'+campos[i].closest('.campo').querySelector('label').textContent.replace('*','').trim()+'" para continuar.');campos[i].focus();return false;}
+    }
+    if(atual===0){
+      var em=document.getElementById('f-email');
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value)){alert('Confira o e-mail, por favor.');em.focus();return false;}
+    }
+    if(atual===1){
+      var pubs=form.querySelectorAll('input[name="publicos"]:checked'), outro=document.getElementById('f-publicos-outro');
+      if(!pubs.length && !(outro && outro.value.trim())){alert('Marque pelo menos um público — ou escreva o seu no campo "Outro público".');return false;}
+      var mod=form.querySelector('input[name="modalidade"]:checked'), cid=document.getElementById('f-cidade');
+      if(mod && mod.value!=='On-line' && cid && !cid.value.trim()){alert('Preencha a cidade e o bairro do consultório — você atende presencialmente.');cid.focus();return false;}
+    }
+    if(atual===2){
+      var dom=document.getElementById('f-dominio');
+      if(dom && !dom.value){alert('Responda se você já tem domínio — é só escolher uma das opções.');dom.focus();return false;}
+      var da=document.getElementById('f-dominio-atual');
+      if(dom && dom.value.indexOf('Sim')===0 && da && !da.value.trim()){alert('Escreva qual é o seu domínio, por favor.');da.focus();return false;}
+    }
+    return true;
+  }
+  function validaTudo(){
+    for(var i=0;i<etapas.length;i++){ atual=i; if(!valida()){ mostra(i); return false; } }
+    return true;
+  }
+  avancar.addEventListener('click',function(){ if(valida()) mostra(atual+1); });
+  voltar.addEventListener('click',function(){ mostra(atual-1); });
+  document.querySelectorAll('.quero-este').forEach(function(a){
+    a.addEventListener('click',function(){
+      var r=document.querySelectorAll('#f-modelos input[name=modelo]')[parseInt(a.dataset.modelo,10)-1];
+      if(r) r.checked=true;
+    });
+  });
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault(); if(!validaTudo()) return;
+    if(!form.querySelector('input[name="modelo"]:checked') || !form.querySelector('input[name="pacote"]:checked')){
+      alert('Falta escolher o modelo e o pacote: é só clicar nos cartões das seções Modelos e Pacotes, aqui em cima, que o pedido se monta sozinho.');
+      document.getElementById('modelos').scrollIntoView({behavior:'smooth'});
+      return;
+    }
+    enviar.disabled=true; enviar.textContent='Enviando…';
+    var dados={};
+    new FormData(form).forEach(function(v,k){ if(k!=='adicionais' && k!=='publicos') dados[k]=v; });
+    var adds=[]; form.querySelectorAll('input[name="adicionais"]:checked').forEach(function(c){ adds.push(c.value); });
+    dados.adicionais=adds.join('; ');
+    var pubs=[]; form.querySelectorAll('input[name="publicos"]:checked').forEach(function(c){ pubs.push(c.value); });
+    var po=document.getElementById('f-publicos-outro'); if(po && po.value.trim()) pubs.push(po.value.trim());
+    dados.publicos=pubs.join(', ');
+    var pac=(form.querySelector('input[name="pacote"]:checked')||{}).value||'';
+    dados.campanha_google_ads=pac.indexOf('Google Ads')>-1?'Sim, com o pacote Página + Google Ads':(pac.indexOf('Ainda')===0?'Quero entender melhor':'Não por agora');
+    function rotulo(sel){ var b=document.querySelector(sel+' button.ativo'); return b?(b.getAttribute('aria-label')||b.textContent.trim()):''; }
+    dados.escolhas_na_previa='Você é: '+(document.getElementById('pv-tela').dataset.genero||'Psicóloga')+' · Destaque: '+rotulo('#pv-cores')+' · Fundo: '+rotulo('#pv-fundos')+' · Cantos: '+rotulo('#pv-cantos')+' · Foto: '+rotulo('#pv-fotos')+' · Tipografia: '+rotulo('#pv-tipos');
+    // v20: as escolhas da etapa 4 viajam ESTRUTURADAS (objeto), e os
+    // campos internos da etapa (opc_*) saem do envio avulso.
+    try{ dados.escolhas=window.__escolhasBriefing?window.__escolhasBriefing():null; }catch(e){ dados.escolhas=null; }
+    Object.keys(dados).forEach(function(k){ if(k.indexOf('opc_')===0) delete dados[k]; });
+    fetch('https://script.google.com/macros/s/AKfycbyN5locjVBuYCfzWI3K5YffL3spaPt3-5kV-ttdvEKIqdWER10s_t7-yjldXhLu4hI8/exec',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(dados)})
+    .then(function(r){ if(!r.ok) throw new Error('falha'); return r.json(); })
+    .then(function(){ try{ localStorage.removeItem('briefing-sites-psis'); }catch(e){} window.location.href='obrigado'; })
+    .catch(function(){ enviar.disabled=false; enviar.textContent='Enviar o pedido'; document.getElementById('form-erro').style.display='block'; });
+  });
+})();
+</script>
+
+<script>
+// Fluxo guiado: cartoes clicaveis que montam o briefing
+(function(){
+  function marcado(nome){var r=document.querySelector('input[name="'+nome+'"]:checked');return r?r.value:'';}
+  function sincroniza(){
+    var m=marcado('modelo'), p=marcado('pacote'), adds=[];
+    var cv=document.getElementById('campo-verba'); if(cv) cv.style.display=(p.indexOf('Google Ads')>-1||p.indexOf('Ainda')===0)?'':'none';
+    var sd=document.getElementById('f-dominio'), ca=document.getElementById('campo-dominio-atual'), co=document.getElementById('campo-dominio-opcoes');
+    if(sd&&ca&&co){ var sv=sd.value||''; ca.style.display=(sv.indexOf('Sim')===0)?'':'none'; co.style.display=(sv.indexOf('Não')===0)?'':'none'; var cd=document.getElementById('campo-dominio-ajuda'); if(cd) cd.style.display=(sv.indexOf('Não sei')===0)?'':'none'; }
+    document.querySelectorAll('input[name="adicionais"]:checked').forEach(function(c){adds.push(c.value);});
+    document.querySelectorAll('.modelo').forEach(function(card){
+      var b=card.querySelector('.quero-este'); if(!b) return;
+      card.classList.toggle('selecionado', m.charAt(0)===b.dataset.modelo);
+    });
+    document.querySelectorAll('[data-pacote]').forEach(function(card){
+      card.classList.toggle('selecionado', card.dataset.pacote===p);
+    });
+    document.querySelectorAll('[data-adicional]').forEach(function(card){
+      card.classList.toggle('selecionado', adds.indexOf(card.dataset.adicional)>=0);
+    });
+    var rm=document.getElementById('res-modelo'), rp=document.getElementById('res-pacote'), ra=document.getElementById('res-adicionais');
+    if(rm) rm.textContent=m||'a escolher';
+    if(rp) rp.textContent=p||'a escolher';
+    if(ra) ra.innerHTML=adds.length?adds.map(function(a){return '<span class="res-add">'+a+'</span>';}).join(''):'nenhum';
+    var PRECOS={'Só a página — R$ 1.490':1490,'Página + Google Ads — R$ 2.390':2390,'Ensaio fotográfico profissional — R$ 600':600};
+    var MENSAIS_V={'Acompanhamento do site — R$ 190/mês':190,'Site + gestão do Ads — R$ 690/mês':690};
+    var total=0, mensal=0;
+    if(PRECOS[p]) total+=PRECOS[p];
+    adds.forEach(function(a){ if(PRECOS[a]) total+=PRECOS[a]; if(MENSAIS_V[a]) mensal=MENSAIS_V[a]; });
+    function brl(v){ return 'R$ '+v.toLocaleString('pt-BR'); }
+    var rt=document.getElementById('res-total'), tv=document.getElementById('total-vivo');
+    if(rt){ rt.style.display=total?'block':'none'; var rpr=document.getElementById('res-projeto'), ren=document.getElementById('res-entrada'), rme=document.getElementById('res-mensalidade'), rml=document.getElementById('res-mensal-linha'); if(rpr) rpr.textContent=brl(total); if(ren) ren.textContent=brl(total/2); if(rml) rml.style.display=mensal?'grid':'none'; if(rme) rme.textContent=mensal?(brl(mensal)+'/mês'):''; }
+    if(tv){ tv.innerHTML= total? ('Seu projeto até aqui: '+brl(total)+' · entrada de '+brl(total/2)+(mensal?(' · + '+brl(mensal)+'/mês de mensalidade'):'')) : ''; tv.style.display=total?'block':'none'; }
+  }
+  document.querySelectorAll('.modelo').forEach(function(card){
+    var b=card.querySelector('.quero-este'); if(!b) return;
+    card.style.cursor='pointer';
+    card.addEventListener('click',function(e){
+      if(e.target.closest('a') && !e.target.closest('.quero-este')) return;
+      e.preventDefault();
+      var r=document.querySelectorAll('#f-modelos input[name="modelo"]')[parseInt(b.dataset.modelo,10)-1];
+      if(r) r.checked=true;
+      sincroniza();
+      var pb=document.querySelector('#pv-modelos button[data-m="'+TEMAS_PV[parseInt(b.dataset.modelo,10)-1]+'"]');
+      if(pb) pb.click();
+      document.getElementById('monte').scrollIntoView({behavior:'smooth'});
+    });
+  });
+  document.querySelectorAll('[data-pacote]').forEach(function(card){
+    card.addEventListener('click',function(){
+      var r=document.querySelector('input[name="pacote"][value="'+card.dataset.pacote+'"]');
+      if(r) r.checked=true;
+      sincroniza();
+    });
+  });
+  var TEMAS_PV=['t-editorial','t-escuro','t-claro','t-classico','t-organico','t-urbano','t-essencial','t-neutro'];
+  document.querySelectorAll('#pv-modelos button').forEach(function(pb,idx){
+    pb.addEventListener('click',function(){
+      var r=document.querySelectorAll('#f-modelos input[name="modelo"]')[idx];
+      if(r && !r.checked){ r.checked=true; sincroniza(); }
+    });
+  });
+  var MENSAIS=['Acompanhamento do site — R$ 190/mês','Site + gestão do Ads — R$ 690/mês'];
+  function desmarcaOutroMensal(valorMarcado){
+    MENSAIS.forEach(function(v){
+      if(v!==valorMarcado){
+        var o=document.querySelector('input[name="adicionais"][value="'+v+'"]');
+        if(o) o.checked=false;
+      }
+    });
+  }
+  document.querySelectorAll('[data-adicional]').forEach(function(card){
+    card.addEventListener('click',function(){
+      var c=document.querySelector('input[name="adicionais"][value="'+card.dataset.adicional+'"]');
+      if(c) c.checked=!c.checked;
+      if(c && c.checked && MENSAIS.indexOf(card.dataset.adicional)>=0) desmarcaOutroMensal(card.dataset.adicional);
+      sincroniza();
+    });
+  });
+  document.querySelectorAll('input[name="adicionais"]').forEach(function(c){
+    c.addEventListener('change',function(){
+      if(c.checked && MENSAIS.indexOf(c.value)>=0){ desmarcaOutroMensal(c.value); sincroniza(); }
+    });
+  });
+  document.getElementById('briefing-form').addEventListener('change',sincroniza);
+  var pv=document.getElementById('pv-cta');
+  if(pv) pv.addEventListener('click',function(){ setTimeout(sincroniza,0); });
+  sincroniza();
+})();
+</script>
+<script>
+/* Kit de animação ao rolar (padrão do serviço) */
+(function(){
+  var els=document.querySelectorAll('.revelar,.revelar-foto');
+  if(!('IntersectionObserver' in window)){
+    els.forEach(function(el){el.classList.add('visivel');});
+    return;
+  }
+  var io=new IntersectionObserver(function(entradas){
+    entradas.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add('visivel');io.unobserve(en.target);}
+    });
+  },{threshold:0,rootMargin:'0px 0px 80px 0px'});
+  els.forEach(function(el){io.observe(el);});
+})();
+</script>
+<script>
+/* Acordeao de FAQ (padrao do servico): hover abre no desktop, toque no mobile, um aberto por vez */
+(function(){
+  var itens=[].slice.call(document.querySelectorAll('.faq-item'));
+  if(!itens.length) return;
+  function abrir(it){itens.forEach(function(o){var on=o===it; o.classList.toggle('aberto',on); o.querySelector('.faq-q').setAttribute('aria-expanded',on?'true':'false');});}
+  function fechar(it){it.classList.remove('aberto'); it.querySelector('.faq-q').setAttribute('aria-expanded','false');}
+  itens.forEach(function(it){it.querySelector('.faq-q').addEventListener('click',function(){it.classList.contains('aberto')?fechar(it):abrir(it);});});
+  if(window.matchMedia('(hover: hover) and (pointer: fine)').matches){
+    var t;
+    itens.forEach(function(it){
+      it.addEventListener('mouseenter',function(){clearTimeout(t); abrir(it);});
+      it.addEventListener('mouseleave',function(){t=setTimeout(function(){fechar(it);},250);});
+    });
+  }
+})();
+</script>
+
+
+<script>
+// Persistencia do briefing: atualizar a pagina volta ao topo sem perder o que foi preenchido
+(function(){
+  var CHAVE='briefing-sites-psis', form=document.getElementById('briefing-form');
+  var GRUPOS_PV={'#pv-modelos':'data-m','#pv-cores':'data-cor','#pv-cantos':'data-c','#pv-fotos':'data-f','#pv-tipos':'data-t','#pv-fundos':'data-fundo','#pv-genero':'data-g'};
+  if(!form) return;
+  function salvar(){
+    var d={};
+    form.querySelectorAll('input,textarea,select').forEach(function(el){
+      if(!el.name) return;
+      if(el.type==='radio'){ if(el.checked) d[el.name]=el.value; }
+      else if(el.type==='checkbox'){ if(!d[el.name]) d[el.name]=[]; if(el.checked) d[el.name].push(el.value); }
+      else d[el.name]=el.value;
+    });
+    var n=document.getElementById('pv-in-nome'), v=document.getElementById('pv-in-valor');
+    if(n) d._pvNome=n.value; if(v) d._pvValor=v.value;
+    d._pv={};
+    Object.keys(GRUPOS_PV).forEach(function(sel){ var b=document.querySelector(sel+' button.ativo'); if(b) d._pv[sel]=b.getAttribute(GRUPOS_PV[sel]); });
+    try{ localStorage.setItem(CHAVE, JSON.stringify(d)); }catch(e){}
+  }
+  function restaurar(){
+    var d=null;
+    try{ d=JSON.parse(localStorage.getItem(CHAVE)||'null'); }catch(e){}
+    if(!d) return;
+    form.querySelectorAll('input,textarea,select').forEach(function(el){
+      if(!el.name || !(el.name in d)) return;
+      if(el.type==='radio') el.checked=(d[el.name]===el.value);
+      else if(el.type==='checkbox') el.checked=(d[el.name]||[]).indexOf(el.value)>=0;
+      else el.value=d[el.name];
+    });
+    var n=document.getElementById('pv-in-nome'), v=document.getElementById('pv-in-valor');
+    if(n && d._pvNome){ n.value=d._pvNome; n.dispatchEvent(new Event('input')); }
+    if(v && d._pvValor){ v.value=d._pvValor; v.dispatchEvent(new Event('input')); }
+    if(d._pv){ Object.keys(GRUPOS_PV).forEach(function(sel){ var val=d._pv[sel]; if(!val) return; var b=document.querySelector(sel+' button['+GRUPOS_PV[sel]+'="'+val+'"]'); if(b) b.click(); }); }
+    form.dispatchEvent(new Event('change'));
+  }
+  form.addEventListener('input',salvar);
+  form.addEventListener('change',salvar);
+  ['pv-in-nome','pv-in-valor'].forEach(function(id){ var el=document.getElementById(id); if(el) el.addEventListener('input',salvar); });
+  var monte=document.getElementById('monte'); if(monte) monte.addEventListener('click',function(){ setTimeout(salvar,0); });
+  restaurar();
+})();
+</script>
+<script>
+// Menu movel: abre e fecha no toque; fecha ao escolher uma ancora
+(function(){
+  var b=document.getElementById('menu-btn'), m=document.getElementById('menu-movel');
+  if(!b || !m) return;
+  b.addEventListener('click',function(){
+    var aberto=m.classList.toggle('aberto');
+    b.setAttribute('aria-expanded',aberto?'true':'false');
+  });
+  m.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){ m.classList.remove('aberto'); b.setAttribute('aria-expanded','false'); });
+  });
+})();
+</script>
+<div id="demo-modal" hidden role="dialog" aria-modal="true" aria-label="Demonstração do modelo">
+  <div class="dm-caixa">
+    <div class="dm-topo">
+      <strong id="dm-titulo">Demonstração</strong>
+      <div class="dm-acoes">
+        <a id="dm-abrir" href="#" target="_blank" rel="noopener">Abrir em nova aba</a>
+        <button id="dm-fechar" aria-label="Fechar demonstração">×</button>
+      </div>
+    </div>
+    <iframe id="dm-frame" title="Demonstração do modelo"></iframe>
+    <div class="dm-rodape">
+      <button id="dm-quero" class="btn">Quero este modelo</button>
+    </div>
+  </div>
+</div>
+<script>
+// Previa da demonstracao na propria pagina; nova aba so como opcao secundaria
+(function(){
+  var modal=document.getElementById('demo-modal'), frame=document.getElementById('dm-frame'),
+      titulo=document.getElementById('dm-titulo'), abrir=document.getElementById('dm-abrir'),
+      fechar=document.getElementById('dm-fechar'), quero=document.getElementById('dm-quero'),
+      modeloAtual=null, ultimoFoco=null;
+  function abrirDemo(a){
+    modeloAtual=a.dataset.modelo;
+    titulo.textContent=a.dataset.titulo||'Demonstração';
+    abrir.href=a.getAttribute('href');
+    if(frame.getAttribute('src')!==a.getAttribute('href')) frame.src=a.getAttribute('href');
+    modal.hidden=false;
+    document.documentElement.style.overflow='hidden';
+    ultimoFoco=document.activeElement;
+    fechar.focus();
+  }
+  function fecharDemo(){
+    modal.hidden=true;
+    document.documentElement.style.overflow='';
+    if(ultimoFoco && ultimoFoco.focus) ultimoFoco.focus();
+  }
+  document.querySelectorAll('a.ver-demo').forEach(function(a){
+    a.addEventListener('click',function(e){ e.preventDefault(); abrirDemo(a); });
+  });
+  fechar.addEventListener('click',fecharDemo);
+  modal.addEventListener('click',function(e){ if(e.target===modal) fecharDemo(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !modal.hidden) fecharDemo(); });
+  quero.addEventListener('click',function(){
+    var m=modeloAtual;
+    fecharDemo();
+    if(m){ var b=document.querySelector('.quero-este[data-modelo="'+m+'"]'); if(b) b.click(); }
+  });
+})();
+</script>
+
+<script>
+document.querySelectorAll('.atalho').forEach(function(b){ b.addEventListener('click',function(){ var a=document.getElementById(b.dataset.alvo); if(!a) return; a.value=b.dataset.valor; a.dispatchEvent(new Event('input',{bubbles:true})); a.focus(); }); });
+</script>
+<script>
+// ————————————————— Etapa 4 (v20): opções do visual —————————————————
+// O cardápio — o que a cliente pode escolher, por modelo — é
+// publicado pelo Studio num arquivo público (opcoes-cliente.json
+// no repositório de documentos do Studio) e esta página o lê na
+// abertura. Se a leitura falhar por qualquer motivo (arquivo
+// ainda não publicado, rede, navegador), valem os PADRÕES
+// EMBUTIDOS aqui embaixo — os mesmos conjuntos que a prévia
+// interativa desta página sempre ofereceu — e o formulário nunca
+// fica refém da leitura. As escolhas viajam no envio como objeto
+// estruturado (dados.escolhas), montado por __escolhasBriefing().
+(function(){
+  var URL_CARDAPIO='https://raw.githubusercontent.com/clientes-jonasaraujo/studio-documentos/main/opcoes-cliente.json';
+  var NOMES_MODELO={1:'Editorial',2:'Escuro e contido',3:'Claro e acolhedor',4:'Clássico e sóbrio',5:'Orgânico e fluido',6:'Urbano e direto',7:'Essencial',8:'Neutro'};
+  var PADROES_MODELO={"1":{"destaque":"#b4552d","papel":"#faf7f2","formaFoto":"arco","cantos":"curvado"},"2":{"destaque":"#c9a35f","papel":"#101012","formaFoto":"reta","cantos":"reto"},"3":{"destaque":"#7d9b76","papel":"#fdf6ec","formaFoto":"circular","cantos":"curvado"},"4":{"destaque":"#31456b","papel":"#f7f5f0","formaFoto":"reta","cantos":"reto"},"5":{"destaque":"#0f766e","papel":"#f6f1e7","formaFoto":"arredondada","cantos":"curvado"},"6":{"destaque":"#0047ab","papel":"#f7f6f2","formaFoto":"reta","cantos":"reto"},"7":{"destaque":"#111111","papel":"#ffffff","formaFoto":"arco","cantos":"curvado"},"8":{"destaque":"#3a3f45","papel":"#f5f5f5","formaFoto":"reta","cantos":"reto"}};
+  var CARDAPIO_PADRAO={"destaque":{"ativa":true,"opcoes":[{"valor":"#b4552d","rotulo":"Terracota"},{"valor":"#c9a35f","rotulo":"Dourado"},{"valor":"#7d9b76","rotulo":"Verde"},{"valor":"#31456b","rotulo":"Azul-marinho"},{"valor":"#0f766e","rotulo":"Petróleo"},{"valor":"#0047ab","rotulo":"Cobalto"},{"valor":"#111111","rotulo":"Preto"},{"valor":"#3a3f45","rotulo":"Grafite"}]},"papel":{"ativa":true,"opcoes":[{"valor":"#faf7f2","rotulo":"Fundo do Editorial"},{"valor":"#101012","rotulo":"Fundo do Escuro e contido"},{"valor":"#fdf6ec","rotulo":"Fundo do Claro e acolhedor"},{"valor":"#f7f5f0","rotulo":"Fundo do Clássico e sóbrio"},{"valor":"#f6f1e7","rotulo":"Fundo do Orgânico e fluido"},{"valor":"#f7f6f2","rotulo":"Fundo do Urbano e direto"},{"valor":"#ffffff","rotulo":"Fundo do Essencial"},{"valor":"#f5f5f5","rotulo":"Fundo do Neutro"}]},"formaFoto":{"ativa":true},"cantos":{"ativa":true},"botao":{"ativa":true},"tipografia":{"ativa":true},"publicos":{"modo":"ambos"}};
+  var cardapio=null, escolhas=null, modeloCorrente=null;
+  var grupos=document.getElementById('opc-grupos'), aviso=document.getElementById('opc-aviso'), rotuloModelo=document.getElementById('opc-modelo-rotulo');
+  if(!grupos) return;
+  function modeloEscolhido(){ var r=document.querySelector('#f-modelos input[name="modelo"]:checked'); if(!r) return null; var m=/^(\d)/.exec(r.value); return m?parseInt(m[1],10):null; }
+  function cardDoModelo(id){ var c=cardapio&&cardapio.modelos?cardapio.modelos[String(id)]:null; return c||CARDAPIO_PADRAO; }
+  function novasEscolhas(id){ var p=PADROES_MODELO[id]||PADROES_MODELO[3]; return {destaque:p.destaque,papel:p.papel,formaFoto:p.formaFoto,cantos:p.cantos,botaoFator:1,parTipografico:id}; }
+  function restaurarRascunho(){
+    try{ var s=JSON.parse(localStorage.getItem('briefing-sites-psis')||'{}');
+      ['destaque','papel','formaFoto','cantos'].forEach(function(k){ if(s['opc_'+k]) escolhas[k]=s['opc_'+k]; });
+      if(s['opc_botaoFator']) escolhas.botaoFator=parseFloat(s['opc_botaoFator']);
+      if(s['opc_parTipografico']) escolhas.parTipografico=parseInt(s['opc_parTipografico'],10);
+    }catch(e){}
+  }
+  function aplicarModoPublicos(card){
+    var modo=(card.publicos&&card.publicos.modo)||'ambos';
+    document.querySelectorAll('#briefing-form input[name="publicos"]').forEach(function(c){
+      if(modo==='livres'){ c.checked=false; c.disabled=true; } else { c.disabled=false; }
+    });
+    var outro=document.getElementById('f-publicos-outro');
+    if(outro){
+      if(modo==='sugeridos'){ outro.value=''; outro.disabled=true; outro.style.display='none'; }
+      else { outro.disabled=false; outro.style.display=''; }
+    }
+  }
+  function grupoCor(chave,titulo,opcoes){
+    var h='<div class="campo"><label>'+titulo+'</label><div class="opcoes">';
+    opcoes.forEach(function(op){ var marc=escolhas[chave]===op.valor?' checked':'';
+      h+='<label><input type="radio" name="opc_'+chave+'" value="'+op.valor+'"'+marc+'><span><i style="display:inline-block;width:.95rem;height:.95rem;border-radius:50%;background:'+op.valor+';border:1px solid rgba(0,0,0,.18);vertical-align:-2px;margin-right:.4rem"></i>'+op.rotulo+'</span></label>'; });
+    return h+'</div></div>';
+  }
+  function grupoRadio(chave,titulo,opcoes){
+    var h='<div class="campo"><label>'+titulo+'</label><div class="opcoes">';
+    opcoes.forEach(function(op){ var v=String(op[0]); var marc=String(escolhas[chave])===v?' checked':'';
+      h+='<label><input type="radio" name="opc_'+chave+'" value="'+v+'"'+marc+'><span>'+op[1]+'</span></label>'; });
+    return h+'</div></div>';
+  }
+  function render(){
+    var id=modeloEscolhido();
+    if(!id){ grupos.innerHTML=''; rotuloModelo.innerHTML='Escolha primeiro o modelo do seu site — é só clicar num cartão da seção <strong>Modelos</strong>, aqui em cima. As opções do visual aparecem em seguida.'; aviso.style.display='none'; escolhas=null; modeloCorrente=null; return; }
+    if(modeloCorrente!==id){ escolhas=novasEscolhas(id); modeloCorrente=id; restaurarRascunho(); }
+    var card=cardDoModelo(id);
+    rotuloModelo.innerHTML='Modelo escolhido: <strong>'+id+' — '+NOMES_MODELO[id]+'</strong>. As opções abaixo são as liberadas para este modelo.';
+    aviso.style.display='none';
+    var html='';
+    if(card.destaque&&card.destaque.ativa&&card.destaque.opcoes) html+=grupoCor('destaque','Cor de destaque',card.destaque.opcoes);
+    if(card.papel&&card.papel.ativa&&card.papel.opcoes) html+=grupoCor('papel','Cor de fundo',card.papel.opcoes);
+    if(card.formaFoto&&card.formaFoto.ativa) html+=grupoRadio('formaFoto','Forma da sua foto',[['arco','Arco'],['circular','Circular'],['reta','Retangular'],['arredondada','Arredondada']]);
+    if(card.cantos&&card.cantos.ativa) html+=grupoRadio('cantos','Cantos dos cartões e dos botões',[['curvado','Arredondados'],['reto','Retos']]);
+    if(card.botao&&card.botao.ativa) html+=grupoRadio('botaoFator','Tamanho do botão principal',[['0.9','Menor'],['1','Padrão'],['1.15','Maior']]);
+    if(card.tipografia&&card.tipografia.ativa){ var ops=Object.keys(NOMES_MODELO).map(function(k){ return [k,'Tipografia do '+NOMES_MODELO[k]]; }); html+=grupoRadio('parTipografico','Tipografia',ops); }
+    grupos.innerHTML=html;
+    aplicarModoPublicos(card);
+  }
+  grupos.addEventListener('change',function(e){
+    var t=e.target; if(!t.name||t.name.indexOf('opc_')!==0||!escolhas) return;
+    var chave=t.name.slice(4);
+    if(chave==='botaoFator') escolhas.botaoFator=parseFloat(t.value);
+    else if(chave==='parTipografico') escolhas.parTipografico=parseInt(t.value,10);
+    else escolhas[chave]=t.value;
+  });
+  document.querySelectorAll('#f-modelos input[name="modelo"]').forEach(function(r){ r.addEventListener('change',render); });
+  // Cartões da página que marcam o modelo nem sempre disparam o
+  // evento de mudança do radio — o render acompanha por
+  // observação leve (só remonta quando o modelo muda de fato):
+  var ultimoModelo=null;
+  setInterval(function(){ var id=modeloEscolhido(); if(id!==ultimoModelo){ ultimoModelo=id; render(); } },600);
+  window.__escolhasBriefing=function(){
+    if(!escolhas||!modeloCorrente) return null;
+    var card=cardDoModelo(modeloCorrente), saida={};
+    if(card.destaque&&card.destaque.ativa) saida.destaque=escolhas.destaque;
+    if(card.papel&&card.papel.ativa) saida.papel=escolhas.papel;
+    if(card.formaFoto&&card.formaFoto.ativa) saida.formaFoto=escolhas.formaFoto;
+    if(card.cantos&&card.cantos.ativa) saida.cantos=escolhas.cantos;
+    if(card.botao&&card.botao.ativa) saida.botaoFator=escolhas.botaoFator;
+    if(card.tipografia&&card.tipografia.ativa) saida.parTipografico=escolhas.parTipografico;
+    return saida;
+  };
+  render();
+  // A leitura do cardápio publicado: com rede e arquivo no ar,
+  // troca os padrões embutidos pelo cardápio do Jonas e remonta.
+  // Qualquer falha mantém os padrões — sem aviso, sem travar nada.
+  try{
+    fetch(URL_CARDAPIO,{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('sem arquivo'); return r.json(); })
+    .then(function(j){ if(j&&j.modelos){ cardapio=j; render(); } })
+    .catch(function(){});
+  }catch(e){}
+})();
+</script>
+
+</body>
+</html>
