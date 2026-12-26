@@ -1011,6 +1011,11 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
     dados.campanha_google_ads=pac.indexOf('Google Ads')>-1?'Sim, com o pacote Página + Google Ads':(pac.indexOf('Ainda')===0?'Quero entender melhor':'Não por agora');
     function rotulo(sel){ var b=document.querySelector(sel+' button.ativo'); return b?(b.getAttribute('aria-label')||b.textContent.trim()):''; }
     dados.escolhas_na_previa='Você é: '+(document.getElementById('pv-tela').dataset.genero||'Psicóloga')+' · Destaque: '+rotulo('#pv-cores')+' · Fundo: '+rotulo('#pv-fundos')+' · Cantos: '+rotulo('#pv-cantos')+' · Foto: '+rotulo('#pv-fotos')+' · Tipografia: '+rotulo('#pv-tipos');
+    // v20: as escolhas do configurador viajam também ESTRUTURADAS
+    // (objeto), no mesmo formato da etapa 4 da página avulsa do
+    // briefing — o texto acima (escolhas_na_previa) segue intacto.
+    try{ dados.escolhas=window.__escolhasBriefing?window.__escolhasBriefing():null; }catch(e){ dados.escolhas=null; }
+    Object.keys(dados).forEach(function(k){ if(k.indexOf('opc_')===0) delete dados[k]; });
     fetch('https://script.google.com/macros/s/AKfycbyN5locjVBuYCfzWI3K5YffL3spaPt3-5kV-ttdvEKIqdWER10s_t7-yjldXhLu4hI8/exec',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(dados)})
     .then(function(r){ if(!r.ok) throw new Error('falha'); return r.json(); })
     .then(function(){ try{ localStorage.removeItem('briefing-sites-psis'); }catch(e){} window.location.href='obrigado'; })
@@ -1254,6 +1259,140 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
 
 <script>
 document.querySelectorAll('.atalho').forEach(function(b){ b.addEventListener('click',function(){ var a=document.getElementById(b.dataset.alvo); if(!a) return; a.value=b.dataset.valor; a.dispatchEvent(new Event('input',{bubbles:true})); a.focus(); }); });
+</script>
+<script>
+// ————————————————— Escolhas estruturadas do configurador (v20) —————————————————
+// Nesta página (a inicial, onde a cliente monta o pedido), as
+// escolhas do visual são feitas no configurador "Veja o seu site
+// nascer". Até a v19 elas viajavam no envio só como texto
+// (escolhas_na_previa); a partir da v20 viajam TAMBÉM como objeto
+// estruturado (dados.escolhas), no mesmo formato da etapa 4 da
+// página avulsa do briefing — é esse objeto que o Studio lê para
+// montar o site da cliente já com as escolhas dela. Quem monta é
+// __escolhasBriefing(), chamada pelo envio do formulário.
+//
+// O cardápio — o que a cliente pode escolher, por modelo — é o
+// mesmo da página avulsa: publicado pelo Studio em
+// opcoes-cliente.json e lido aqui na abertura. Com o cardápio no
+// ar, ele filtra as opções do configurador (nas cores, só as
+// amostras liberadas; forma da foto, cantos e tipografia somem
+// quando a dimensão está desligada para o modelo) e as dimensões
+// desligadas ficam fora do objeto enviado. Se a leitura falhar
+// por qualquer motivo (arquivo ainda não publicado, rede,
+// navegador), NADA é filtrado e o objeto sai completo — o
+// comportamento de sempre, sem erro visível.
+(function(){
+  var URL_CARDAPIO='https://raw.githubusercontent.com/clientes-jonasaraujo/studio-documentos/main/opcoes-cliente.json';
+  var IDS_TEMA={'t-editorial':1,'t-escuro':2,'t-claro':3,'t-classico':4,'t-organico':5,'t-urbano':6,'t-essencial':7,'t-neutro':8};
+  var IDS_TIPO={'tp-editorial':1,'tp-escuro':2,'tp-claro':3,'tp-classico':4,'tp-organico':5,'tp-urbano':6,'tp-essencial':7,'tp-neutro':8};
+  // Destaque e fundo padrão de cada modelo (os dos presets do
+  // Studio): usados quando o configurador está no padrão do modelo
+  // — ao trocar de modelo, nenhum botão de cor fica marcado e a
+  // prévia mostra justamente estas cores.
+  var PADROES={1:{destaque:'#b4552d',papel:'#faf7f2'},2:{destaque:'#c9a35f',papel:'#101012'},3:{destaque:'#7d9b76',papel:'#fdf6ec'},4:{destaque:'#31456b',papel:'#f7f5f0'},5:{destaque:'#0f766e',papel:'#f6f1e7'},6:{destaque:'#0047ab',papel:'#f7f6f2'},7:{destaque:'#111111',papel:'#ffffff'},8:{destaque:'#3a3f45',papel:'#f5f5f5'}};
+  var FORMAS={'arco':'arco','circular':'circular','arredondada':'arredondada','retangular':'reta'};
+  var CANTOS={'arredondados':'curvado','retos':'reto'};
+  var NAT_DESTAQUE=['#b4552d','#31456b','#7d9b76','#c9a35f','#0f766e','#0047ab','#111111','#3a3f45'];
+  var NAT_PAPEL=['#faf7f2','#101012','#fdf6ec','#f7f5f0','#f6f1e7','#f7f6f2','#ffffff','#f5f5f5'];
+  var cardapio=null;
+  function ativo(sel){ return document.querySelector(sel+' button.ativo'); }
+  function modeloConfigurador(){
+    var b=ativo('#pv-modelos');
+    if(b && IDS_TEMA[b.dataset.m]) return IDS_TEMA[b.dataset.m];
+    var r=document.querySelector('#f-modelos input[name="modelo"]:checked');
+    if(r){ var m=/^(\d)/.exec(r.value); if(m) return parseInt(m[1],10); }
+    return 1;
+  }
+  function cardDoModelo(id){
+    if(!cardapio || !cardapio.modelos) return null;
+    var c=cardapio.modelos[String(id)];
+    return (c && typeof c==='object')?c:null;
+  }
+  function ativaDe(card,chave){ return !card || !card[chave] || card[chave].ativa!==false; }
+  function opcoesDe(card,chave,nativas){
+    if(!card || !card[chave] || !Array.isArray(card[chave].opcoes)) return nativas;
+    var limpas=card[chave].opcoes.filter(function(o){ return o && /^#[0-9a-fA-F]{6}$/.test(String(o.valor||'')); }).map(function(o){ return String(o.valor).toLowerCase(); });
+    return limpas.length?limpas:nativas;
+  }
+  window.__escolhasBriefing=function(){
+    var id=modeloConfigurador(), card=cardDoModelo(id), pad=PADROES[id]||PADROES[1], saida={}, b, t;
+    if(ativaDe(card,'destaque')){
+      b=ativo('#pv-cores');
+      saida.destaque=(b && b.dataset.cor)?String(b.dataset.cor).toLowerCase():pad.destaque;
+    }
+    if(ativaDe(card,'papel')){
+      b=ativo('#pv-fundos');
+      saida.papel=(b && b.dataset.fundo)?String(b.dataset.fundo).toLowerCase():pad.papel;
+    }
+    if(ativaDe(card,'formaFoto')){
+      b=ativo('#pv-fotos');
+      var f=b?FORMAS[b.dataset.f]:null;
+      if(!f){ t=document.getElementById('pv-tela'); var mm=t?/ff-(arco|circular|arredondada|retangular)/.exec(t.className):null; if(mm) f=FORMAS[mm[1]]; }
+      if(f) saida.formaFoto=f;
+    }
+    if(ativaDe(card,'cantos')){
+      b=ativo('#pv-cantos');
+      var c=b?CANTOS[b.dataset.c]:null;
+      if(!c){ t=document.getElementById('pv-tela'); if(t) c=/fc-retos/.test(t.className)?'reto':(/fc-arredondados/.test(t.className)?'curvado':null); }
+      if(c) saida.cantos=c;
+    }
+    if(ativaDe(card,'tipografia')){
+      b=ativo('#pv-tipos');
+      if(b && IDS_TIPO[b.dataset.t]) saida.parTipografico=IDS_TIPO[b.dataset.t];
+    }
+    // botaoFator fica fora: o configurador não tem controle de
+    // tamanho do botão (a escolha existe só na etapa 4 da página
+    // avulsa); sem escolha, o Studio usa o padrão do modelo.
+    return Object.keys(saida).length?saida:null;
+  };
+  // ——— O filtro do cardápio sobre o configurador ———
+  function mostraGrupo(idGrupo,mostra){
+    var g=document.getElementById(idGrupo); if(!g) return;
+    g.style.display=mostra?'':'none';
+    var ant=g.previousElementSibling;
+    if(ant && ant.tagName==='LABEL') ant.style.display=mostra?'':'none';
+  }
+  function filtraCores(idGrupo,atributo,permitidas){
+    var g=document.getElementById(idGrupo); if(!g) return;
+    var botoes=[].slice.call(g.querySelectorAll('button'));
+    botoes.forEach(function(b){
+      var v=String(b.getAttribute(atributo)||'').toLowerCase();
+      b.style.display=permitidas.indexOf(v)>-1?'':'none';
+    });
+    var at=g.querySelector('button.ativo');
+    if(at && at.style.display==='none'){
+      var primeiro=botoes.filter(function(b){ return b.style.display!=='none'; })[0];
+      if(primeiro) primeiro.click();
+    }
+  }
+  function aplicarFiltro(){
+    if(!cardapio) return;
+    var card=cardDoModelo(modeloConfigurador());
+    if(ativaDe(card,'destaque')){ mostraGrupo('pv-cores',true); filtraCores('pv-cores','data-cor',opcoesDe(card,'destaque',NAT_DESTAQUE)); }
+    else mostraGrupo('pv-cores',false);
+    if(ativaDe(card,'papel')){ mostraGrupo('pv-fundos',true); filtraCores('pv-fundos','data-fundo',opcoesDe(card,'papel',NAT_PAPEL)); }
+    else mostraGrupo('pv-fundos',false);
+    mostraGrupo('pv-fotos',ativaDe(card,'formaFoto'));
+    mostraGrupo('pv-cantos',ativaDe(card,'cantos'));
+    mostraGrupo('pv-tipos',ativaDe(card,'tipografia'));
+  }
+  // Trocar de modelo no configurador muda o cardápio que vale —
+  // o filtro acompanha por observação leve, como na página avulsa
+  // (só reaplica quando o modelo muda de fato).
+  var ultimoModelo=null;
+  setInterval(function(){
+    var id=modeloConfigurador();
+    if(id!==ultimoModelo){ ultimoModelo=id; aplicarFiltro(); }
+  },600);
+  // A leitura do cardápio publicado: com rede e arquivo no ar,
+  // filtra pelos conjuntos do Jonas; qualquer falha mantém tudo
+  // como está — sem aviso, sem travar nada.
+  try{
+    fetch(URL_CARDAPIO,{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('sem arquivo'); return r.json(); })
+    .then(function(j){ if(j && j.modelos){ cardapio=j; aplicarFiltro(); } })
+    .catch(function(){});
+  }catch(e){}
+})();
 </script>
 </body>
 </html>
